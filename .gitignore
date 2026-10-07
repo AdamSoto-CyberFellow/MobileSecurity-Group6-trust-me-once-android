@@ -33,3 +33,14 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# I keep local setup captures out of the repo until we review them.
+/work/
+
+# Python helpers will generate these locally.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store

@@ -128,7 +128,7 @@ The following structure will be created as implementation progresses:
 
 ## Getting Started
 
-Detailed build and execution instructions will be added after the initial testbed is validated.
+Start with our [development environment setup guide](docs/setup.md). It covers the API 33 emulator, ADB, Logcat, and a repeatable setup check. App build instructions will be added after the Android modules are available.
 
 ### 1. Clone the Repository
 
