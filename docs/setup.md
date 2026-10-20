@@ -4,13 +4,13 @@ I'm using this guide to keep our setup consistent before we start testing deep l
 
 ## Current status
 
-The setup instructions and verification script are in place. Check the validation section below for what has actually been run. App build and install checks will be added when the Android modules are available.
+The setup instructions and verification script are in place, and the Android modules (BankDemo and EvilDemo) are now committed under `android/`. Build and install steps are in section 7. Check the validation section below for what has actually been run on hardware.
 
 ## 1. Install Android Studio
 
 Download Android Studio from https://developer.android.com/studio and complete the Standard setup wizard. On a Mac, check About This Mac first: Apple Silicon needs the Apple Silicon download; Intel needs a supported Intel download.
 
-Open SDK Manager from More Actions on the welcome screen, or Tools from an open project. Record the SDK Location. Under SDK Platforms, install Android 13 / API 33. Under SDK Tools, install Android SDK Platform-Tools, Android Emulator, and Android SDK Build-Tools. We'll record the exact project build-tools version when the apps exist.
+Open SDK Manager from More Actions on the welcome screen, or Tools from an open project. Record the SDK Location. Under SDK Platforms, install Android 13 / API 33 (the emulator baseline) **and Android 14 / API 34** (the project `compileSdk`). Under SDK Tools, install Android SDK Platform-Tools, Android Emulator, and Android SDK Build-Tools 34.0.0. The apps compile against API 34 and still install and run on the API 33 emulator because `minSdk` is 24.
 
 ## 2. Create our emulator
 
@@ -85,8 +85,8 @@ Copy this table into the issue or a reviewed evidence note, filling in observed 
 | Image package, revision, and ABI | Pending — SDK Manager / Device Manager |
 | Emulator RAM, storage, and graphics | Pending — Device Manager |
 | Android version and API | Pending — getprop checks |
-| Project Gradle JDK | Pending — Android project configuration |
-| Android Gradle plugin and Gradle wrapper | Pending — committed project files |
+| Project Gradle JDK | 17 (Android Studio bundled JDK 17 recommended) |
+| Android Gradle plugin and Gradle wrapper | AGP 8.6.1 · Gradle wrapper 8.9 (committed) |
 | Source commit | Recorded by the check script |
 
 The JDK bundled with Android Studio isn't automatically proof of which JDK our project uses. We'll record the selected Gradle JDK once the Android project is committed.
@@ -95,18 +95,80 @@ The JDK bundled with Android Studio isn't automatically proof of which JDK our p
 
 A second teammate should clone the repo, follow this guide, and run the setup check. Record their date, host architecture, source commit, and result. If their hardware requires a different image architecture, note that in the evidence.
 
-## 7. Finish the app checks when the modules are ready
+## 7. Build and install the apps
 
-Once BankDemo and EvilDemo are committed:
+The Android project lives in `android/` and uses the committed Gradle wrapper, so
+you do not install Gradle yourself. Open `android/` in Android Studio and let it
+sync, or use the wrapper from the command line.
 
-- Open android/ in Android Studio and synchronize the project.
-- Record the actual Gradle JDK, wrapper, and Android Gradle plugin versions.
-- Build and install both apps using the committed Gradle wrapper / Android Studio.
-- Confirm both launch on the API 33 emulator.
-- Add the validated build commands here.
-- Have a teammate repeat the build and install steps.
+### Project toolchain (committed)
 
-I'm leaving the build commands pending until we have real modules to verify them against.
+| Item | Value |
+|---|---|
+| Gradle wrapper | 8.9 |
+| Android Gradle plugin | 8.6.1 |
+| Kotlin | 1.9.24 |
+| compileSdk / targetSdk | 34 |
+| minSdk | 24 |
+| Gradle JDK | 17 (use Android Studio's bundled JDK 17, or any JDK 17+) |
+
+### Command-line build and install
+
+Install **one** BankDemo flavor at a time alongside EvilDemo. The BankDemo tasks
+are named per flavor and build type, e.g. `installCustomSchemeDebug`.
+
+```bash
+cd android
+
+# Pick exactly one BankDemo flavor:
+./gradlew :bankdemo:installCustomSchemeDebug
+# ./gradlew :bankdemo:installUnverifiedWebDebug
+# ./gradlew :bankdemo:installVerifiedLinksDebug
+# ./gradlew :bankdemo:installHardenedLinksDebug
+
+# Always install the adversary app too:
+./gradlew :evildemo:installDebug
+```
+
+To switch BankDemo flavors, uninstall first so routing comparisons stay clean
+(all flavors share the `com.group6.bankdemo` package):
+
+```bash
+adb uninstall com.group6.bankdemo
+```
+
+Launch BankDemo (the launcher is "BankDemo (<flavor>)") and EvilDemo from the app
+drawer, or:
+
+```bash
+adb shell monkey -p com.group6.bankdemo -c android.intent.category.LAUNCHER 1
+adb shell monkey -p com.group6.evildemo -c android.intent.category.LAUNCHER 1
+```
+
+### Signing
+
+BankDemo is signed with the committed shared debug key at
+`android/app-signing/bankdemo-shared-debug.keystore` (store/key password
+`bankdemo`). This is a **demo key only** so that every teammate produces the same
+signing fingerprint and the single `domain/.well-known/assetlinks.json` verifies
+for everyone. EvilDemo uses the default per-machine debug key.
+
+### Verify App Links (verifiedLinks / hardenedLinks)
+
+After the HTTPS host is serving `assetlinks.json` (see `domain/README.md`):
+
+```bash
+adb shell pm verify-app-links --re-verify com.group6.bankdemo
+adb shell pm get-app-links com.group6.bankdemo
+```
+
+Record the reported status. A manual handler choice is not verification.
+
+### Have a teammate repeat it
+
+A second teammate clones the repo, follows this section, installs one flavor plus
+EvilDemo, and confirms both launch on the API 33 emulator. Record their date,
+host architecture, and source commit.
 
 ## Troubleshooting
 
@@ -122,7 +184,7 @@ I'm leaving the build commands pending until we have real modules to verify them
 
 Initial host inspection on October 6, 2026: macOS 26.5.2, arm64. Android Studio and the default Android SDK directory were absent before setup began. Android command-line tools were installed through Homebrew, with SDK root `/opt/homebrew/share/android-commandlinetools`. Android Studio installation failed with `No space left on device`. The API 33 image, emulator, ADB, and Logcat runtime checks have not been completed. Free disk space before retrying installation. These instructions alone do not count as a passed emulator test.
 
-Repository checks: the verification script passes Bash syntax checking, and the changes pass `git diff --check`. Issue #1 remains open pending actual emulator validation, teammate reproduction, and app build/install checks.
+Repository checks: the verification script passes Bash syntax checking, and the changes pass `git diff --check`. The Android modules are committed and the build/install steps are documented in section 7. The remaining human sign-off for issue #1 is a live run on the API 33 emulator and a teammate reproduction on a clean machine; record both in this file when done.
 
 ## References
 

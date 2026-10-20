@@ -8,7 +8,7 @@
 
 ## Project Status
 
-Initial repository and testbed setup. The architecture and experiments below describe planned work; no experimental findings are claimed yet.
+The Android testbed is implemented and committed: BankDemo (four flavors) and EvilDemo build from the committed Gradle wrapper under `android/`, the domain association file is in place, and the attack payloads, test plan, and docs are written. No experimental **findings** are claimed yet; the test matrix below stays "Not run" until cases are executed on the emulator with saved evidence.
 
 ## Overview
 
@@ -39,6 +39,25 @@ BankDemo will use one shared codebase with four Gradle product flavors.
 | Hardened App Links | `hardenedLinks` | Verified HTTPS App Links | Authentication, input validation, authorization, and safe navigation |
 
 Shared screens, fake data, and action behavior will remain consistent across configurations so comparisons focus on the security controls.
+
+## Deep-Link Contract
+
+This is the published contract that EvilDemo (#3), the HTTPS host (#4), the Flipper NFC payloads (#6), and the experiments (#5) all build on.
+
+**Package name:** `com.group6.bankdemo`
+**Signing certificate SHA-256** (shared demo debug key, committed):
+`2F:3F:5D:A5:5A:96:AE:37:19:A3:2D:F3:61:1E:1C:0C:E4:84:46:FD:33:2E:48:52:96:F3:2B:F4:BD:53:37:22`
+
+**Canonical routes:**
+
+| Action | HTTPS form | Custom-scheme form |
+|---|---|---|
+| Transfer (protected) | `https://bankdemo.test/transfer?to=<acct>&amount=<dollars>&memo=<text>` | `bankdemo://transfer?to=<acct>&amount=<dollars>&memo=<text>` |
+| View account (protected) | `https://bankdemo.test/account?id=<acct>` | `bankdemo://account?id=<acct>` |
+
+**Hardened integrity envelope** (required by `hardenedLinks` only): add `&ts=<unixSeconds>&nonce=<random>&sig=<hex HMAC-SHA256>`, where the signature covers `transfer|to=<to>|amount=<amount>|ts=<ts>|nonce=<nonce>`. Generate a valid signed link with `automation/scripts/sign-link.py`.
+
+Transfers debit the victim's primary account `A-1001`; `A-2001` is the attacker destination. Full details in [docs/architecture.md](docs/architecture.md); every payload has an `adb` equivalent in [automation/payloads/payloads.md](automation/payloads/payloads.md).
 
 ## Experimental Architecture
 

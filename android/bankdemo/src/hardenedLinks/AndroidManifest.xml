@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- hardenedLinks: same verified App Links routing as verifiedLinks. The
+         difference is in code: BuildConfig.HARDENED enables authentication,
+         input validation, ownership authorization, and signed-link integrity in
+         DeepLinkActivity/RequestGuard. -->
+    <application>
+        <activity
+            android:name=".ui.DeepLinkActivity"
+            android:exported="true">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="bankdemo.test" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

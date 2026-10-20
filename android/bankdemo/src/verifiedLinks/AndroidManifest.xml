@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- verifiedLinks: HTTPS App Links with android:autoVerify="true". Android
+         checks https://bankdemo.test/.well-known/assetlinks.json and, on success,
+         routes these links to BankDemo ONLY. A competing app cannot claim them.
+         The application layer is still the vulnerable baseline, which is the
+         point: verified routing alone does not authorize the action. -->
+    <application>
+        <activity
+            android:name=".ui.DeepLinkActivity"
+            android:exported="true">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="bankdemo.test" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

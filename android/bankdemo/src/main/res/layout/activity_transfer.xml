@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <EditText
+        android:id="@+id/input_to"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Destination account (e.g. A-2001)"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/input_amount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Amount in dollars"
+        android:inputType="number" />
+
+    <Button
+        android:id="@+id/btn_do_transfer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Send transfer" />
+
+    <TextView
+        android:id="@+id/transfer_result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="16dp"
+        android:textSize="16sp" />
+</LinearLayout>

@@ -44,3 +44,8 @@ __pycache__/
 venv/
 .env
 .DS_Store
+
+# Exception: the SHARED DEMO debug keystore is intentionally committed so every
+# teammate produces the same signing fingerprint and one assetlinks.json verifies
+# for all. It is not a secret and must never be used for release.
+!android/app-signing/bankdemo-shared-debug.keystore

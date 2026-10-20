@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_evil_foreground"
+        android:label="EvilDemo"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.EvilDemo">
+
+        <!-- Attacker console (launcher). -->
+        <activity
+            android:name=".EvilActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Competing handler. No autoVerify: EvilDemo cannot prove it owns
+             bankdemo.test, so it can only win routing where BankDemo is NOT a
+             verified handler (customScheme and unverifiedWeb). -->
+        <activity
+            android:name=".InterceptActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="bankdemo" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="bankdemo.test" />
+                <data android:scheme="http" android:host="bankdemo.test" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>

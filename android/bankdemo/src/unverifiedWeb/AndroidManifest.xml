@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- unverifiedWeb: HTTPS deep links with no Digital Asset Links verification.
+         Android cannot prove domain ownership, so a competing app can also claim
+         these links and the user may be shown a chooser. -->
+    <application>
+        <activity
+            android:name=".ui.DeepLinkActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="bankdemo.test" />
+                <data android:scheme="http" android:host="bankdemo.test" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

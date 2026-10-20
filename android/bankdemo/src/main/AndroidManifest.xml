@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      Base manifest. It declares DeepLinkActivity but gives it NO intent filter.
+      Each product flavor contributes its own intent filter for DeepLinkActivity,
+      which is the only thing that differs between configurations at the routing
+      layer. The manifest merger combines the flavor filter into this activity.
+    -->
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BankDemo">
+
+        <activity
+            android:name=".ui.LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.AccountsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.AccountDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.TransferActivity"
+            android:exported="false" />
+
+        <!-- External entry point. Exported so it can receive links; the flavor
+             manifests attach the actual scheme/host filters. -->
+        <activity
+            android:name=".ui.DeepLinkActivity"
+            android:exported="true" />
+
+    </application>
+</manifest>
