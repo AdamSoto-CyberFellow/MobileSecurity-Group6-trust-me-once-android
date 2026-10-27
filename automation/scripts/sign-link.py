@@ -4,6 +4,7 @@
 Demo-only shared HMAC key is published in BuildConfig, NOT a production secret.
 """
 import argparse
+import os
 import hashlib
 import hmac
 import secrets
@@ -11,7 +12,7 @@ import time
 import urllib.parse
 
 HMAC_KEY = b"trust-me-once-demo-key-v1"
-HOST = "https://bankdemo.test"
+HOST = "https://" + os.environ.get("BANKDEMO_LINK_HOST", "bankdemo.test")
 
 def canonical(to: str, amount: str, ts: int, nonce: str) -> str:
     return f"transfer|to={to}|amount={amount}|ts={ts}|nonce={nonce}"
