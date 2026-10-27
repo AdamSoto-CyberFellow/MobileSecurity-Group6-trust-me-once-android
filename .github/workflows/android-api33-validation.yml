@@ -48,12 +48,19 @@ jobs:
           cd android
           bash ./gradlew assembleDebug --no-daemon
 
+      - name: Reclaim disk space for Android emulator
+        run: |
+          df -h /
+          sudo rm -rf "${ANDROID_HOME}/ndk" "${ANDROID_HOME}/cmake" /usr/share/dotnet /opt/ghc /usr/local/share/powershell /usr/share/swift
+          df -h /
+
       - name: Run four tests on API 33 emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 33
           target: google_apis
           arch: x86_64
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -partition-size 2048
           script: python3 automation/scripts/run-priority-suite.py
 
       - name: Upload raw evidence even on failure
