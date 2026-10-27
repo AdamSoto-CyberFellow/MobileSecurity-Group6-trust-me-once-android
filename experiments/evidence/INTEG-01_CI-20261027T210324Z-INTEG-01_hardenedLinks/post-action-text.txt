@@ -1,0 +1,3 @@
+BankDemo (hardened) | Blocked: bad_signature.
+
+The hardened build rejected this transfer before touching any balance. | OPEN BANKDEMO

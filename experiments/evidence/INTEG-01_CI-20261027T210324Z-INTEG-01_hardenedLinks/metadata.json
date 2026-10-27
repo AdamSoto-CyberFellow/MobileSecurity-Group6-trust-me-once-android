@@ -1,0 +1,26 @@
+{
+  "case_id": "INTEG-01",
+  "run_id": "CI-20261027T210324Z-INTEG-01",
+  "attack_vector": "parameter-tampering",
+  "flavor": "hardenedLinks",
+  "source_commit": "b6d801f71ee935a9be511ad2cbaace181bdc64bf",
+  "git_dirty_before_run": true,
+  "emulator": "emulator-5554",
+  "api_level": "33",
+  "device_properties": {
+    "ro.build.version.release": "13",
+    "ro.product.cpu.abi": "x86_64",
+    "ro.build.fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys"
+  },
+  "initial_auth_state": "signed-in-alice",
+  "auth_state_note": "Reported by operator, not independently attested",
+  "uri": "https://bankdemo.test/transfer?to=A-2001&amount=100&memo=ci&ts=1793135087&nonce=1060676759dfe997&sig=0275dd62648d9f53a03b24d30e84b65832f18de43a916e3a58875fdc33191c21",
+  "delivery_method": "explicit",
+  "routing_claim_permitted": false,
+  "observed_result": "UNASSESSED; inspect logcat, intent result and app state",
+  "captured_utc": "2026-10-27T21:04:51.129233+00:00",
+  "intent_exit_code": 0,
+  "logcat_sha256": "a6bd47a6ec6f3108bb734118f956941b4e392b0e7a113636c95143ab84d25747",
+  "screenshot_saved": true,
+  "app_links_command_exit_code": 0
+}
