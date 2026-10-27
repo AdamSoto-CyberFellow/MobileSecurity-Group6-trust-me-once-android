@@ -1,0 +1,6 @@
+--------- beginning of main
+10-27 21:05:08.591  5566  5566 I BankDemo: [WEB_HARDENED] ROUTING received_by=DeepLinkActivity uri=https://bankdemo.test/transfer?to=A-2001&amount=100&memo=ci&ts=1793135108&nonce=55b793216f1a8558&sig=02140830ac904251a71c5f4277468c3090a8e35412bb9842ca14d71ce7b03de4
+10-27 21:05:08.595  5566  5566 I BankDemo: [WEB_HARDENED] referrer=android-app://com.android.shell hardened=true
+10-27 21:05:08.605  5566  5566 I BankDemo: [WEB_HARDENED] REQUEST action=transfer to=A-2001 amount=100 memo=ci ts=1793135108 nonce=55b793216f1a8558 sig_present=true
+10-27 21:05:08.631  5566  5566 I BankDemo: [WEB_HARDENED] DECISION=ALLOW reason=authenticated+validated+authorized+signed
+10-27 21:05:08.631  5566  5566 I BankDemo: [WEB_HARDENED] ACTION=EXECUTED transfer A-1001->A-2001 $100 (logged_in=alice)
