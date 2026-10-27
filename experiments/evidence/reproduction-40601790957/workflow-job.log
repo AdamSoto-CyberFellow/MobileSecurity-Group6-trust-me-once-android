@@ -1,0 +1,821 @@
+fresh-api33	Set up job	﻿2026-10-27T23:23:27.2393488Z Current runner version: '2.338.0'
+fresh-api33	Set up job	2026-10-27T23:23:27.2432567Z ##[group]Runner Image Provisioner
+fresh-api33	Set up job	2026-10-27T23:23:27.2434065Z Hosted Compute Agent
+fresh-api33	Set up job	2026-10-27T23:23:27.2435127Z Version: 20261021.618
+fresh-api33	Set up job	2026-10-27T23:23:27.2436148Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+fresh-api33	Set up job	2026-10-27T23:23:27.2437726Z Build Date: 2026-10-21T00:45:21Z
+fresh-api33	Set up job	2026-10-27T23:23:27.2438916Z Worker ID: {0735d52a-f19a-4af8-b865-ed016965c4e7}
+fresh-api33	Set up job	2026-10-27T23:23:27.2440221Z Region: eastus
+fresh-api33	Set up job	2026-10-27T23:23:27.2441233Z Cloud: Azure
+fresh-api33	Set up job	2026-10-27T23:23:27.2442323Z ##[endgroup]
+fresh-api33	Set up job	2026-10-27T23:23:27.2444865Z ##[group]Operating System
+fresh-api33	Set up job	2026-10-27T23:23:27.2445924Z Ubuntu
+fresh-api33	Set up job	2026-10-27T23:23:27.2447209Z 24.04.5
+fresh-api33	Set up job	2026-10-27T23:23:27.2448183Z LTS
+fresh-api33	Set up job	2026-10-27T23:23:27.2449174Z ##[endgroup]
+fresh-api33	Set up job	2026-10-27T23:23:27.2450145Z ##[group]Runner Image
+fresh-api33	Set up job	2026-10-27T23:23:27.2451160Z Image: ubuntu-24.04
+fresh-api33	Set up job	2026-10-27T23:23:27.2452277Z Version: 20261012.334.1
+fresh-api33	Set up job	2026-10-27T23:23:27.2454203Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261012.334/images/ubuntu/Ubuntu2404-Readme.md
+fresh-api33	Set up job	2026-10-27T23:23:27.2457805Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261012.334
+fresh-api33	Set up job	2026-10-27T23:23:27.2459661Z ##[endgroup]
+fresh-api33	Set up job	2026-10-27T23:23:27.2461615Z ##[group]GITHUB_TOKEN Permissions
+fresh-api33	Set up job	2026-10-27T23:23:27.2464380Z Contents: read
+fresh-api33	Set up job	2026-10-27T23:23:27.2465435Z Metadata: read
+fresh-api33	Set up job	2026-10-27T23:23:27.2466698Z ##[endgroup]
+fresh-api33	Set up job	2026-10-27T23:23:27.2470364Z Secret source: Actions
+fresh-api33	Set up job	2026-10-27T23:23:27.2472059Z Cache mode: write
+fresh-api33	Set up job	2026-10-27T23:23:27.2473588Z Prepare workflow directory
+fresh-api33	Set up job	2026-10-27T23:23:27.3049598Z Prepare all required actions
+fresh-api33	Set up job	2026-10-27T23:23:27.3122352Z Getting action download info
+fresh-api33	Set up job	2026-10-27T23:23:27.5262756Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+fresh-api33	Set up job	2026-10-27T23:23:27.6440506Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+fresh-api33	Set up job	2026-10-27T23:23:27.9038533Z Download action repository 'reactivecircus/android-emulator-runner@v2' (SHA:a421e43855164a8197daf9d8d40fe71c6996bb0d)
+fresh-api33	Set up job	2026-10-27T23:23:28.0601663Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+fresh-api33	Set up job	2026-10-27T23:23:28.2874088Z Complete job name: fresh-api33
+fresh-api33	Run actions/checkout@v4	﻿2026-10-27T23:23:28.3864348Z ##[group]Run actions/checkout@v4
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3865462Z with:
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3866647Z   repository: AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3870900Z   token: ***
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3871531Z   ssh-strict: true
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3872111Z   ssh-user: git
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3872681Z   persist-credentials: true
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3873355Z   clean: true
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3873993Z   sparse-checkout-cone-mode: true
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3874670Z   fetch-depth: 1
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3875247Z   fetch-tags: false
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3875830Z   show-progress: true
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3876625Z   lfs: false
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3877197Z   submodules: false
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3877765Z   set-safe-directory: true
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3878502Z   allow-unsafe-pr-checkout: false
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3879473Z env:
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3880178Z   BANKDEMO_LINK_HOST: adamsoto-cyberfellow.github.io
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.3881014Z ##[endgroup]
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.7768435Z Syncing repository: AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.7777483Z ##[group]Getting Git version info
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.7780236Z Working directory is '/home/runner/work/MobileSecurity-Group6-trust-me-once-android/MobileSecurity-Group6-trust-me-once-android'
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.7790824Z [command]/usr/bin/git version
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.7995803Z git version 2.55.0
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8021084Z ##[endgroup]
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8034629Z Temporarily overriding HOME='/home/runner/work/_temp/d135f59f-259b-489d-8947-6f1c7bfb45d2' before making global git config changes
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8072897Z Adding repository directory to the temporary git global config as a safe directory
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8094258Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MobileSecurity-Group6-trust-me-once-android/MobileSecurity-Group6-trust-me-once-android
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8113298Z Deleting the contents of '/home/runner/work/MobileSecurity-Group6-trust-me-once-android/MobileSecurity-Group6-trust-me-once-android'
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8128091Z ##[group]Initializing the repository
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8133226Z [command]/usr/bin/git init /home/runner/work/MobileSecurity-Group6-trust-me-once-android/MobileSecurity-Group6-trust-me-once-android
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8253100Z hint: Using 'master' as the name for the initial branch. This default branch name
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8255553Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8258363Z hint: to use in all of your new repositories, which will suppress this warning,
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8268662Z hint: call:
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8270933Z hint:
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8273203Z hint: 	git config --global init.defaultBranch <name>
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8279098Z hint:
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8281669Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8284650Z hint: 'development'. The just-created branch can be renamed via this command:
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8287863Z hint:
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8289962Z hint: 	git branch -m <name>
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8291980Z hint:
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8294128Z hint: Disable this message with "git config set advice.defaultBranchName false"
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8298623Z Initialized empty Git repository in /home/runner/work/MobileSecurity-Group6-trust-me-once-android/MobileSecurity-Group6-trust-me-once-android/.git/
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8306205Z [command]/usr/bin/git remote add origin https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8361295Z ##[endgroup]
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8363934Z ##[group]Disabling automatic garbage collection
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8366865Z [command]/usr/bin/git config --local gc.auto 0
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8432255Z ##[endgroup]
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8435063Z ##[group]Setting up auth
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8448148Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.8512220Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.9043737Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.9086220Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.9333685Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.9390013Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.9688442Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.9751715Z ##[endgroup]
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.9778608Z ##[group]Fetching the repository
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:28.9781641Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +dde589829ba5e166e5a0a587e0286662eb82723a:refs/remotes/pull/12/merge
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2278600Z From https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2308339Z  * [new ref]         dde589829ba5e166e5a0a587e0286662eb82723a -> pull/12/merge
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2339256Z ##[endgroup]
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2341365Z ##[group]Determining the checkout info
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2343503Z ##[endgroup]
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2344770Z [command]/usr/bin/git sparse-checkout disable
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2421042Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2487550Z ##[group]Checking out the ref
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2489867Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/12/merge
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2667450Z Note: switching to 'refs/remotes/pull/12/merge'.
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2685579Z 
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2688182Z You are in 'detached HEAD' state. You can look around, make experimental
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2690793Z changes and commit them, and you can discard any commits you make in this
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2693249Z state without impacting any branches by switching back to a branch.
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2694745Z 
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2695958Z If you want to create a new branch to retain commits you create, you may
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2698621Z do so (now or later) by using -c with the switch command. Example:
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2700072Z 
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2700874Z   git switch -c <new-branch-name>
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2701955Z 
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2702713Z Or undo this operation with:
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2703926Z 
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2704812Z   git switch -
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2705931Z 
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2707626Z Turn off this advice by setting config variable advice.detachedHead to false
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2720166Z 
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2721874Z HEAD is now at dde5898 Merge 03de4325213555a65a6820177677f1735d16ccd6 into 4ed2d9bd747e586560a0153f0b462b8ff0ac9971
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2727566Z ##[endgroup]
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2788905Z [command]/usr/bin/git log -1 --format=%H
+fresh-api33	Run actions/checkout@v4	2026-10-27T23:23:29.2837590Z dde589829ba5e166e5a0a587e0286662eb82723a
+fresh-api33	Run actions/setup-java@v4	﻿2026-10-27T23:23:29.3331401Z ##[group]Run actions/setup-java@v4
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.3332817Z with:
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.3333929Z   distribution: temurin
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.3335148Z   java-version: 17
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.3336315Z   java-package: jdk
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.3337753Z   check-latest: false
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.3338960Z   server-id: github
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.3340163Z   server-username: GITHUB_ACTOR
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.3341505Z   server-password: GITHUB_TOKEN
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.3342793Z   overwrite-settings: true
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.3344064Z   job-status: success
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.3352441Z   token: ***
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.3353579Z env:
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.3354886Z   BANKDEMO_LINK_HOST: adamsoto-cyberfellow.github.io
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.3356627Z ##[endgroup]
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5341530Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5357766Z ##[group]Installed distributions
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5398402Z Resolved Java 17.0.20+1 from tool-cache
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5400529Z Setting Java 17.0.20+1 as the default
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5412477Z (node:2073) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5415773Z (Use `node --trace-deprecation ...` to show where the warning was created)
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5418789Z Creating toolchains.xml for JDK version 17 from temurin
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5503032Z Writing to /home/runner/.m2/toolchains.xml
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5504615Z 
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5505610Z Java configuration:
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5507693Z   Distribution: temurin
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5509378Z   Version: 17.0.20+1
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5511127Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5512299Z 
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5542959Z ##[endgroup]
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5587892Z Creating settings.xml with server-id: github
+fresh-api33	Run actions/setup-java@v4	2026-10-27T23:23:29.5589466Z Writing to /home/runner/.m2/settings.xml
+fresh-api33	Remove historical evidence from this run workspace	﻿2026-10-27T23:23:29.5854578Z ##[group]Run rm -rf experiments/evidence && mkdir -p experiments/evidence
+fresh-api33	Remove historical evidence from this run workspace	2026-10-27T23:23:29.5857330Z [36;1mrm -rf experiments/evidence && mkdir -p experiments/evidence[0m
+fresh-api33	Remove historical evidence from this run workspace	2026-10-27T23:23:29.6313047Z shell: /usr/bin/bash -e {0}
+fresh-api33	Remove historical evidence from this run workspace	2026-10-27T23:23:29.6313962Z env:
+fresh-api33	Remove historical evidence from this run workspace	2026-10-27T23:23:29.6314753Z   BANKDEMO_LINK_HOST: adamsoto-cyberfellow.github.io
+fresh-api33	Remove historical evidence from this run workspace	2026-10-27T23:23:29.6315901Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Remove historical evidence from this run workspace	2026-10-27T23:23:29.6317385Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Remove historical evidence from this run workspace	2026-10-27T23:23:29.6318713Z ##[endgroup]
+fresh-api33	Check Python helpers	﻿2026-10-27T23:23:29.6553677Z ##[group]Run python3 -m py_compile automation/scripts/*.py
+fresh-api33	Check Python helpers	2026-10-27T23:23:29.6554831Z [36;1mpython3 -m py_compile automation/scripts/*.py[0m
+fresh-api33	Check Python helpers	2026-10-27T23:23:29.6621088Z shell: /usr/bin/bash -e {0}
+fresh-api33	Check Python helpers	2026-10-27T23:23:29.6621879Z env:
+fresh-api33	Check Python helpers	2026-10-27T23:23:29.6622637Z   BANKDEMO_LINK_HOST: adamsoto-cyberfellow.github.io
+fresh-api33	Check Python helpers	2026-10-27T23:23:29.6623756Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Check Python helpers	2026-10-27T23:23:29.6625002Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Check Python helpers	2026-10-27T23:23:29.6626037Z ##[endgroup]
+fresh-api33	Check Python helpers	2026-10-27T23:23:29.7077204Z automation/scripts/verify-app-links.py:70: SyntaxWarning: invalid escape sequence '\&'
+fresh-api33	Check Python helpers	2026-10-27T23:23:29.7081279Z   argv = ['adb', 'shell', 'am', 'start', '-W', '-a', 'android.intent.action.VIEW', '-c', 'android.intent.category.BROWSABLE', '-d', f'https://{HOST}/transfer?to=A-2001\&amount=100\&memo=routing']
+fresh-api33	Enable KVM	﻿2026-10-27T23:23:29.7199335Z ##[group]Run echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+fresh-api33	Enable KVM	2026-10-27T23:23:29.7201257Z [36;1mecho 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules[0m
+fresh-api33	Enable KVM	2026-10-27T23:23:29.7202614Z [36;1msudo udevadm control --reload-rules[0m
+fresh-api33	Enable KVM	2026-10-27T23:23:29.7203547Z [36;1msudo udevadm trigger --name-match=kvm[0m
+fresh-api33	Enable KVM	2026-10-27T23:23:29.7272466Z shell: /usr/bin/bash -e {0}
+fresh-api33	Enable KVM	2026-10-27T23:23:29.7273257Z env:
+fresh-api33	Enable KVM	2026-10-27T23:23:29.7274024Z   BANKDEMO_LINK_HOST: adamsoto-cyberfellow.github.io
+fresh-api33	Enable KVM	2026-10-27T23:23:29.7275152Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Enable KVM	2026-10-27T23:23:29.7276687Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Enable KVM	2026-10-27T23:23:29.7277799Z ##[endgroup]
+fresh-api33	Enable KVM	2026-10-27T23:23:29.7459749Z KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"
+fresh-api33	Install compile SDK	﻿2026-10-27T23:23:29.7862346Z ##[group]Run "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+fresh-api33	Install compile SDK	2026-10-27T23:23:29.7864164Z [36;1m"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"[0m
+fresh-api33	Install compile SDK	2026-10-27T23:23:29.7933844Z shell: /usr/bin/bash -e {0}
+fresh-api33	Install compile SDK	2026-10-27T23:23:29.7934641Z env:
+fresh-api33	Install compile SDK	2026-10-27T23:23:29.7935397Z   BANKDEMO_LINK_HOST: adamsoto-cyberfellow.github.io
+fresh-api33	Install compile SDK	2026-10-27T23:23:29.7936835Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Install compile SDK	2026-10-27T23:23:29.7938121Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Install compile SDK	2026-10-27T23:23:29.7939166Z ##[endgroup]
+fresh-api33	Install compile SDK	2026-10-27T23:23:32.5432086Z Loading package information...                                                  
+fresh-api33	Install compile SDK	2026-10-27T23:23:32.6668115Z Loading local repository...                                                     
+fresh-api33	Install compile SDK	2026-10-27T23:23:32.6677728Z [                                       ] 3% Loading local repository...        
+fresh-api33	Install compile SDK	2026-10-27T23:23:33.2000653Z [                                       ] 3% Fetch remote repository...         
+fresh-api33	Install compile SDK	2026-10-27T23:23:34.0042493Z [=                                      ] 3% Fetch remote repository...         
+fresh-api33	Install compile SDK	2026-10-27T23:23:34.1030161Z [=                                      ] 4% Fetch remote repository...         
+fresh-api33	Install compile SDK	2026-10-27T23:23:34.1437753Z [=                                      ] 5% Fetch remote repository...         
+fresh-api33	Install compile SDK	2026-10-27T23:23:34.2307803Z [==                                     ] 5% Fetch remote repository...         
+fresh-api33	Install compile SDK	2026-10-27T23:23:34.3397966Z [==                                     ] 6% Fetch remote repository...         
+fresh-api33	Install compile SDK	2026-10-27T23:23:34.7087779Z [==                                     ] 7% Fetch remote repository...         
+fresh-api33	Install compile SDK	2026-10-27T23:23:34.7099050Z [==                                     ] 7% Computing updates...               
+fresh-api33	Install compile SDK	2026-10-27T23:23:34.7407691Z [===                                    ] 8% Computing updates...               
+fresh-api33	Install compile SDK	2026-10-27T23:23:34.7517326Z [===                                    ] 10% Computing updates...              
+fresh-api33	Install compile SDK	2026-10-27T23:23:34.7527350Z [=======================================] 100% Computing updates...             
+fresh-api33	Install compile SDK	2026-10-27T23:23:34.7528283Z 
+fresh-api33	Build all flavors against real HTTPS host	﻿2026-10-27T23:23:34.7790524Z ##[group]Run bash gradlew assembleDebug -PlinkHost="$BANKDEMO_LINK_HOST" --no-daemon
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:34.7791208Z [36;1mbash gradlew assembleDebug -PlinkHost="$BANKDEMO_LINK_HOST" --no-daemon[0m
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:34.7858156Z shell: /usr/bin/bash -e {0}
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:34.7858442Z env:
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:34.7858712Z   BANKDEMO_LINK_HOST: adamsoto-cyberfellow.github.io
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:34.7859165Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:34.7859689Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:34.7860097Z ##[endgroup]
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:34.9368894Z Downloading https://services.gradle.org/distributions/gradle-8.9-bin.zip
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:37.0868023Z ............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:38.6079475Z 
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:38.6097719Z Welcome to Gradle 8.9!
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:38.6116899Z 
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:38.6119102Z Here are the highlights of this release:
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:38.6137416Z  - Enhanced Error and Warning Messages
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:38.6157196Z  - IDE Integration Improvements
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:38.6177230Z  - Daemon JVM Information
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:38.6186818Z 
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:38.6197436Z For more details see https://docs.gradle.org/8.9/release-notes.html
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:38.6209767Z 
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:38.8075595Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:23:40.4063207Z Daemon will be stopped at the end of the build 
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:08.8128942Z > Task :bankdemo:preBuild UP-TO-DATE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:08.8130063Z > Task :bankdemo:preCustomSchemeDebugBuild UP-TO-DATE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:08.8187368Z > Task :bankdemo:mergeCustomSchemeDebugNativeDebugMetadata NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:08.9077773Z > Task :bankdemo:checkKotlinGradlePluginConfigurationErrors
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:08.9110434Z > Task :bankdemo:generateCustomSchemeDebugBuildConfig
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:14.4068736Z > Task :bankdemo:checkCustomSchemeDebugAarMetadata
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:14.4077320Z > Task :bankdemo:generateCustomSchemeDebugResValues
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:14.6067659Z > Task :bankdemo:mapCustomSchemeDebugSourceSetPaths
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:14.6077177Z > Task :bankdemo:generateCustomSchemeDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:16.4062554Z > Task :bankdemo:packageCustomSchemeDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:18.5078205Z > Task :bankdemo:parseCustomSchemeDebugLocalResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:18.5101157Z > Task :bankdemo:createCustomSchemeDebugCompatibleScreenManifests
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:18.5131286Z > Task :bankdemo:extractDeepLinksCustomSchemeDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:18.9062195Z > Task :bankdemo:mergeCustomSchemeDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:19.0098730Z > Task :bankdemo:processCustomSchemeDebugMainManifest
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:19.2062211Z > Task :bankdemo:processCustomSchemeDebugManifest
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:19.2065126Z > Task :bankdemo:processCustomSchemeDebugManifestForPackage
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:19.2066293Z > Task :bankdemo:javaPreCompileCustomSchemeDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:20.6085164Z > Task :bankdemo:mergeCustomSchemeDebugShaders
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:20.6139077Z > Task :bankdemo:compileCustomSchemeDebugShaders NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:20.6155659Z > Task :bankdemo:generateCustomSchemeDebugAssets UP-TO-DATE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:20.8097691Z > Task :bankdemo:mergeCustomSchemeDebugAssets
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:20.8107228Z > Task :bankdemo:compressCustomSchemeDebugAssets
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:20.9073094Z > Task :bankdemo:desugarCustomSchemeDebugFileDependencies
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:22.6064994Z > Task :bankdemo:checkCustomSchemeDebugDuplicateClasses
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:22.7062794Z > Task :bankdemo:processCustomSchemeDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:25:52.6079935Z > Task :bankdemo:mergeExtDexCustomSchemeDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:14.3063272Z > Task :bankdemo:mergeLibDexCustomSchemeDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:14.4107767Z > Task :bankdemo:mergeCustomSchemeDebugJniLibFolders
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:14.6121749Z > Task :bankdemo:mergeCustomSchemeDebugNativeLibs NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:14.6147314Z > Task :bankdemo:stripCustomSchemeDebugDebugSymbols NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:14.7083654Z > Task :bankdemo:validateSigningCustomSchemeDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:14.7101044Z > Task :bankdemo:writeCustomSchemeDebugAppMetadata
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:14.7143484Z > Task :bankdemo:writeCustomSchemeDebugSigningConfigVersions
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:14.7177100Z > Task :bankdemo:preHardenedLinksDebugBuild UP-TO-DATE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:14.7197235Z > Task :bankdemo:mergeHardenedLinksDebugNativeDebugMetadata NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:14.7230590Z > Task :bankdemo:generateHardenedLinksDebugBuildConfig
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:14.8077591Z > Task :bankdemo:checkHardenedLinksDebugAarMetadata
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:14.9147624Z > Task :bankdemo:generateHardenedLinksDebugResValues
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:14.9187366Z > Task :bankdemo:mapHardenedLinksDebugSourceSetPaths
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:14.9206764Z > Task :bankdemo:generateHardenedLinksDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:19.0067560Z > Task :bankdemo:mergeHardenedLinksDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:19.1117488Z > Task :bankdemo:packageHardenedLinksDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:19.2074861Z > Task :bankdemo:parseHardenedLinksDebugLocalResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:19.2087380Z > Task :bankdemo:createHardenedLinksDebugCompatibleScreenManifests
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:19.2145516Z > Task :bankdemo:extractDeepLinksHardenedLinksDebug FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:19.4087668Z > Task :bankdemo:processHardenedLinksDebugMainManifest
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:19.4131947Z > Task :bankdemo:processHardenedLinksDebugManifest
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:19.4134823Z > Task :bankdemo:processHardenedLinksDebugManifestForPackage
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:21.5070302Z > Task :bankdemo:processHardenedLinksDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:35.8065728Z > Task :bankdemo:compileHardenedLinksDebugKotlin
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:35.8117401Z > Task :bankdemo:javaPreCompileHardenedLinksDebug FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:35.8118414Z > Task :bankdemo:compileCustomSchemeDebugKotlin
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:42.9064319Z > Task :bankdemo:compileHardenedLinksDebugJavaWithJavac
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:43.1087438Z > Task :bankdemo:compileCustomSchemeDebugJavaWithJavac
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:43.6061656Z > Task :bankdemo:dexBuilderCustomSchemeDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:43.8063224Z > Task :bankdemo:mergeCustomSchemeDebugGlobalSynthetics
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:43.8082404Z > Task :bankdemo:processCustomSchemeDebugJavaRes
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:44.5298930Z > Task :bankdemo:mergeProjectDexCustomSchemeDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:44.5317111Z > Task :bankdemo:mergeHardenedLinksDebugShaders
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:44.5708364Z > Task :bankdemo:compileHardenedLinksDebugShaders NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:44.5740343Z > Task :bankdemo:generateHardenedLinksDebugAssets UP-TO-DATE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:44.6001036Z > Task :bankdemo:mergeHardenedLinksDebugAssets
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:44.6014027Z > Task :bankdemo:compressHardenedLinksDebugAssets FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:44.6217914Z > Task :bankdemo:checkHardenedLinksDebugDuplicateClasses
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:44.6219280Z > Task :bankdemo:desugarHardenedLinksDebugFileDependencies FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:44.7087875Z > Task :bankdemo:mergeExtDexHardenedLinksDebug FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:44.7327507Z > Task :bankdemo:mergeCustomSchemeDebugJavaResource
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:45.2371160Z > Task :bankdemo:dexBuilderHardenedLinksDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:45.3238327Z > Task :bankdemo:mergeHardenedLinksDebugGlobalSynthetics FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:45.3239778Z > Task :bankdemo:processHardenedLinksDebugJavaRes
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:45.8425218Z > Task :bankdemo:mergeHardenedLinksDebugJavaResource
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:45.8805881Z > Task :bankdemo:mergeLibDexHardenedLinksDebug FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.1268797Z > Task :bankdemo:packageCustomSchemeDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.1508271Z > Task :bankdemo:createCustomSchemeDebugApkListingFileRedirect
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.1707955Z > Task :bankdemo:assembleCustomSchemeDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.1727315Z > Task :bankdemo:mergeHardenedLinksDebugJniLibFolders
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.2088216Z > Task :bankdemo:mergeHardenedLinksDebugNativeLibs NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.2107689Z > Task :bankdemo:stripHardenedLinksDebugDebugSymbols NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.2478373Z > Task :bankdemo:validateSigningHardenedLinksDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.2497073Z > Task :bankdemo:writeHardenedLinksDebugAppMetadata
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.2888207Z > Task :bankdemo:writeHardenedLinksDebugSigningConfigVersions
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.2889760Z > Task :bankdemo:preUnverifiedWebDebugBuild UP-TO-DATE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.3148163Z > Task :bankdemo:mergeUnverifiedWebDebugNativeDebugMetadata NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.3247977Z > Task :bankdemo:generateUnverifiedWebDebugBuildConfig
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.3248735Z > Task :bankdemo:mergeProjectDexHardenedLinksDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.3249415Z > Task :bankdemo:checkUnverifiedWebDebugAarMetadata
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.3250096Z > Task :bankdemo:generateUnverifiedWebDebugResValues
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.3250784Z > Task :bankdemo:mapUnverifiedWebDebugSourceSetPaths
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:46.3251474Z > Task :bankdemo:generateUnverifiedWebDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.2097511Z > Task :bankdemo:packageHardenedLinksDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.2137256Z > Task :bankdemo:createHardenedLinksDebugApkListingFileRedirect
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.2138054Z > Task :bankdemo:assembleHardenedLinksDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.2138666Z > Task :bankdemo:packageUnverifiedWebDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.7062993Z > Task :bankdemo:parseUnverifiedWebDebugLocalResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.7114014Z > Task :bankdemo:createUnverifiedWebDebugCompatibleScreenManifests
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.7131904Z > Task :bankdemo:extractDeepLinksUnverifiedWebDebug FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.8075779Z > Task :bankdemo:processUnverifiedWebDebugMainManifest
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.8107202Z > Task :bankdemo:processUnverifiedWebDebugManifest
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.8137760Z > Task :bankdemo:processUnverifiedWebDebugManifestForPackage
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.8165814Z > Task :bankdemo:javaPreCompileUnverifiedWebDebug FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.9071968Z > Task :bankdemo:mergeUnverifiedWebDebugShaders
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.9117191Z > Task :bankdemo:compileUnverifiedWebDebugShaders NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.9118306Z > Task :bankdemo:generateUnverifiedWebDebugAssets UP-TO-DATE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.9137022Z > Task :bankdemo:mergeUnverifiedWebDebugAssets
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.9157238Z > Task :bankdemo:compressUnverifiedWebDebugAssets FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.9177044Z > Task :bankdemo:checkUnverifiedWebDebugDuplicateClasses
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:47.9178237Z > Task :bankdemo:desugarUnverifiedWebDebugFileDependencies FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.1067520Z > Task :bankdemo:mergeExtDexUnverifiedWebDebug FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.1117148Z > Task :bankdemo:mergeLibDexUnverifiedWebDebug FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.1178850Z > Task :bankdemo:mergeUnverifiedWebDebugJniLibFolders
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.1223280Z > Task :bankdemo:mergeUnverifiedWebDebugNativeLibs NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.1258750Z > Task :bankdemo:stripUnverifiedWebDebugDebugSymbols NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.1297041Z > Task :bankdemo:validateSigningUnverifiedWebDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.1337055Z > Task :bankdemo:writeUnverifiedWebDebugAppMetadata
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.1337911Z > Task :bankdemo:writeUnverifiedWebDebugSigningConfigVersions
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.1377134Z > Task :bankdemo:preVerifiedLinksDebugBuild UP-TO-DATE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.1438129Z > Task :bankdemo:mergeVerifiedLinksDebugNativeDebugMetadata NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.1466963Z > Task :bankdemo:generateVerifiedLinksDebugBuildConfig
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.2097330Z > Task :bankdemo:checkVerifiedLinksDebugAarMetadata
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.2117070Z > Task :bankdemo:generateVerifiedLinksDebugResValues
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.3107430Z > Task :bankdemo:mapVerifiedLinksDebugSourceSetPaths
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.3108968Z > Task :bankdemo:generateVerifiedLinksDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:48.7061564Z > Task :bankdemo:mergeUnverifiedWebDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:50.5062122Z > Task :bankdemo:mergeVerifiedLinksDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:50.6070133Z > Task :bankdemo:packageVerifiedLinksDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:50.6112415Z > Task :bankdemo:processUnverifiedWebDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:50.6134839Z > Task :bankdemo:parseVerifiedLinksDebugLocalResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:50.6157481Z > Task :bankdemo:createVerifiedLinksDebugCompatibleScreenManifests
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:50.6179434Z > Task :bankdemo:extractDeepLinksVerifiedLinksDebug FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:50.8077710Z > Task :bankdemo:processVerifiedLinksDebugMainManifest
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:50.8117528Z > Task :bankdemo:processVerifiedLinksDebugManifest
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:50.8118481Z > Task :bankdemo:processVerifiedLinksDebugManifestForPackage
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:26:53.4079512Z > Task :bankdemo:processVerifiedLinksDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:00.1067409Z > Task :bankdemo:compileUnverifiedWebDebugKotlin
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:00.4096116Z > Task :bankdemo:compileUnverifiedWebDebugJavaWithJavac
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:01.4077342Z > Task :bankdemo:compileVerifiedLinksDebugKotlin
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:01.5077472Z > Task :bankdemo:dexBuilderUnverifiedWebDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:01.5127289Z > Task :bankdemo:mergeUnverifiedWebDebugGlobalSynthetics FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:01.6077329Z > Task :bankdemo:processUnverifiedWebDebugJavaRes
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:01.8079980Z > Task :bankdemo:mergeProjectDexUnverifiedWebDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:01.8098674Z > Task :bankdemo:javaPreCompileVerifiedLinksDebug FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:02.1108992Z > Task :bankdemo:mergeUnverifiedWebDebugJavaResource
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:02.1134050Z > Task :bankdemo:compileVerifiedLinksDebugJavaWithJavac
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:02.1166962Z > Task :bankdemo:mergeVerifiedLinksDebugShaders
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:02.1187020Z > Task :bankdemo:compileVerifiedLinksDebugShaders NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:02.1207036Z > Task :bankdemo:generateVerifiedLinksDebugAssets UP-TO-DATE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:02.1217666Z > Task :bankdemo:mergeVerifiedLinksDebugAssets
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:02.2090316Z > Task :bankdemo:compressVerifiedLinksDebugAssets FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:02.2122302Z > Task :bankdemo:checkVerifiedLinksDebugDuplicateClasses
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:02.2163903Z > Task :bankdemo:desugarVerifiedLinksDebugFileDependencies FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:02.4061655Z > Task :bankdemo:mergeExtDexVerifiedLinksDebug FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:02.4077036Z > Task :bankdemo:mergeLibDexVerifiedLinksDebug FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.0064453Z > Task :bankdemo:dexBuilderVerifiedLinksDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.0076643Z > Task :bankdemo:packageUnverifiedWebDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.1063753Z > Task :bankdemo:createUnverifiedWebDebugApkListingFileRedirect
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.1087192Z > Task :bankdemo:assembleUnverifiedWebDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.1087973Z > Task :bankdemo:mergeVerifiedLinksDebugGlobalSynthetics FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.1106952Z > Task :bankdemo:processVerifiedLinksDebugJavaRes
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.3067549Z > Task :bankdemo:mergeProjectDexVerifiedLinksDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.3083981Z > Task :bankdemo:mergeVerifiedLinksDebugJniLibFolders
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.3141156Z > Task :bankdemo:mergeVerifiedLinksDebugNativeLibs NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.3167439Z > Task :bankdemo:stripVerifiedLinksDebugDebugSymbols NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.3207182Z > Task :bankdemo:validateSigningVerifiedLinksDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.3247089Z > Task :bankdemo:writeVerifiedLinksDebugAppMetadata
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.3300636Z > Task :bankdemo:writeVerifiedLinksDebugSigningConfigVersions
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.3400490Z > Task :evildemo:preBuild UP-TO-DATE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.3401014Z > Task :evildemo:preDebugBuild UP-TO-DATE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.3401603Z > Task :evildemo:mergeDebugNativeDebugMetadata NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.3402287Z > Task :evildemo:checkKotlinGradlePluginConfigurationErrors
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.4062639Z > Task :evildemo:generateDebugBuildConfig
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.5061966Z > Task :bankdemo:mergeVerifiedLinksDebugJavaResource
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.8077367Z > Task :evildemo:checkDebugAarMetadata
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.8111433Z > Task :evildemo:generateDebugResValues
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.8147078Z > Task :evildemo:mapDebugSourceSetPaths
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:03.8196913Z > Task :evildemo:generateDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:04.6087337Z > Task :bankdemo:packageVerifiedLinksDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:04.6107328Z > Task :bankdemo:createVerifiedLinksDebugApkListingFileRedirect
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:04.6147130Z > Task :bankdemo:assembleVerifiedLinksDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:04.6167238Z > Task :bankdemo:assembleDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:04.6187028Z > Task :evildemo:packageDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:05.0061726Z > Task :evildemo:parseDebugLocalResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:05.0067138Z > Task :evildemo:createDebugCompatibleScreenManifests
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:05.1089407Z > Task :evildemo:extractDeepLinksDebug FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:05.2087488Z > Task :evildemo:processDebugMainManifest
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:05.2121952Z > Task :evildemo:processDebugManifest
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:05.2140350Z > Task :evildemo:processDebugManifestForPackage
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:05.2164828Z > Task :evildemo:javaPreCompileDebug FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:05.3062484Z > Task :evildemo:mergeDebugShaders
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:05.3102549Z > Task :evildemo:compileDebugShaders NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:05.3127000Z > Task :evildemo:generateDebugAssets UP-TO-DATE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:05.3166881Z > Task :evildemo:mergeDebugAssets
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:05.3186850Z > Task :evildemo:compressDebugAssets FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:05.3187532Z > Task :evildemo:desugarDebugFileDependencies FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:05.5077551Z > Task :evildemo:checkDebugDuplicateClasses
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:05.8062113Z > Task :evildemo:mergeDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:11.9061897Z > Task :evildemo:mergeExtDexDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:11.9066937Z > Task :evildemo:mergeLibDexDebug FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:12.0082236Z > Task :evildemo:mergeDebugJniLibFolders
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:12.0127093Z > Task :evildemo:mergeDebugNativeLibs NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:12.0147026Z > Task :evildemo:stripDebugDebugSymbols NO-SOURCE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:12.3061739Z > Task :evildemo:processDebugResources
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:13.9061670Z > Task :evildemo:validateSigningDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:14.1087501Z > Task :evildemo:writeDebugAppMetadata
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:14.1119304Z > Task :evildemo:writeDebugSigningConfigVersions
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:17.2064036Z > Task :evildemo:compileDebugKotlin
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:17.6067704Z > Task :evildemo:compileDebugJavaWithJavac
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:18.0062267Z > Task :evildemo:dexBuilderDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:18.0065938Z > Task :evildemo:mergeDebugGlobalSynthetics FROM-CACHE
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:18.0087236Z > Task :evildemo:processDebugJavaRes
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:18.3062028Z > Task :evildemo:mergeDebugJavaResource
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:18.3077071Z > Task :evildemo:mergeProjectDexDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:18.7062153Z > Task :evildemo:packageDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:18.7077444Z > Task :evildemo:createDebugApkListingFileRedirect
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:18.7096937Z > Task :evildemo:assembleDebug
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:18.8074420Z 
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:18.8087618Z BUILD SUCCESSFUL in 3m 43s
+fresh-api33	Build all flavors against real HTTPS host	2026-10-27T23:27:18.8104930Z 177 actionable tasks: 150 executed, 27 from cache
+fresh-api33	Free disk for fresh emulator	﻿2026-10-27T23:27:19.1874400Z ##[group]Run sudo rm -rf "$ANDROID_HOME/ndk" "$ANDROID_HOME/cmake" /usr/share/dotnet /opt/ghc /usr/local/share/powershell /usr/share/swift
+fresh-api33	Free disk for fresh emulator	2026-10-27T23:27:19.1875395Z [36;1msudo rm -rf "$ANDROID_HOME/ndk" "$ANDROID_HOME/cmake" /usr/share/dotnet /opt/ghc /usr/local/share/powershell /usr/share/swift[0m
+fresh-api33	Free disk for fresh emulator	2026-10-27T23:27:19.1938923Z shell: /usr/bin/bash -e {0}
+fresh-api33	Free disk for fresh emulator	2026-10-27T23:27:19.1939201Z env:
+fresh-api33	Free disk for fresh emulator	2026-10-27T23:27:19.1939465Z   BANKDEMO_LINK_HOST: adamsoto-cyberfellow.github.io
+fresh-api33	Free disk for fresh emulator	2026-10-27T23:27:19.1939917Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Free disk for fresh emulator	2026-10-27T23:27:19.1940441Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Free disk for fresh emulator	2026-10-27T23:27:19.1940868Z ##[endgroup]
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	﻿2026-10-27T23:27:35.1761664Z ##[group]Run reactivecircus/android-emulator-runner@v2
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1762307Z with:
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1762658Z   api-level: 33
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1763035Z   target: google_apis
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1763414Z   arch: x86_64
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1763786Z   profile: pixel_2
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1764202Z   disable-animations: true
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1765151Z   emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -partition-size 2048
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1766628Z   script: python3 automation/scripts/verify-app-links.py
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	python3 automation/scripts/run-priority-suite.py
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1767270Z   cores: 2
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1767471Z   avd-name: test
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1767691Z   force-avd-creation: true
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1767942Z   emulator-boot-timeout: 600
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1768191Z   emulator-port: 5554
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1768431Z   disable-spellchecker: false
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1768693Z   disable-linux-hw-accel: auto
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1768941Z   enable-hw-keyboard: false
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1769233Z   channel: stable
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1769428Z env:
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1769668Z   BANKDEMO_LINK_HOST: adamsoto-cyberfellow.github.io
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1770104Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1770607Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.1771001Z ##[endgroup]
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2508518Z ##[group]Configure emulator
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2512819Z API level: 33
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2513616Z System image API level: 33
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2519531Z target: google_apis
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2520404Z CPU architecture: x86_64
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2521203Z Hardware profile: pixel_2
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2521947Z Cores: 2
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2525865Z RAM size: 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2527622Z Heap size: 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2528307Z SD card path or size: 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2529765Z Disk size: 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2530407Z AVD name: test
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2531122Z force avd creation: true
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2532042Z Emulator boot timeout: 600
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2533590Z emulator port: 5554
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2534716Z emulator options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -partition-size 2048
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2537924Z disable animations: true
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2538708Z disable spellchecker: false
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2539461Z disable Linux hardware acceleration: false
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2542686Z enable hardware keyboard: false
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2543434Z Channel: 0 (stable)
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2544053Z Script:
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2544884Z python3 automation/scripts/verify-app-links.py
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2546257Z python3 automation/scripts/run-priority-suite.py
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2547444Z Pre emulator launch script:
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2548752Z ##[endgroup]
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2550570Z ##[group]Install Android SDK
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:35.2604700Z [command]/usr/bin/sh -c \yes | sdkmanager --licenses > /dev/null
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:37.6886976Z Installing latest build tools, platform tools, and platform.
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:37.6908406Z [command]/usr/bin/sh -c \sdkmanager --install 'build-tools;37.0.0' platform-tools 'platforms;android-33'> /dev/null
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:45.2547313Z Installing latest emulator.
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:45.2565282Z [command]/usr/bin/sh -c \sdkmanager --install emulator --channel=0 > /dev/null
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:54.7857982Z Installing system images.
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:27:54.7878499Z [command]/usr/bin/sh -c \sdkmanager --install 'system-images;android-33;google_apis;x86_64' --channel=0 > /dev/null
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:00.0605092Z ##[endgroup]
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:00.0605929Z ##[group]Create AVD
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:00.0610641Z Creating AVD.
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:00.0696104Z [command]/usr/bin/sh -c \echo no | avdmanager create avd --force -n test --package 'system-images;android-33;google_apis;x86_64' --device 'pixel_2'
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:01.2016769Z Loading local repository...                                                     
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:01.2035426Z [=========                              ] 25% Loading local repository...       
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:01.2042380Z [=========                              ] 25% Fetch remote repository...        
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:01.2051031Z [=======================================] 100% Fetch remote repository...       
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:01.3632190Z Auto-selecting single ABI x86_64
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.0398256Z [command]/usr/bin/sh -c \printf 'hw.cpu.ncore=2\n' >> /home/runner/.android/avd/test.avd/config.ini
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.0428022Z ##[endgroup]
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.0429503Z ##[group]Launch Emulator
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.0430654Z Starting emulator.
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.0445766Z [command]/usr/bin/sh -c \/usr/local/lib/android/sdk/emulator/emulator -port 5554 -avd test -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -partition-size 2048 &
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.1045493Z INFO         | Android emulator version 37.2.12.0 (build_id 16428233) (CL:N/A)
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.1048970Z INFO         | Graphics backend: gfxstream
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.1050084Z INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-33/google_apis/x86_64/
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7786700Z INFO         | Saving last run QEMU version for the AVD to 2
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7791891Z INFO         | Increasing RAM size to 2048MB
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7793015Z INFO         | Guest GLES Driver: Auto (ext controls)
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7794553Z INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7795961Z INFO         | Checking system compatibility:
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7797245Z INFO         |   Checking: hasSufficientDiskSpace
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7798248Z INFO         |      Ok: Disk space requirements to run avd: `test` are met
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7799180Z INFO         |   Checking: hasSufficientHwGpu
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7800028Z INFO         |      Ok: Hardware GPU compatibility checks are not required
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7801017Z INFO         |   Checking: hasSufficientSystem
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7801955Z INFO         |      Warning: AVD 'test' will run more smoothly with 4 CPU cores (currently using 2)
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7802969Z USER_WARNING | AVD 'test' will run more smoothly with 4 CPU cores (currently using 2).
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7804470Z WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7805460Z ERROR        | Unable to connect to adb daemon on port: 5037
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7806242Z INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.2.12.db, detection is enabled for process: 2821
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7807589Z INFO         | Initializing gfxstream backend
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7951428Z INFO         | startOpenglesRendererImpl: gpu info
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7952142Z INFO         | 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7961941Z INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7963407Z INFO         | Setting ICD filenames for the loader = /usr/local/lib/android/sdk/emulator/lib64/vulkan/vk_swiftshader_icd.json
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7970184Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so]
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7971638Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1]
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7973052Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so]
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.7995768Z INFO         | Added library: /usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8166901Z INFO         | Selecting Vulkan device: SwiftShader Device (Subzero), Version: 1.3.0
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8168082Z INFO         | Using Vulkan externalMemoryMode: OpaqueFd for VkEmulation
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8330984Z INFO         | Format VK_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 does not support YCbCr sampler conversion
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8626280Z INFO         | SharedLibrary::open for [libX11]
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8646824Z WARNING      | Could not open libX11.so, try libX11.so.6
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8647969Z INFO         | SharedLibrary::open for [libX11.so.6]
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8649539Z INFO         | SharedLibrary::open for [libX11-xcb]
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8650596Z WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8653416Z INFO         | SharedLibrary::open for [libX11-xcb.so.1]
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8781696Z INFO         | Initializing VkEmulation features:
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8782959Z INFO         |     glInteropSupported: false
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8783729Z INFO         |     useDeferredCommands: true
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8784598Z INFO         |     createResourceWithRequirements: true
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8785486Z INFO         |     useVulkanComposition: false
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8786265Z INFO         |     useVulkanNativeSwapchain: false
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8787508Z INFO         |     enable guestRenderDoc: false
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8788369Z INFO         |     ASTC LDR emulation mode: Gpu
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8788957Z INFO         |     enable ETC2 emulation: true
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8789513Z INFO         |     enable Ycbcr emulation: false
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8790057Z INFO         |     guestVulkanOnly: false
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8795449Z INFO         |     useDedicatedAllocations: false
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8796214Z INFO         |     guestVulkanMaxApiVersion: 1.3.0
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8797161Z INFO         |     enableProtectedMemoryEmulation: false
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8797848Z INFO         | Graphics Adapter Vendor Google (Google Inc.)
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8798689Z INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8799739Z INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8810051Z INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8813899Z INFO         | Graphics Device Extensions N/A
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8814504Z INFO         | Disabling sparse binding feature support
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8871515Z INFO         | Sending adb public key [QAAAADvyOE4N6awpDnLE9tAUb8N8V1TfYq9N/sOw2lawpQFhdfWArxIM2/QfmGTwOSwr/QuABCiin3XnZEsRpV1vRch+DMvlzWVVJdJLmRalusABTSbWcPOcnDjuKtLQrG4VI66UQQtxLeCtyGvKTZbdNoY7D71I8KOZA0/ukCIpPYG9CzM1ZiIMyBvcnnDWVUwzn+JIW+5OtBfQ7rubWDFmAoCaTp8je3OdmocKBye8KSzFNACKV1t58t/URtKi/KSmJcb0CjDE6i7iqRF73qm+PB6pkNM2CUf/TYyR5HFxIw0S/gApREyBCAR6banFPqNGpFUn3HLxSBig+yp36doCVDcIZU60BH3Yi33FOoH+F9pcpcfHPfkbfBwDWcfysVmx+b5shfJBsRG+TUF20BJm1l/DXH0q2tHnNgBgtkCaSBT59w9J1DaRj6WR+IPyU3cxKR9+isGZWOwhtYsvk1tt8JAXS/5cfAyoV9xawClmL3XOc/QhDXZ8DL9tUYtHKouWvkWCzGiIJbquq/HhBDxws7HosNaV0lUBJdxHwfAh/ft3Eeo7bIgsPZGgQuRnCIKBYfSG/GQiYCUUao0cXjZ8tvl5COWixO0Ku18zsMtZvzoMQxvhTuO4jKkQAzQy3folh55o7r2AP1sfQ93WdqKGEEbJIFdZkIRkqbCa578Mxi4IyUqIUQEAAQA= runner@unknown]
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8887484Z INFO         | Userspace boot properties:
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8893630Z INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8894955Z INFO         |   androidboot.dalvik.vm.heapsize=512m
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8895835Z INFO         |   androidboot.debug.hwui.renderer=skiagl
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8897081Z INFO         |   androidboot.debug.sf.nobootanimation=1
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8897948Z INFO         |   androidboot.hardware=ranchu
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8898759Z INFO         |   androidboot.hardware.gltransport=pipe
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8900219Z INFO         |   androidboot.hardware.vulkan=ranchu
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8901017Z INFO         |   androidboot.logcat=*:V
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8901807Z INFO         |   androidboot.opengles.version=196608
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8902579Z INFO         |   androidboot.qemu=1
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8909622Z INFO         |   androidboot.qemu.adb.pubkey=QAAAADvyOE4N6awpDnLE9tAUb8N8V1TfYq9N/sOw2lawpQFhdfWArxIM2/QfmGTwOSwr/QuABCiin3XnZEsRpV1vRch+DMvlzWVVJdJLmRalusABTSbWcPOcnDjuKtLQrG4VI66UQQtxLeCtyGvKTZbdNoY7D71I8KOZA0/ukCIpPYG9CzM1ZiIMyBvcnnDWVUwzn+JIW+5OtBfQ7rubWDFmAoCaTp8je3OdmocKBye8KSzFNACKV1t58t/URtKi/KSmJcb0CjDE6i7iqRF73qm+PB6pkNM2CUf/TYyR5HFxIw0S/gApREyBCAR6banFPqNGpFUn3HLxSBig+yp36doCVDcIZU60BH3Yi33FOoH+F9pcpcfHPfkbfBwDWcfysVmx+b5shfJBsRG+TUF20BJm1l/DXH0q2tHnNgBgtkCaSBT59w9J1DaRj6WR+IPyU3cxKR9+isGZWOwhtYsvk1tt8JAXS/5cfAyoV9xawClmL3XOc/QhDXZ8DL9tUYtHKouWvkWCzGiIJbquq/HhBDxws7HosNaV0lUBJdxHwfAh/ft3Eeo7bIgsPZGgQuRnCIKBYfSG/GQiYCUUao0cXjZ8tvl5COWixO0Ku18zsMtZvzoMQxvhTuO4jKkQAzQy3folh55o7r2AP1sfQ93WdqKGEEbJIFdZkIRkqbCa578Mxi4IyUqIUQEAAQA= runner@unknown
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8916624Z INFO         |   androidboot.qemu.avd_name=test
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8917609Z INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8918434Z INFO         |   androidboot.qemu.camera_protocol_ver=1
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8919337Z INFO         |   androidboot.qemu.cpuvulkan.version=4202496
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8920362Z INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8921316Z INFO         |   androidboot.qemu.gltransport.name=pipe
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8922141Z INFO         |   androidboot.qemu.hwcodec.avcdec=2
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8922954Z INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8923746Z INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8924696Z INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8925647Z INFO         |   androidboot.qemu.skin=1080x1920
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8926704Z INFO         |   androidboot.qemu.virtiowifi=1
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8927547Z INFO         |   androidboot.qemu.vsync=60
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8928307Z INFO         |   androidboot.serialno=EMULATOR37X2X12X0
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8929552Z INFO         |   androidboot.vbmeta.digest=cc2acf6c582b63336b71fe51ed136e1a7a577e9e868ae7ba916ef6b3965324e5
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8930728Z INFO         |   androidboot.vbmeta.hash_alg=sha256
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8931501Z INFO         |   androidboot.vbmeta.size=6592
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.8932236Z INFO         |   androidboot.veritymode=enforcing
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.9267908Z WARNING: cannnot unmap ptr 0x7f1114e01000 as it is in the protected range from 0x7f1094e00000 to 0x7f1115000000
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:02.9797480Z INFO         | Monitoring duration of emulator setup.
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:03.9545643Z INFO         | Successfully initialized netsim WiFi
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:03.9558965Z INFO         | Activated packet streamer for bluetooth emulation
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:03.9637837Z INFO         | Setting display: 0 configuration to: 1080x1920, dpi: 420x420 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:03.9639108Z INFO         | setDisplayActiveConfig: id:0, 1080x1920
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:03.9647562Z INFO         | emulatorSetupEnvironment: Environment scene is not required
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:03.9736075Z USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:03.9761504Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:04.0770885Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:12.0525356Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:12.0560969Z * daemon not running; starting now at tcp:5037
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:12.3328903Z * daemon started successfully
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:12.3337044Z adb: device offline
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:12.3348395Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:14.3437848Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:14.3457064Z adb: device offline
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:14.3457834Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:16.3544086Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:16.3653950Z adb: device offline
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:16.3677589Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:18.3734963Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:18.3822961Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:18.3823951Z adb: device offline
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:20.3998490Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:20.6986735Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:22.7745900Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:22.8777050Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:24.8917975Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:24.9816782Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:26.9927926Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:27.0565820Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:29.0607063Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:29.1185142Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:31.1263948Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:31.1772893Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:33.1867918Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:33.2293396Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:35.2372929Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:35.2743827Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:37.2838047Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:37.3697932Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:39.3484066Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:39.4061218Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:41.4160317Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:41.4749693Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:43.4837999Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:43.5062560Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:45.5106999Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:45.5661422Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:47.5754548Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:47.5930084Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:49.6033221Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:49.6556850Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:51.6655726Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:51.7175761Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:53.7250921Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:53.7492855Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:55.7587928Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:55.8037026Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:57.8090413Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:57.8292658Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:59.8378092Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:29:59.8697934Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:01.8744084Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:01.9008688Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:03.9138034Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:03.9646943Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:05.9686336Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:06.0208087Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:08.0367972Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:08.1064288Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:10.1161309Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:10.2178364Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:12.2348292Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:12.4541510Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:14.4750480Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:14.5569771Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:16.6368173Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:16.9157003Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:18.9747862Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:19.1839454Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:21.1907980Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:21.3030907Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:23.3163466Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:23.7772807Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:25.7888026Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:26.1051250Z 1
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:26.1137879Z Emulator booted.
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:26.1197649Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell input keyevent 82
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:27.2333149Z Disabling animations.
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:27.2395252Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global window_animation_scale 0.0
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:27.8692545Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global transition_animation_scale 0.0
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:28.2157849Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global animator_duration_scale 0.0
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:28.8877965Z ##[endgroup]
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:28.8952914Z [command]/usr/bin/sh -c python3 automation/scripts/verify-app-links.py
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:29.0497336Z /home/runner/work/MobileSecurity-Group6-trust-me-once-android/MobileSecurity-Group6-trust-me-once-android/automation/scripts/verify-app-links.py:70: SyntaxWarning: invalid escape sequence '\&'
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:29.0521661Z   argv = ['adb', 'shell', 'am', 'start', '-W', '-a', 'android.intent.action.VIEW', '-c', 'android.intent.category.BROWSABLE', '-d', f'https://{HOST}/transfer?to=A-2001\&amount=100\&memo=routing']
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:30.0827510Z INFO         | Boot completed in 87898 ms
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:30:30.0857440Z INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:31:55.1517521Z [command]/usr/bin/sh -c python3 automation/scripts/run-priority-suite.py
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:05.9053286Z Launcher intent: Starting: Intent { cmp=com.group6.bankdemo/.ui.LoginActivity }
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:05.9098717Z Status: ok
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:05.9157125Z LaunchState: COLD
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:05.9197064Z Activity: com.group6.bankdemo/.ui.LoginActivity
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:05.9253495Z TotalTime: 3450
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:05.9277427Z WaitTime: 3494
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:05.9334112Z Complete
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:20.2977689Z UAUTH-01: PASS experiments/evidence/UAUTH-01_CI-20261027T233155Z-UAUTH-01_customScheme
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:31.3509128Z Launcher intent: Starting: Intent { cmp=com.group6.bankdemo/.ui.LoginActivity }
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:31.3536983Z Status: ok
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:31.3538721Z LaunchState: COLD
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:31.3558230Z Activity: com.group6.bankdemo/.ui.LoginActivity
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:31.3576975Z TotalTime: 5119
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:31.3597349Z WaitTime: 5122
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:31.3598237Z Complete
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:46.0345328Z UAUTH-02: PASS experiments/evidence/UAUTH-02_CI-20261027T233155Z-UAUTH-02_hardenedLinks
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:55.3697752Z Launcher intent: Starting: Intent { cmp=com.group6.bankdemo/.ui.LoginActivity }
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:55.3757763Z Status: ok
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:55.3779619Z LaunchState: COLD
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:55.3827044Z Activity: com.group6.bankdemo/.ui.LoginActivity
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:55.3880423Z TotalTime: 5237
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:55.3935085Z WaitTime: 5248
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:32:55.3975693Z Complete
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:12.2918289Z INTEG-01: PASS experiments/evidence/INTEG-01_CI-20261027T233155Z-INTEG-01_hardenedLinks
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:18.7432088Z Launcher intent: Starting: Intent { cmp=com.group6.bankdemo/.ui.LoginActivity }
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:18.7450882Z Status: ok
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:18.7462052Z LaunchState: UNKNOWN (0)
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:18.7462906Z Activity: com.group6.bankdemo/.ui.LoginActivity
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:18.7463685Z WaitTime: 1625
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:18.7464298Z Complete
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:34.0470006Z Waiting for BankDemo foreground UI, attempt=3, visible=Tue, Oct 27 | Phone | Messages | BankDemo (hardened) | Chrome | Camera
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:38.3553531Z Relaunch result: Starting: Intent { cmp=com.group6.bankdemo/.ui.LoginActivity }
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:38.3613932Z Status: ok
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:38.3657249Z LaunchState: WARM
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:38.3705165Z Activity: com.group6.bankdemo/.ui.LoginActivity
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:38.3736907Z TotalTime: 3962
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:38.3787656Z WaitTime: 4219
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:38.3807222Z Complete
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:55.8795875Z POS-01: PASS experiments/evidence/POS-01_CI-20261027T233155Z-POS-01_hardenedLinks
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:55.8987973Z ##[group]Terminate Emulator
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:55.9017570Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 emu kill
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:55.9101241Z INFO         | Wait for emulator (pid 2821) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:55.9103420Z 
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:55.9136223Z OK: killing emulator, bye bye
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:55.9158960Z OK
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:55.9178045Z ##[endgroup]
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:55.9307146Z USER_INFO    | Snapshots have been disabled by the user, save request is ignored.
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:55.9313613Z INFO         | Saving snapshot 'default_boot' took 1 ms
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:56.1433820Z ERROR        | stop: Not implemented
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:56.1457485Z WARNING      | Emulator client has not yet been configured.. Call configure me first!
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:56.2231723Z INFO         | removeAll
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:56.2662075Z WARNING      | Netsim Wifi dns:///localhost:46503 is gone due to Stream removed (CANCELLED)
+fresh-api33	Fresh Pixel 2 API 33 runtime and domain verification	2026-10-27T23:33:56.2707935Z INFO         | ipv6:%5B::1%5D:46503: Got goaway [2] err=UNAVAILABLE:GOAWAY received; Error code: 2; Debug Text: Cancelling all calls {http2_error:2}
+fresh-api33	Upload only this run evidence	﻿2026-10-27T23:33:56.8082498Z ##[group]Run actions/upload-artifact@v4
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:56.8082819Z with:
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:56.8083035Z   name: fresh-api33-40601790957-1
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:56.8083305Z   path: experiments/evidence/
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:56.8083564Z   retention-days: 90
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:56.8083794Z   if-no-files-found: warn
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:56.8084029Z   compression-level: 6
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:56.8084249Z   overwrite: false
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:56.8084469Z   include-hidden-files: false
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:56.8084704Z env:
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:56.8084950Z   BANKDEMO_LINK_HOST: adamsoto-cyberfellow.github.io
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:56.8085590Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:56.8086096Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.20-1/x64
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:56.8086754Z   ANDROID_AVD_HOME: /home/runner/.android/avd
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:56.8087040Z ##[endgroup]
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:57.0671503Z (node:3575) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:57.0724101Z (Use `node --trace-deprecation ...` to show where the warning was created)
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:57.2120356Z With the provided path, there will be 48 files uploaded
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:57.2197039Z Artifact name is valid!
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:57.2216735Z Root directory input is valid!
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:57.3747163Z Beginning upload of artifact content to blob storage
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:57.4938368Z (node:3575) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:57.5691701Z Uploaded bytes 358305
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:57.5892232Z Finished uploading artifact content to blob storage!
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:57.5893526Z SHA256 digest of uploaded artifact zip is 9c6ff9fc2c1aa1fe50af468bedb543d6761e52bfb1ad331cbb80adbcac14a1e4
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:57.5894335Z Finalizing artifact upload
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:57.9675151Z Artifact fresh-api33-40601790957-1.zip successfully finalized. Artifact ID 12779218223
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:57.9677341Z Artifact fresh-api33-40601790957-1 has been successfully uploaded! Final size is 358305 bytes. Artifact ID is 12779218223
+fresh-api33	Upload only this run evidence	2026-10-27T23:33:57.9684666Z Artifact download URL: https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/40601790957/artifacts/12779218223
+fresh-api33	Post Run actions/setup-java@v4	﻿2026-10-27T23:33:57.9919254Z Post job cleanup.
+fresh-api33	Post Run actions/setup-java@v4	2026-10-27T23:33:58.1470057Z (node:3590) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+fresh-api33	Post Run actions/setup-java@v4	2026-10-27T23:33:58.1471868Z (Use `node --trace-deprecation ...` to show where the warning was created)
+fresh-api33	Post Run actions/checkout@v4	﻿2026-10-27T23:33:58.1751809Z Post job cleanup.
+fresh-api33	Post Run actions/checkout@v4	2026-10-27T23:33:58.3505274Z [command]/usr/bin/git version
+fresh-api33	Post Run actions/checkout@v4	2026-10-27T23:33:58.3595638Z git version 2.55.0
+fresh-api33	Post Run actions/checkout@v4	2026-10-27T23:33:58.3640423Z Temporarily overriding HOME='/home/runner/work/_temp/e72e6d61-615e-4316-a29a-974cdba26f40' before making global git config changes
+fresh-api33	Post Run actions/checkout@v4	2026-10-27T23:33:58.3679331Z Adding repository directory to the temporary git global config as a safe directory
+fresh-api33	Post Run actions/checkout@v4	2026-10-27T23:33:58.3684711Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MobileSecurity-Group6-trust-me-once-android/MobileSecurity-Group6-trust-me-once-android
+fresh-api33	Post Run actions/checkout@v4	2026-10-27T23:33:58.3712644Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+fresh-api33	Post Run actions/checkout@v4	2026-10-27T23:33:58.3824181Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+fresh-api33	Post Run actions/checkout@v4	2026-10-27T23:33:58.4257807Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+fresh-api33	Post Run actions/checkout@v4	2026-10-27T23:33:58.4310002Z http.https://github.com/.extraheader
+fresh-api33	Post Run actions/checkout@v4	2026-10-27T23:33:58.4344825Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+fresh-api33	Post Run actions/checkout@v4	2026-10-27T23:33:58.4448588Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+fresh-api33	Post Run actions/checkout@v4	2026-10-27T23:33:58.4811883Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+fresh-api33	Post Run actions/checkout@v4	2026-10-27T23:33:58.4854514Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+fresh-api33	Complete job	﻿2026-10-27T23:33:58.5275301Z Cleaning up orphan processes
+fresh-api33	Complete job	2026-10-27T23:33:58.5791286Z Terminate orphan process: pid (2919) (adb)
+fresh-api33	Complete job	2026-10-27T23:33:58.5903279Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
