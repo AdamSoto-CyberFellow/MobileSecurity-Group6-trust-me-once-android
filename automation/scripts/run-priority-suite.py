@@ -50,10 +50,19 @@ def screen_text(xml):
 def start_clean(auth):
     result=adb("shell","pm","clear",BANK)
     assert "Success" in result, f"pm clear not successful: {result}"
-    adb("shell","am","start","-W","-n",BANK+"/.ui.LoginActivity")
-    time.sleep(1)
-    xml=dump()
-    assert "Signed out" in screen_text(xml), f"Reset state unconfirmed: {screen_text(xml)}"
+    launch=adb("shell","am","start","-W","-n",BANK+"/.ui.LoginActivity")
+    print("Launcher intent: "+launch.strip(),flush=True)
+    xml=""
+    for attempt in range(10):
+        time.sleep(2)
+        xml=dump()
+        if "Signed out" in screen_text(xml):
+            break
+        if attempt in (2,5,8):
+            print(f"Waiting for BankDemo foreground UI, attempt={attempt+1}, visible={screen_text(xml)[:180]}",flush=True)
+            print("Relaunch result: "+adb("shell","am","start","-W","-n",BANK+"/.ui.LoginActivity").strip(),flush=True)
+    else:
+        raise AssertionError(f"Reset state unconfirmed after retries: {screen_text(xml)}")
     if auth:
         element=next((n for n in ET.fromstring(xml).iter("node") if n.get("resource-id")==BANK+":id/btn_login"),None)
         assert element is not None, "Login button not found"
@@ -136,6 +145,15 @@ def main():
         report["status"]="FAILED"
         report["error"]=str(exc)
         print(f"FAILED: {exc}",file=sys.stderr)
+        diagnostics=[]
+        for label, argv in [
+            ("Foreground activity",("shell","dumpsys","activity","activities")),
+            ("Android app crashes",("logcat","-d","-v","threadtime","-s","AndroidRuntime:E","ActivityTaskManager:I","BankDemo:V","*:S")),
+            ("Packages",("shell","pm","path",BANK))
+        ]:
+            try: diagnostics.append(f"## {label}\n"+adb(*argv,check=False))
+            except Exception as diagnostic_exc: diagnostics.append(f"{label}: {diagnostic_exc}")
+        (OUT/"FAILURE-DIAGNOSTICS.txt").write_text("\n\n".join(diagnostics)+"\n")
     finally:
         report["completed_utc"]=dt.datetime.now(dt.timezone.utc).isoformat()
         (OUT/"PRIORITY-SUITE-STATUS.json").write_text(json.dumps(report,indent=2)+"\n")
