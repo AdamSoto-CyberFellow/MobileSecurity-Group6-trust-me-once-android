@@ -1,3 +1,5 @@
+> **October 27 update:** Real public-host App Links verification and a fresh API 33 runtime run passed. See [current reproduction evidence and teammate next steps](applinks-runtime-reproduction-2026-10-27.md). Earlier `bankdemo.test` results below remain historical; independent human runtime sign-off remains pending.
+
 # Adam → Ashley: observed API 33 results (2026-10-27)
 
 ## Execution provenance

@@ -1,3 +1,5 @@
+> **October 27 update:** Real public-host App Links verification and a fresh API 33 runtime run passed. See [current reproduction evidence and teammate next steps](applinks-runtime-reproduction-2026-10-27.md). Earlier `bankdemo.test` results below remain historical; independent human runtime sign-off remains pending.
+
 # Getting our Android test environment ready
 
 I'm using this guide to keep our setup consistent before we start testing deep links. Our baseline is Android 13 (API 33), with one BankDemo flavor installed alongside EvilDemo.

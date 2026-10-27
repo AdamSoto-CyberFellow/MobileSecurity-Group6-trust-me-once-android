@@ -1,0 +1,26 @@
+{
+  "case_id": "UAUTH-02",
+  "run_id": "CI-20261027T233155Z-UAUTH-02",
+  "attack_vector": "unauthenticated",
+  "flavor": "hardenedLinks",
+  "source_commit": "dde589829ba5e166e5a0a587e0286662eb82723a",
+  "git_dirty_before_run": true,
+  "emulator": "emulator-5554",
+  "api_level": "33",
+  "device_properties": {
+    "ro.build.version.release": "13",
+    "ro.product.cpu.abi": "x86_64",
+    "ro.build.fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys"
+  },
+  "initial_auth_state": "signed-out",
+  "auth_state_note": "Reported by operator, not independently attested",
+  "uri": "https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amount=5000&memo=evil",
+  "delivery_method": "explicit",
+  "routing_claim_permitted": false,
+  "observed_result": "UNASSESSED; inspect logcat, intent result and app state",
+  "captured_utc": "2026-10-27T23:32:42.679940+00:00",
+  "intent_exit_code": 0,
+  "logcat_sha256": "6b2d915d76a098973496382d02c72dca41798ae427030626d705788c480be582",
+  "screenshot_saved": true,
+  "app_links_command_exit_code": 0
+}
