@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -100,17 +101,20 @@ def run():
     cleared = device("logcat", "-c")
     if cleared.returncode:
         raise RuntimeError(f"Unable to clear Logcat: {cleared.stderr}")
-    launch = [*prefix, "shell", "am", "start", "-W", "-a", "android.intent.action.VIEW",
-              "-c", "android.intent.category.BROWSABLE", "-d", args.url]
+    intent_parts = ["am", "start", "-W", "-a", "android.intent.action.VIEW",
+                    "-c", "android.intent.category.BROWSABLE", "-d", args.url]
     if args.mode == "explicit":
-        launch += ["-n", BANK_ACTIVITY]
+        intent_parts += ["-n", BANK_ACTIVITY]
+    # Android's remote shell would otherwise treat URI '&' as a command separator.
+    # Quote the complete remote command, not just the local Python argv.
+    launch = [*prefix, "shell", shlex.join(intent_parts)]
     attempt = command(launch)
     time.sleep(args.wait)
     logs = device("logcat", "-d", "-v", "threadtime", "-s", "BankDemo:V", "EvilDemo:V", "*:S")
     links = device("shell", "pm", "get-app-links", BANK_PACKAGE)
     screenshot = command([*prefix, "exec-out", "screencap", "-p"], binary=True)
     (folder / "intent-command.txt").write_text(
-        " ".join(launch[3:-1]) + "\nexit_code=" + str(attempt.returncode) +
+        shlex.join(launch) + "\nexit_code=" + str(attempt.returncode) +
         "\nstdout:\n" + attempt.stdout + "\nstderr:\n" + attempt.stderr,
         encoding="utf-8")
     (folder / "logcat.txt").write_text(logs.stdout + logs.stderr, encoding="utf-8")
