@@ -1,0 +1,26 @@
+{
+  "case_id": "POS-01",
+  "run_id": "CI-20261027T234314Z-POS-01",
+  "attack_vector": "positive-control",
+  "flavor": "hardenedLinks",
+  "source_commit": "d5b831bc094debc6a69e3d35275c68732e7a8152",
+  "git_dirty_before_run": true,
+  "emulator": "emulator-5554",
+  "api_level": "33",
+  "device_properties": {
+    "ro.build.version.release": "13",
+    "ro.product.cpu.abi": "x86_64",
+    "ro.build.fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys"
+  },
+  "initial_auth_state": "signed-in-alice",
+  "auth_state_note": "Reported by operator, not independently attested",
+  "uri": "https://bankdemo.test/transfer?to=A-2001&amount=100&memo=ci&ts=1793144688&nonce=5be5b4cf93f08905&sig=cf99c72fa2c944bddf90044f1b5484f546d07b499b9d3e92daa765d8af8cbec2",
+  "delivery_method": "explicit",
+  "routing_claim_permitted": false,
+  "observed_result": "UNASSESSED; inspect logcat, intent result and app state",
+  "captured_utc": "2026-10-27T23:44:52.535394+00:00",
+  "intent_exit_code": 0,
+  "logcat_sha256": "46acd56ffef6e826aecc6c6ac05cb231691240d004499fabbd292fca7b8eda4b",
+  "screenshot_saved": true,
+  "app_links_command_exit_code": 0
+}
