@@ -1,0 +1,39 @@
+# Evidence store
+
+Logs, screenshots, and metadata backing every row in `../results.csv`. Every folder
+here maps to a run; every run in the CSV points to a folder here. No dangling
+references in either direction.
+
+## Naming rule
+
+```
+<case_id>_<run_id>_<flavor>/
+```
+
+For example: `UAUTH-01_CI-20261027T210324Z-UAUTH-01_customScheme/`
+
+- `case_id` — the test case (e.g. `UAUTH-01`, `INTEG-01`, `POS-01`)
+- `run_id` — unique run identifier (CI runs use a UTC timestamp, e.g.
+  `CI-20261027T210324Z-UAUTH-01`)
+- `flavor` — `customScheme` | `unverifiedWeb` | `verifiedLinks` | `hardenedLinks`
+
+## What each run folder contains
+
+The CI harness saves a consistent set of files per run:
+
+- `assertions.json` — the automated pass/fail checks for the case
+- `logcat.txt` — raw Logcat capture (the `DECISION=` / `ACTION=` lines)
+- `metadata.json` — case, run, source commit, emulator, device props, login state
+- `intent-command.txt` — the exact command used to deliver the payload
+- `app-links.txt` — `pm get-app-links` output at the time of the run
+- `post-action-ui.xml` / `post-action-text.txt` — the app's UI state after delivery
+- `screenshot.png` — screenshot of the resulting screen
+
+## Suite-level file
+
+- `PRIORITY-SUITE-STATUS.json` — machine-generated summary across all cases in a run.
+
+## Recording rule
+
+Keep the `case_id`, `run_id`, and `flavor` in a folder name identical to the matching
+row in `../results.csv`, so the two always line up.
