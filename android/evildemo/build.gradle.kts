@@ -3,6 +3,9 @@ plugins {
     alias(libs.plugins.kotlin.android)
 }
 
+val linkHost = providers.gradleProperty("linkHost").getOrElse("bankdemo.test")
+require(linkHost.matches(Regex("[a-z0-9]+(?:[.-][a-z0-9]+)*"))) { "linkHost must be a lowercase DNS hostname" }
+
 android {
     namespace = "com.group6.evildemo"
     compileSdk = 34
@@ -13,6 +16,8 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "LINK_HOST", "\"$linkHost\"")
+        manifestPlaceholders["linkHost"] = linkHost
     }
 
     buildTypes {

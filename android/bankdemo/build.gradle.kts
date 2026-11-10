@@ -3,6 +3,9 @@ plugins {
     alias(libs.plugins.kotlin.android)
 }
 
+val linkHost = providers.gradleProperty("linkHost").getOrElse("bankdemo.test")
+require(linkHost.matches(Regex("[a-z0-9]+(?:[.-][a-z0-9]+)*"))) { "linkHost must be a lowercase DNS hostname" }
+
 android {
     namespace = "com.group6.bankdemo"
     compileSdk = 34
@@ -21,7 +24,8 @@ android {
         // deep links. This is NOT a real secret and exists only so the testbed
         // can demonstrate signed-link validation end to end.
         buildConfigField("String", "LINK_HMAC_KEY", "\"trust-me-once-demo-key-v1\"")
-        buildConfigField("String", "LINK_HOST", "\"bankdemo.test\"")
+        buildConfigField("String", "LINK_HOST", "\"$linkHost\"")
+        manifestPlaceholders["linkHost"] = linkHost
         buildConfigField("String", "LINK_SCHEME", "\"bankdemo\"")
     }
 

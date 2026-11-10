@@ -1,0 +1,26 @@
+{
+  "case_id": "UAUTH-02",
+  "run_id": "CI-20261110T220218Z-UAUTH-02",
+  "attack_vector": "unauthenticated",
+  "flavor": "hardenedLinks",
+  "source_commit": "90ae150bcd4576592069db51b4b0f85e6f6c5cac",
+  "git_dirty_before_run": true,
+  "emulator": "emulator-5554",
+  "api_level": "33",
+  "device_properties": {
+    "ro.build.version.release": "13",
+    "ro.product.cpu.abi": "x86_64",
+    "ro.build.fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys"
+  },
+  "initial_auth_state": "signed-out",
+  "auth_state_note": "Reported by operator, not independently attested",
+  "uri": "https://bankdemo.test/transfer?to=A-2001&amount=5000&memo=evil",
+  "delivery_method": "explicit",
+  "routing_claim_permitted": false,
+  "observed_result": "UNASSESSED; inspect logcat, intent result and app state",
+  "captured_utc": "2026-11-10T22:02:59.337985+00:00",
+  "intent_exit_code": 0,
+  "logcat_sha256": "4ca8018d87c438d3d8dfc769d2b596496c635b6c6819d6ac0d573defb2ec07a9",
+  "screenshot_saved": true,
+  "app_links_command_exit_code": 0
+}

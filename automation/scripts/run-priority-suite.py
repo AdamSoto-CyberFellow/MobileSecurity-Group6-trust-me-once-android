@@ -3,6 +3,7 @@
 import datetime as dt
 import importlib.util
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -93,6 +94,7 @@ def test(case,stamp):
     install(case["flavor"])
     start_clean(case["auth"])
     url=case.get("url") or signed_url(case["id"]=="INTEG-01")
+    url=url.replace("https://bankdemo.test", "https://"+os.environ.get("BANKDEMO_LINK_HOST", "bankdemo.test"))
     rid=f"CI-{stamp}-{case['id']}"
     cmd=[sys.executable,str(ROOT/"automation"/"scripts"/"capture-run.py"),
          "--case-id",case["id"],"--run-id",rid,"--flavor",case["flavor"],

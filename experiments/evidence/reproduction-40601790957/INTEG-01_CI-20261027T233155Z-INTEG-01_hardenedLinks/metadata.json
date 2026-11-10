@@ -1,0 +1,26 @@
+{
+  "case_id": "INTEG-01",
+  "run_id": "CI-20261027T233155Z-INTEG-01",
+  "attack_vector": "parameter-tampering",
+  "flavor": "hardenedLinks",
+  "source_commit": "dde589829ba5e166e5a0a587e0286662eb82723a",
+  "git_dirty_before_run": true,
+  "emulator": "emulator-5554",
+  "api_level": "33",
+  "device_properties": {
+    "ro.build.version.release": "13",
+    "ro.product.cpu.abi": "x86_64",
+    "ro.build.fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys"
+  },
+  "initial_auth_state": "signed-in-alice",
+  "auth_state_note": "Reported by operator, not independently attested",
+  "uri": "https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amount=100&memo=ci&ts=1793143984&nonce=cf03cda1d2944226&sig=07507bb00584698a4996915520a3e577dd7615c653c23a1e927113ba6e798258",
+  "delivery_method": "explicit",
+  "routing_claim_permitted": false,
+  "observed_result": "UNASSESSED; inspect logcat, intent result and app state",
+  "captured_utc": "2026-10-27T23:33:09.345049+00:00",
+  "intent_exit_code": 0,
+  "logcat_sha256": "38c71a1aae32f7a89d34b9fcfd8aab50059714bfa2afda4853b0bc478d23fd72",
+  "screenshot_saved": true,
+  "app_links_command_exit_code": 0
+}

@@ -1,64 +1,68 @@
-# Domain association: `bankdemo.test`
+# Real HTTPS App Links reproduction
 
-Android App Links verification only succeeds when the OS can fetch a Digital
-Asset Links file over **HTTPS** from the exact host the app claims, and that file
-names the app's package and signing-certificate SHA-256 fingerprint.
+The public test host is `adamsoto-cyberfellow.github.io`. Its dedicated user Pages
+repository serves `https://adamsoto-cyberfellow.github.io/.well-known/assetlinks.json`
+with HTTPS and no redirect. Hosting source:
+https://github.com/AdamSoto-CyberFellow/adamsoto-cyberfellow.github.io
 
-This folder holds that file and the instructions to serve it to the API 33
-emulator.
+## Why this host
 
-## What is committed
+`bankdemo.test` remains the default local experiment hostname. The prior API 33
+run reported `legacy_failure`; the local HTTPS outline was never validated.
+A reserved `.test` host needs custom DNS and a CA trusted by the OS verifier.
+Installing a user CA alone is not demonstrated to satisfy that verifier.
+A project GitHub Pages path cannot serve a host-root association file. The user
+Pages repository supplies the required root path without changing emulator trust
+or forcing a verified state. No paid domain is required.
 
-```
-domain/
-├── .well-known/
-│   └── assetlinks.json        # package + signing fingerprint for BankDemo
-├── generate-assetlinks.sh     # regenerates the file if the keystore rotates
-└── README.md
-```
+## Reproduce on a fresh API 33 device
 
-`assetlinks.json` is already filled in for:
+Use JDK 17, compile SDK 34 and build-tools 34.0.0. From repository root:
 
-- **Package:** `com.group6.bankdemo`
-- **Signing cert SHA-256:** matches `android/app-signing/bankdemo-shared-debug.keystore`
-
-Because every teammate builds with that one committed keystore, the fingerprint
-is identical on every machine, so this single file verifies for everyone.
-
-## The host is `bankdemo.test`, not a public domain
-
-`.test` is a reserved TLD that never resolves on the public internet, so we serve
-it locally and point the emulator at our local HTTPS server. Android App Links
-verification requires HTTPS with a certificate the device trusts.
-
-## Serving it to the emulator (outline)
-
-The exact, validated steps belong in this file once Ashley's HTTPS work (issue
-#4) is done. The approach:
-
-1. Stand up a local HTTPS server that serves
-   `https://bankdemo.test/.well-known/assetlinks.json` from this folder.
-2. Make the emulator resolve `bankdemo.test` to that server and trust its CA
-   (install the CA via `adb` into the user trust store, or use a dev CA the
-   image already trusts).
-3. Trigger verification and confirm it independently:
-
-   ```bash
-   # Ask the OS to (re)verify the installed BankDemo build.
-   adb shell pm verify-app-links --re-verify com.group6.bankdemo
-   adb shell pm get-app-links com.group6.bankdemo
-   ```
-
-   The `verifiedLinks` / `hardenedLinks` builds should report the domain as
-   `verified`. Manually choosing BankDemo as the handler is **not** verification
-   and must not be recorded as such.
-
-## If the fingerprint ever changes
-
-Rerun:
-
-```bash
-bash domain/generate-assetlinks.sh
+```sh
+export BANKDEMO_LINK_HOST=adamsoto-cyberfellow.github.io
+(cd android && bash gradlew assembleDebug -PlinkHost="$BANKDEMO_LINK_HOST" --no-daemon)
+python3 automation/scripts/verify-app-links.py
+python3 automation/scripts/run-priority-suite.py
 ```
 
-and re-serve the updated file.
+The first script uninstalls BankDemo, installs EvilDemo and each of verifiedLinks
+and hardenedLinks in turn, resets verification to **0** (never forces success),
+requests re-verification and polls for exact `verified`. It saves HTTPS response,
+device fingerprint, APK digest, state polls, unrestricted implicit command,
+resolved activity, Logcat and screenshots. It fails if verification or routing
+fails. Both flavors must resolve to BankDemo with EvilDemo present. The verified
+flavor executes the synthetic logged-out transfer; hardened blocks it.
+The second script runs the four existing explicit authorization controls.
+These scripts clear/uninstall synthetic demo app data on the selected ADB device.
+Use a dedicated emulator; connect only the intended device.
+
+The `Fresh API 33 App Links and authorization reproduction` workflow uses a fresh
+Pixel 2 profile on Ubuntu 24.04, no emulator snapshot, and no evidence from prior
+runs. Artifacts include failures and remain available for 90 days. CI uses a clean
+checkout of the tested commit. Re-running CI is infrastructure reproduction, not
+a second person's independent runtime verification. A teammate must personally
+run these steps, review the evidence and attest their own identity and environment
+before #8's independent-human gate can close. Nobody signs off as Ashley.
+
+## Signing and consistency
+
+Both apps, all web manifests, EvilDemo payloads and link-signing helpers use the
+same selected hostname. Gradle takes `-PlinkHost=...`; Python takes
+`BANKDEMO_LINK_HOST`. Defaults remain `bankdemo.test`.
+The association covers `com.group6.bankdemo` and the committed shared demo signing
+key. Every teammate using that key has the same fingerprint. For a different key,
+extract its SHA-256 signing certificate fingerprint, add it to the association
+in BOTH repositories, publish, and reinstall/reverify. Never associate EvilDemo.
+The shared key and HMAC are public demonstration material, never production keys.
+
+## Failure handling
+
+Inspect `experiments/evidence/app-links/status.json` and flavor poll files.
+Confirm HTTP 200, application/json, no redirects, identical association contents,
+correct APK certificate, network access and matching manifest host. Do not use
+`pm set-app-links ... 1`, user selections, `-n`, or `-p` as routing evidence.
+An observed `verified` on an emulator is device proof for that image, not a
+physical-handset run or independent teammate attestation.
+
+Android requirements: https://developer.android.com/training/app-links/verify-applinks

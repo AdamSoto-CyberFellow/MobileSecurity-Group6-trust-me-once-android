@@ -1,0 +1,11 @@
+{
+  "workflow_run_id": 40601790957,
+  "artifact_id": 12779218223,
+  "artifact_name": "fresh-api33-40601790957-1",
+  "github_artifact_digest": "sha256:9c6ff9fc2c1aa1fe50af468bedb543d6761e52bfb1ad331cbb80adbcac14a1e4",
+  "pr_head_commit": "03de4325213555a65a6820177677f1735d16ccd6",
+  "checkout_merge_commit": "dde589829ba5e166e5a0a587e0286662eb82723a",
+  "public_host_repository_commit": "9cdc02b",
+  "human_independent_runtime_verification": false,
+  "note": "Raw evidence copied unchanged into this run-specific directory. Original evidence_dir values are relative to the CI workspace, beneath this directory after archival. git_dirty_before_run includes intentional removal of tracked historical evidence and newly generated evidence, not a code change."
+}

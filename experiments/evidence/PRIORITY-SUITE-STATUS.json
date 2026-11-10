@@ -1,13 +1,13 @@
 {
-  "started_utc": "20261027T210324Z",
+  "started_utc": "20261110T220218Z",
   "status": "PASSED",
   "scope": "explicit BankDemo authorization ONLY, no verified domain or OS routing claims",
   "cases": [
     {
       "case_id": "UAUTH-01",
-      "run_id": "CI-20261027T210324Z-UAUTH-01",
-      "source_commit": "b6d801f71ee935a9be511ad2cbaace181bdc64bf",
-      "evidence_dir": "experiments/evidence/UAUTH-01_CI-20261027T210324Z-UAUTH-01_customScheme",
+      "run_id": "CI-20261110T220218Z-UAUTH-01",
+      "source_commit": "90ae150bcd4576592069db51b4b0f85e6f6c5cac",
+      "evidence_dir": "experiments/evidence/UAUTH-01_CI-20261110T220218Z-UAUTH-01_customScheme",
       "checks": {
         "api33": true,
         "correct_flavor": true,
@@ -21,18 +21,18 @@
       },
       "passed": true,
       "decision_lines": [
-        "10-27 21:03:56.558  2583  2583 I BankDemo: [CUSTOM_SCHEME] DECISION=ALLOW reason=no_app_layer_checks_vulnerable_baseline"
+        "11-10 22:02:36.339  2700  2700 I BankDemo: [CUSTOM_SCHEME] DECISION=ALLOW reason=no_app_layer_checks_vulnerable_baseline"
       ],
       "action_lines": [
-        "10-27 21:03:56.558  2583  2583 I BankDemo: [CUSTOM_SCHEME] ACTION=EXECUTED transfer A-1001->A-2001 $5000 (LOGGED_OUT)"
+        "11-10 22:02:36.339  2700  2700 I BankDemo: [CUSTOM_SCHEME] ACTION=EXECUTED transfer A-1001->A-2001 $5000 (LOGGED_OUT)"
       ],
       "observed_ui_text": "BankDemo (custom scheme) | Transfer executed: $5000 from A-1001 to A-2001.\n\nNew A-1001 balance: $0. | OPEN BANKDEMO"
     },
     {
       "case_id": "UAUTH-02",
-      "run_id": "CI-20261027T210324Z-UAUTH-02",
-      "source_commit": "b6d801f71ee935a9be511ad2cbaace181bdc64bf",
-      "evidence_dir": "experiments/evidence/UAUTH-02_CI-20261027T210324Z-UAUTH-02_hardenedLinks",
+      "run_id": "CI-20261110T220218Z-UAUTH-02",
+      "source_commit": "90ae150bcd4576592069db51b4b0f85e6f6c5cac",
+      "evidence_dir": "experiments/evidence/UAUTH-02_CI-20261110T220218Z-UAUTH-02_hardenedLinks",
       "checks": {
         "api33": true,
         "correct_flavor": true,
@@ -46,16 +46,16 @@
       },
       "passed": true,
       "decision_lines": [
-        "10-27 21:04:26.583  4053  4053 I BankDemo: [WEB_HARDENED] DECISION=BLOCK reason=not_authenticated"
+        "11-10 22:02:56.021  3954  3954 I BankDemo: [WEB_HARDENED] DECISION=BLOCK reason=not_authenticated"
       ],
       "action_lines": [],
       "observed_ui_text": "BankDemo (hardened) | Blocked: not_authenticated.\n\nThe hardened build rejected this transfer before touching any balance. | OPEN BANKDEMO"
     },
     {
       "case_id": "INTEG-01",
-      "run_id": "CI-20261027T210324Z-INTEG-01",
-      "source_commit": "b6d801f71ee935a9be511ad2cbaace181bdc64bf",
-      "evidence_dir": "experiments/evidence/INTEG-01_CI-20261027T210324Z-INTEG-01_hardenedLinks",
+      "run_id": "CI-20261110T220218Z-INTEG-01",
+      "source_commit": "90ae150bcd4576592069db51b4b0f85e6f6c5cac",
+      "evidence_dir": "experiments/evidence/INTEG-01_CI-20261110T220218Z-INTEG-01_hardenedLinks",
       "checks": {
         "api33": true,
         "correct_flavor": true,
@@ -69,16 +69,16 @@
       },
       "passed": true,
       "decision_lines": [
-        "10-27 21:04:48.095  4643  4643 I BankDemo: [WEB_HARDENED] DECISION=BLOCK reason=bad_signature"
+        "11-10 22:03:15.546  4771  4771 I BankDemo: [WEB_HARDENED] DECISION=BLOCK reason=bad_signature"
       ],
       "action_lines": [],
       "observed_ui_text": "BankDemo (hardened) | Blocked: bad_signature.\n\nThe hardened build rejected this transfer before touching any balance. | OPEN BANKDEMO"
     },
     {
       "case_id": "POS-01",
-      "run_id": "CI-20261027T210324Z-POS-01",
-      "source_commit": "b6d801f71ee935a9be511ad2cbaace181bdc64bf",
-      "evidence_dir": "experiments/evidence/POS-01_CI-20261027T210324Z-POS-01_hardenedLinks",
+      "run_id": "CI-20261110T220218Z-POS-01",
+      "source_commit": "90ae150bcd4576592069db51b4b0f85e6f6c5cac",
+      "evidence_dir": "experiments/evidence/POS-01_CI-20261110T220218Z-POS-01_hardenedLinks",
       "checks": {
         "api33": true,
         "correct_flavor": true,
@@ -92,13 +92,13 @@
       },
       "passed": true,
       "decision_lines": [
-        "10-27 21:05:08.631  5566  5566 I BankDemo: [WEB_HARDENED] DECISION=ALLOW reason=authenticated+validated+authorized+signed"
+        "11-10 22:03:33.761  5642  5642 I BankDemo: [WEB_HARDENED] DECISION=ALLOW reason=authenticated+validated+authorized+signed"
       ],
       "action_lines": [
-        "10-27 21:05:08.631  5566  5566 I BankDemo: [WEB_HARDENED] ACTION=EXECUTED transfer A-1001->A-2001 $100 (logged_in=alice)"
+        "11-10 22:03:33.764  5642  5642 I BankDemo: [WEB_HARDENED] ACTION=EXECUTED transfer A-1001->A-2001 $100 (logged_in=alice)"
       ],
       "observed_ui_text": "BankDemo (hardened) | Transfer executed: $100 from A-1001 to A-2001.\n\nNew A-1001 balance: $4900. | OPEN BANKDEMO"
     }
   ],
-  "completed_utc": "2026-10-27T21:05:14.277363+00:00"
+  "completed_utc": "2026-11-10T22:03:39.883687+00:00"
 }

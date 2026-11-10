@@ -1,0 +1,5 @@
+--------- beginning of main
+10-27 23:33:05.162  5780  5780 I BankDemo: [WEB_HARDENED] ROUTING received_by=DeepLinkActivity uri=https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amount=100&memo=ci&ts=1793143984&nonce=cf03cda1d2944226&sig=07507bb00584698a4996915520a3e577dd7615c653c23a1e927113ba6e798258
+10-27 23:33:05.164  5780  5780 I BankDemo: [WEB_HARDENED] referrer=android-app://com.android.shell hardened=true
+10-27 23:33:05.178  5780  5780 I BankDemo: [WEB_HARDENED] REQUEST action=transfer to=A-2001 amount=100 memo=ci ts=1793143984 nonce=cf03cda1d2944226 sig_present=true
+10-27 23:33:05.237  5780  5780 I BankDemo: [WEB_HARDENED] DECISION=BLOCK reason=bad_signature
