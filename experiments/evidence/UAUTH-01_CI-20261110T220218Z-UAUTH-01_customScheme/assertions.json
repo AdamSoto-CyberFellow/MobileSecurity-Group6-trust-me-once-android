@@ -1,0 +1,25 @@
+{
+  "case_id": "UAUTH-01",
+  "run_id": "CI-20261110T220218Z-UAUTH-01",
+  "source_commit": "90ae150bcd4576592069db51b4b0f85e6f6c5cac",
+  "evidence_dir": "experiments/evidence/UAUTH-01_CI-20261110T220218Z-UAUTH-01_customScheme",
+  "checks": {
+    "api33": true,
+    "correct_flavor": true,
+    "explicit_authorization_not_routing": true,
+    "initial_login_operator_attested": true,
+    "expected_decision": true,
+    "expected_action": true,
+    "expected_ui_state": true,
+    "screenshot": true,
+    "raw_logcat": true
+  },
+  "passed": true,
+  "decision_lines": [
+    "11-10 22:02:36.339  2700  2700 I BankDemo: [CUSTOM_SCHEME] DECISION=ALLOW reason=no_app_layer_checks_vulnerable_baseline"
+  ],
+  "action_lines": [
+    "11-10 22:02:36.339  2700  2700 I BankDemo: [CUSTOM_SCHEME] ACTION=EXECUTED transfer A-1001->A-2001 $5000 (LOGGED_OUT)"
+  ],
+  "observed_ui_text": "BankDemo (custom scheme) | Transfer executed: $5000 from A-1001 to A-2001.\n\nNew A-1001 balance: $0. | OPEN BANKDEMO"
+}

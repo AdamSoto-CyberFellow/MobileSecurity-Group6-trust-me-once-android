@@ -1,0 +1,23 @@
+{
+  "case_id": "UAUTH-02",
+  "run_id": "CI-20261110T220218Z-UAUTH-02",
+  "source_commit": "90ae150bcd4576592069db51b4b0f85e6f6c5cac",
+  "evidence_dir": "experiments/evidence/UAUTH-02_CI-20261110T220218Z-UAUTH-02_hardenedLinks",
+  "checks": {
+    "api33": true,
+    "correct_flavor": true,
+    "explicit_authorization_not_routing": true,
+    "initial_login_operator_attested": true,
+    "expected_decision": true,
+    "expected_action": true,
+    "expected_ui_state": true,
+    "screenshot": true,
+    "raw_logcat": true
+  },
+  "passed": true,
+  "decision_lines": [
+    "11-10 22:02:56.021  3954  3954 I BankDemo: [WEB_HARDENED] DECISION=BLOCK reason=not_authenticated"
+  ],
+  "action_lines": [],
+  "observed_ui_text": "BankDemo (hardened) | Blocked: not_authenticated.\n\nThe hardened build rejected this transfer before touching any balance. | OPEN BANKDEMO"
+}
