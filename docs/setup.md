@@ -8,6 +8,26 @@ I'm using this guide to keep our setup consistent before we start testing deep l
 
 The setup instructions and verification script are in place, and the Android modules (BankDemo and EvilDemo) are now committed under `android/`. Build and install steps are in section 7. Check the validation section below for what has actually been run on hardware.
 
+## Cloud validation on Windows ARM
+
+If your PC cannot run the API 33 emulator, use GitHub Actions instead. These
+cloud runs do not require Android Studio, a local emulator, or your phone.
+
+1. Open the repository's **Actions** tab.
+2. Choose **API 33 deep-link priority experiments** for the four authorization
+   cases, or **Fresh API 33 App Links and authorization reproduction** to also
+   check public-host domain verification and implicit link routing.
+3. Select **Run workflow** and the branch to test. Use the PR branch for changes
+   that are not yet merged into `main`.
+4. Open the completed run's summary and download its **Artifacts**:
+   `issue-5-api33-evidence-<run-id>` or `fresh-api33-<run-id>-<attempt>`.
+
+Both workflows upload evidence even on failure and retain artifacts for 90 days.
+They do not commit evidence or push branches. Review the captured source commit,
+logs, screenshots and assertions before manually preserving selected evidence in
+the repository. Cloud CI is not independent human teammate sign-off or physical
+NFC evidence. The local setup below is optional when using this cloud workflow.
+
 ## 1. Install Android Studio
 
 Download Android Studio from https://developer.android.com/studio and complete the Standard setup wizard. On a Mac, check About This Mac first: Apple Silicon needs the Apple Silicon download; Intel needs a supported Intel download.
@@ -112,7 +132,33 @@ sync, or use the wrapper from the command line.
 | Kotlin | 1.9.24 |
 | compileSdk / targetSdk | 34 |
 | minSdk | 24 |
-| Gradle JDK | 17 (use Android Studio's bundled JDK 17, or any JDK 17+) |
+| Gradle JDK | 17 (select a JDK 17 installation explicitly) |
+
+### VS Code: Java 25 / Gradle 8.9 import warning
+
+Gradle 8.9 cannot run on Java 25. Keep the committed Gradle wrapper and select
+JDK 17 for Gradle instead of upgrading Gradle to match the editor's Java runtime.
+
+1. Press **Ctrl+,**, select **Workspace**, and search for
+   `java.import.gradle.java.home`.
+2. Set it to your installed JDK 17 directory, which contains `bin\java.exe`;
+   do not select the executable itself.
+3. Run **Developer: Reload Window** from the command palette.
+
+Leave `java.jdt.ls.java.home` unchanged: VS Code's Java language server can need
+a newer Java runtime than the Gradle importer.
+
+To check the wrapper from the repository root in PowerShell, without changing
+global Java settings:
+
+```powershell
+$env:JAVA_HOME = 'C:\path\to\jdk-17'
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+.\android\gradlew.bat --version
+```
+
+Replace the example path with your JDK 17 directory. The output should show
+Gradle 8.9 and Launcher JVM 17.
 
 ### Command-line build and install
 
@@ -190,6 +236,7 @@ Repository checks: the verification script passes Bash syntax checking, and the 
 
 ## References
 
+- [Gradle 8.9 Java compatibility](https://docs.gradle.org/8.9/userguide/compatibility.html)
 - [Install Android Studio](https://developer.android.com/studio/install)
 - [Create and manage virtual devices](https://developer.android.com/studio/run/managing-avds)
 - [Android Debug Bridge](https://developer.android.com/tools/adb)
