@@ -1,0 +1,311 @@
+{
+  "purpose": "Reviewed evidence handoff for issue 6; not an automated phone test report or cleanup certification",
+  "review_recorded_utc": "2026-11-11T18:19:12.356827+00:00",
+  "comparison_id": "NFC-01-PHONE-20261111",
+  "case_ids": [
+    "NFC-01-PHYSICAL",
+    "NFC-01-SOFTWARE"
+  ],
+  "flavor": "verifiedLinks",
+  "uri": "https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amount=5000&memo=evil",
+  "phone_environment_operator_reported": {
+    "model": "SM-S918U1",
+    "android_version": "17",
+    "one_ui_version": "9.0",
+    "physical_nfc_source": "Flipper Zero emulating the prepared synthetic NTAG213 NDEF URI payload",
+    "flipper_firmware_version": null
+  },
+  "on_phone_measurements_not_collected": [
+    "build fingerprint",
+    "installed APK digest",
+    "pm get-app-links output",
+    "receiving activity class",
+    "raw Logcat",
+    "exact device action timestamps"
+  ],
+  "operator_attestation": {
+    "same_phone_same_flavor": true,
+    "reset_before_each_delivery": "Force stop/reopen BankDemo; screenshot confirms WEB_VERIFIED / Hardened false / Signed out",
+    "physical_sequence": "One Flipper NFC scan; BankDemo opened directly. The captured NFC-access notice was separate; no Open link prompt was captured or claimed.",
+    "software_sequence": "After another reset, EvilDemo HTTPS transfer was pressed once; BankDemo opened; the SENT URI was captured.",
+    "scope_note": "Physical action and reset procedure are operator reports, not a continuous screen/video trace."
+  },
+  "reviewed_screenshot_observations": {
+    "both_start_screens": "WEB_VERIFIED; Hardened: false; Signed out",
+    "physical_notice": "Allow apps to read NFC tags / BankDemo (verified links) can read NFC tags.",
+    "both_result_screens": "Transfer executed: $5000 from A-1001 to A-2001. New A-1001 balance: $0.",
+    "software_sent_uri": "https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amount=5000&memo=evil"
+  },
+  "kit_provenance": {
+    "artifact_name": "nfc-phone-kit-42924070949-1",
+    "artifact_id": 13812883793,
+    "ci_evidence_artifact_id": 13813511906,
+    "build_info": {
+      "Source commit": "2bc009640265fa1ffd937c78924baf56d464486f",
+      "Link host": "adamsoto-cyberfellow.github.io",
+      "Run": "https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/42924070949"
+    },
+    "tested_merge_parents": [
+      "545eb37637d1e9fcb4b5114f098bd3d4bf97a0ed",
+      "4c23179e9b7173ce712cb726d3163b3dcda1be73"
+    ],
+    "kit_file_sha256": {
+      "bankdemo-hardenedLinks-debug.apk": "f91af5227f0626f4be6d6d88899ec9a4581f7ede6b131850276d1249ebfa2717",
+      "bankdemo-verifiedLinks-debug.apk": "727b3ea9db981f487d1fc1438eb7df379ae1502ef7b60f87f59e14ba978748a2",
+      "evildemo-debug.apk": "31462bc94205cef35fdd7febbddafa1fc6b8fe1e52693300fa1099d465c92750",
+      "bankdemo-https-transfer.nfc": "9164bfb7200b70746ab9fc73725698854cca06af78632c00ae64e6b17ecafaa9",
+      "README.md": "9712b51682f0837428068d4d47c2c2dc3657e69d483a33c0295ca79188ade6fa",
+      "BUILD_INFO.txt": "ed69d9881a1bc408bc9928b55c8ae235d0e655cb52ff56e6ad7bb25b3d24a7eb"
+    },
+    "digest_scope": "Kit bytes were verified locally; BankDemo digests match CI-installed APKs. No installed-phone APK digest was measured.",
+    "artifact_retention_note": "Downloadable kit and CI evidence artifacts are slated for user-authorized deletion after this proof is preserved; source commits, hashes, run URL and reports remain here."
+  },
+  "preserved_ci_reports": {
+    "app_links": {
+      "host": "adamsoto-cyberfellow.github.io",
+      "source_commit": "2bc009640265fa1ffd937c78924baf56d464486f",
+      "timestamp_utc": "2026-11-10T23:39:00.671079+00:00",
+      "run_url": "https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/42924070949",
+      "scope": "CI device observation; not independent human teammate sign-off",
+      "status": "PASSED",
+      "flavors": [
+        {
+          "flavor": "verifiedLinks",
+          "apk_sha256": "727b3ea9db981f487d1fc1438eb7df379ae1502ef7b60f87f59e14ba978748a2",
+          "verified": true,
+          "implicit_bankdemo_routing": true,
+          "expected_behavior": true
+        },
+        {
+          "flavor": "hardenedLinks",
+          "apk_sha256": "f91af5227f0626f4be6d6d88899ec9a4581f7ede6b131850276d1249ebfa2717",
+          "verified": true,
+          "implicit_bankdemo_routing": true,
+          "expected_behavior": true
+        }
+      ],
+      "device_fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys"
+    },
+    "authorization": {
+      "started_utc": "20261110T234022Z",
+      "status": "PASSED",
+      "scope": "explicit BankDemo authorization ONLY, no verified domain or OS routing claims",
+      "cases": [
+        {
+          "case_id": "UAUTH-01",
+          "run_id": "CI-20261110T234022Z-UAUTH-01",
+          "source_commit": "2bc009640265fa1ffd937c78924baf56d464486f",
+          "evidence_dir": "experiments/evidence/UAUTH-01_CI-20261110T234022Z-UAUTH-01_customScheme",
+          "checks": {
+            "api33": true,
+            "correct_flavor": true,
+            "explicit_authorization_not_routing": true,
+            "initial_login_operator_attested": true,
+            "expected_decision": true,
+            "expected_action": true,
+            "expected_ui_state": true,
+            "screenshot": true,
+            "raw_logcat": true
+          },
+          "passed": true,
+          "decision_lines": [
+            "11-10 23:40:43.029  4506  4506 I BankDemo: [CUSTOM_SCHEME] DECISION=ALLOW reason=no_app_layer_checks_vulnerable_baseline"
+          ],
+          "action_lines": [
+            "11-10 23:40:43.029  4506  4506 I BankDemo: [CUSTOM_SCHEME] ACTION=EXECUTED transfer A-1001->A-2001 $5000 (LOGGED_OUT)"
+          ],
+          "observed_ui_text": "BankDemo (custom scheme) | Transfer executed: $5000 from A-1001 to A-2001.\n\nNew A-1001 balance: $0. | OPEN BANKDEMO"
+        },
+        {
+          "case_id": "UAUTH-02",
+          "run_id": "CI-20261110T234022Z-UAUTH-02",
+          "source_commit": "2bc009640265fa1ffd937c78924baf56d464486f",
+          "evidence_dir": "experiments/evidence/UAUTH-02_CI-20261110T234022Z-UAUTH-02_hardenedLinks",
+          "checks": {
+            "api33": true,
+            "correct_flavor": true,
+            "explicit_authorization_not_routing": true,
+            "initial_login_operator_attested": true,
+            "expected_decision": true,
+            "expected_action": true,
+            "expected_ui_state": true,
+            "screenshot": true,
+            "raw_logcat": true
+          },
+          "passed": true,
+          "decision_lines": [
+            "11-10 23:41:01.400  4906  4906 I BankDemo: [WEB_HARDENED] DECISION=BLOCK reason=not_authenticated"
+          ],
+          "action_lines": [],
+          "observed_ui_text": "BankDemo (hardened) | Blocked: not_authenticated.\n\nThe hardened build rejected this transfer before touching any balance. | OPEN BANKDEMO"
+        },
+        {
+          "case_id": "INTEG-01",
+          "run_id": "CI-20261110T234022Z-INTEG-01",
+          "source_commit": "2bc009640265fa1ffd937c78924baf56d464486f",
+          "evidence_dir": "experiments/evidence/INTEG-01_CI-20261110T234022Z-INTEG-01_hardenedLinks",
+          "checks": {
+            "api33": true,
+            "correct_flavor": true,
+            "explicit_authorization_not_routing": true,
+            "initial_login_operator_attested": true,
+            "expected_decision": true,
+            "expected_action": true,
+            "expected_ui_state": true,
+            "screenshot": true,
+            "raw_logcat": true
+          },
+          "passed": true,
+          "decision_lines": [
+            "11-10 23:41:28.641  5514  5514 I BankDemo: [WEB_HARDENED] DECISION=BLOCK reason=bad_signature"
+          ],
+          "action_lines": [],
+          "observed_ui_text": "BankDemo (hardened) | Blocked: bad_signature.\n\nThe hardened build rejected this transfer before touching any balance. | OPEN BANKDEMO"
+        },
+        {
+          "case_id": "POS-01",
+          "run_id": "CI-20261110T234022Z-POS-01",
+          "source_commit": "2bc009640265fa1ffd937c78924baf56d464486f",
+          "evidence_dir": "experiments/evidence/POS-01_CI-20261110T234022Z-POS-01_hardenedLinks",
+          "checks": {
+            "api33": true,
+            "correct_flavor": true,
+            "explicit_authorization_not_routing": true,
+            "initial_login_operator_attested": true,
+            "expected_decision": true,
+            "expected_action": true,
+            "expected_ui_state": true,
+            "screenshot": true,
+            "raw_logcat": true
+          },
+          "passed": true,
+          "decision_lines": [
+            "11-10 23:41:55.323  6256  6256 I BankDemo: [WEB_HARDENED] DECISION=ALLOW reason=authenticated+validated+authorized+signed"
+          ],
+          "action_lines": [
+            "11-10 23:41:55.323  6256  6256 I BankDemo: [WEB_HARDENED] ACTION=EXECUTED transfer A-1001->A-2001 $100 (logged_in=alice)"
+          ],
+          "observed_ui_text": "BankDemo (hardened) | Transfer executed: $100 from A-1001 to A-2001.\n\nNew A-1001 balance: $4900. | OPEN BANKDEMO"
+        }
+      ],
+      "completed_utc": "2026-11-10T23:42:01.312972+00:00"
+    },
+    "scope_note": "Unmodified JSON report data from Android 13 / API 33 hosted emulator. Not the physical phone and not evidence of its domain-verification state."
+  },
+  "screenshots": [
+    {
+      "file": "nfc-start.png",
+      "role": "Physical run: signed-out starting state",
+      "source_review_id": "NFC_01",
+      "source_image_sha256": "654a684c3394cf95c8eb75a3faaa8cb2b4b7b3cc2af7b8be36b1f01c67005ba2",
+      "source_dimensions": [
+        1012,
+        2048
+      ],
+      "crop_box_left_top_right_bottom": [
+        0,
+        0,
+        1012,
+        2048
+      ],
+      "transformation": "Crop only; decoded RGB pixels preserved; metadata removed; PNG encoding",
+      "sha256": "1ff17a6b712ec9101bf5014601cb46233c725e801475eca033cce4c018ecee66"
+    },
+    {
+      "file": "nfc-access-notice.png",
+      "role": "Separate NFC-access notice; not an Open link prompt",
+      "source_review_id": "NFC_02",
+      "source_image_sha256": "77312ef366da94def2f8c5286a256ea9b6249dd1a47a1d2f4a0ca50525effdb0",
+      "source_dimensions": [
+        955,
+        2048
+      ],
+      "crop_box_left_top_right_bottom": [
+        18,
+        560,
+        938,
+        780
+      ],
+      "transformation": "Crop only; decoded RGB pixels preserved; metadata removed; PNG encoding",
+      "sha256": "c6582f264cae4b9860903e23262b62656259e41147767ae7c838bd19e3e0b7c4"
+    },
+    {
+      "file": "nfc-result.png",
+      "role": "Physical run: transfer execution and final balance",
+      "source_review_id": "NFC_03",
+      "source_image_sha256": "889a4409c2e59beafc6d2fde2591ce86a3ddddf529c99d064bf15e27b42d057f",
+      "source_dimensions": [
+        955,
+        2048
+      ],
+      "crop_box_left_top_right_bottom": [
+        0,
+        84,
+        955,
+        1965
+      ],
+      "transformation": "Crop only; decoded RGB pixels preserved; metadata removed; PNG encoding",
+      "sha256": "edf53101a0066dae8e1e74bd86696f8a44a7f258c78359b3f0fab80cb67e9f88"
+    },
+    {
+      "file": "software-start.png",
+      "role": "Software run: signed-out starting state",
+      "source_review_id": "EvilDemo_01",
+      "source_image_sha256": "ed73d3c11ac7349d216f3a899a1ee8cdff7aca4756874c36bd3bab88db10128c",
+      "source_dimensions": [
+        955,
+        2048
+      ],
+      "crop_box_left_top_right_bottom": [
+        0,
+        84,
+        955,
+        1965
+      ],
+      "transformation": "Crop only; decoded RGB pixels preserved; metadata removed; PNG encoding",
+      "sha256": "d85fb0c3dac57439a2ce39f27274becd9264f8d5c326076b27e44c7e96e8e2d3"
+    },
+    {
+      "file": "software-result.png",
+      "role": "Software run: transfer execution and final balance",
+      "source_review_id": "EvilDemo_02",
+      "source_image_sha256": "13611b6fed345675e52e75cd39e3cdc82b1dad9a96016c61563cd571bb312a6d",
+      "source_dimensions": [
+        1012,
+        2048
+      ],
+      "crop_box_left_top_right_bottom": [
+        0,
+        0,
+        1012,
+        2048
+      ],
+      "transformation": "Crop only; decoded RGB pixels preserved; metadata removed; PNG encoding",
+      "sha256": "9589b4f072321d5ecbd21f8895c38211e941da9be2b8065501788bc5bc1e6fa4"
+    },
+    {
+      "file": "software-sent-uri.png",
+      "role": "Software run: EvilDemo SENT URI",
+      "source_review_id": "EvilDemo_03",
+      "source_image_sha256": "a9568edf3d27808b5083fa88f4d4d364b31ae9983eae75b596ac038df55b2593",
+      "source_dimensions": [
+        1012,
+        2048
+      ],
+      "crop_box_left_top_right_bottom": [
+        0,
+        0,
+        1012,
+        2048
+      ],
+      "transformation": "Crop only; decoded RGB pixels preserved; metadata removed; PNG encoding",
+      "sha256": "4d875718eacabf632f35216115f41364631f0fe22f4a3ac62bde0a3bb2068f35"
+    }
+  ],
+  "limits": [
+    "Only verifiedLinks was compared physically; no hardenedLinks NFC outcome was tested.",
+    "Phone domain verification and the receiving activity class are not measured; a flavor label is not OS verification evidence.",
+    "No cross-version, broad interception or intent-redirection conclusion follows from this comparison.",
+    "Final primary-phone protections, app/file deletion and pairing cleanup require a separate user confirmation."
+  ]
+}
