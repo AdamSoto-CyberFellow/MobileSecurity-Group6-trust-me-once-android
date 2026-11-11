@@ -46,6 +46,7 @@ jobs:
           script: |
             python3 automation/scripts/verify-app-links.py
             python3 automation/scripts/run-priority-suite.py
+            python3 automation/scripts/run-matrix-suite.py
       - name: Upload only this run evidence
         if: always()
         uses: actions/upload-artifact@v4
