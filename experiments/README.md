@@ -17,10 +17,10 @@ Cells start as "Not run" and change only when a valid run with saved evidence ex
 
 | Attack vector | customScheme | unverifiedWeb | verifiedLinks | hardenedLinks |
 |---|---|---|---|---|
-| Interception / competing-handler routing | Not run | Not run | Not run | Not run |
-| Unauthenticated access | Vulnerable [a] | Not run | Not run | Resistant [a] |
-| Parameter tampering | Not run | Not run | Not run | Resistant [a][b] |
-| Intent redirection | Not run | Not run | Not run | Not run |
+| Interception / competing-handler routing | Vulnerable [d] | Resistant [d][e] | Resistant [d] | Resistant [d] |
+| Unauthenticated access | Vulnerable [a][d] | Vulnerable [d] | Vulnerable [d] | Resistant [a][d] |
+| Parameter tampering | Vulnerable [d] | Vulnerable [d] | Vulnerable [d] | Resistant [a][b][d] |
+| Intent redirection | Excluded [f] | Excluded [f] | Excluded [f] | Excluded [f] |
 | Physical NFC injection | Not run | Not run | Not run | Not run |
 
 **Notes:**
@@ -30,15 +30,18 @@ Cells start as "Not run" and change only when a valid run with saved evidence ex
 - **[b]** INTEG-01 tested a forged HMAC signature (tampering with the link's integrity
   envelope); the hardened app rejected it with `reason=bad_signature`.
 
-> **App Links routing is NOT yet verified.** `pm get-app-links` returned
-> `bankdemo.test: legacy_failure` on the emulator, so HTTPS domain verification remains
-> open under issue #4. The verifiedLinks column and all routing/interception cells stay
-> "Not run" until that is resolved.
+
+- **[d]** [Fresh software closeout](../docs/software-validation-closeout-2026-11-11.md), run 43107646565, source `0ec4924`: 12 matrix trials and 4 priority controls passed. Routing is implicit; authorization/tampering delivery is explicit. Custom-scheme capture used EvilDemo in the OS chooser, not a forced attacker component.
+- **[e]** The unverified HTTPS link resolved to Chrome FirstRunActivity; no completed browser navigation is claimed. Resistant applies only to attacker interception in that default routing trial, not application authorization.
+- **[f]** No inbound-intent forwarding sink exists in DeepLinkActivity. These four cells are excluded from the evaluated runtime scope, not security outcomes. Twelve software cells are applicable.
+
+The public-host API 33 runs establish real OS verification and implicit BankDemo routing for both verified flavors. The earlier `bankdemo.test: legacy_failure` is historical and does not describe the public host or the physical phone. Issue #4 is closed. The phone's domain state remains unmeasured. Isha's phone comparison is preserved in PR #14 and its results integration in PR #15; those separate PRs are not silently merged by this software record.
 
 ### Legend
 
 - **Vulnerable** — the attack caused unintended routing or an unauthorized privileged action, shown by evidence.
 - **Resistant** — the attack was delivered but failed to cause the prohibited behavior, shown by evidence (e.g. a logged `DECISION=BLOCK` with no action executed).
+- **Excluded** — no applicable forwarding sink; static scope exclusion, no measured security conclusion.
 - **Not run** — no valid run yet, OR the case was blocked by a setup/infrastructure failure. Gets **no** security conclusion. Record any operational failure in the row's observed-action and evidence fields, not as a security outcome.
 
 > Opening an activity alone is **not** a bypass. A cell only leaves "Not run" when the

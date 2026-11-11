@@ -1,0 +1,3 @@
+BankDemo (hardened) | Blocked: not_authenticated.
+
+The hardened build rejected this transfer before touching any balance. | OPEN BANKDEMO

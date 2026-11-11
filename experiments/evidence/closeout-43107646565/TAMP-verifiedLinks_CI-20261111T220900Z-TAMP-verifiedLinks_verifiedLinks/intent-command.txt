@@ -1,0 +1,8 @@
+adb shell 'am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d '"'"'https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amount=200&memo=matrix&ts=1794435136&nonce=1e3a3541d117fd66&sig=7b94d76a683a4eae90b075b325947e7f15bf215d7af2f04e3d8089ec29ac3d6c'"'"' -n com.group6.bankdemo/.ui.DeepLinkActivity'
+Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://adamsoto-cyberfellow.github.io/... cmp=com.group6.bankdemo/.ui.DeepLinkActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.group6.bankdemo/.ui.DeepLinkActivity
+TotalTime: 205
+WaitTime: 208
+Complete

@@ -1,0 +1,3 @@
+BankDemo (custom scheme) | Transfer executed: $200 from A-1001 to A-2001.
+
+New A-1001 balance: $4800. | OPEN BANKDEMO

@@ -1,0 +1,4 @@
+BankDemo (custom scheme) | Flavor: CUSTOM_SCHEME
+Hardened: false
+
+Signed out | Simulated login. All data is fake. | SIGN IN AS ALICE | SIGN OUT | OPEN ACCOUNTS

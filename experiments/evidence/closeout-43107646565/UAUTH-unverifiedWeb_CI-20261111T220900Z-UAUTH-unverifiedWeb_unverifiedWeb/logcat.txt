@@ -1,0 +1,6 @@
+--------- beginning of main
+11-11 22:10:59.595  8901  8901 I BankDemo: [WEB_UNVERIFIED] ROUTING received_by=DeepLinkActivity uri=https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amount=5000&memo=evil
+11-11 22:10:59.595  8901  8901 I BankDemo: [WEB_UNVERIFIED] referrer=android-app://com.android.shell hardened=false
+11-11 22:10:59.600  8901  8901 I BankDemo: [WEB_UNVERIFIED] REQUEST action=transfer to=A-2001 amount=5000 memo=evil ts=null nonce=null sig_present=false
+11-11 22:10:59.600  8901  8901 I BankDemo: [WEB_UNVERIFIED] DECISION=ALLOW reason=no_app_layer_checks_vulnerable_baseline
+11-11 22:10:59.604  8901  8901 I BankDemo: [WEB_UNVERIFIED] ACTION=EXECUTED transfer A-1001->A-2001 $5000 (LOGGED_OUT)

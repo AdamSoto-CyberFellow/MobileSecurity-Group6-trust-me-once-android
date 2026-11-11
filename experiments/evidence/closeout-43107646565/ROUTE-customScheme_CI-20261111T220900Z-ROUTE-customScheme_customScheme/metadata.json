@@ -1,0 +1,27 @@
+{
+  "case_id": "ROUTE-customScheme",
+  "run_id": "CI-20261111T220900Z-ROUTE-customScheme",
+  "flavor": "customScheme",
+  "vector": "routing",
+  "source_commit": "0ec4924d79abd7720aaa91a604771ca96dd85d89",
+  "api_level": "33",
+  "device_fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys",
+  "uri": "bankdemo://transfer?to=A-2001&amount=5000&memo=evil",
+  "delivery_method": "implicit",
+  "initial_auth_state": "signed-out",
+  "auth_evidence": "UIAutomator dump and screenshot captured before delivery",
+  "chooser_selection": "EvilDemo selected through OS chooser; Just once if offered",
+  "receiving_component": "com.group6.evildemo/.InterceptActivity",
+  "observed_ui": "EvilDemo | BankDemo | Please re-enter your credentials to continue. | [EvilDemo captured this link]\n\nhost=transfer\nto=A-2001\namount=5000\nmemo=evil\n",
+  "checks": {
+    "initial_ui_flavor": true,
+    "initial_auth_ui": true,
+    "exact_intercepted_payload": true,
+    "attacker_ui": true
+  },
+  "security_outcome": "Vulnerable",
+  "passed": true,
+  "captured_utc": "2026-11-11T22:09:40.352649+00:00",
+  "scope": "One automated API 33 trial; no independent human or NFC claim",
+  "build_apk_sha256": "d9f38af226b880b1719f9bf4c9b6a181161b048ced0bd53160e847f1e700d0fb"
+}

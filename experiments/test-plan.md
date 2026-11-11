@@ -16,7 +16,7 @@ BankDemo flavors and EvilDemo. Record every completed case as a row in
   - **Resistant** — the attack failed to cause the prohibited behavior.
   - **Not run** — setup blocked or not yet executed.
 
-## Core software matrix (16 cases)
+## Planned software matrix (16 cells; 12 executable, 4 scope exclusions)
 
 | Attack vector | customScheme | unverifiedWeb | verifiedLinks | hardenedLinks |
 |---|---|---|---|---|
@@ -25,20 +25,17 @@ BankDemo flavors and EvilDemo. Record every completed case as a row in
 | Parameter tampering | Not run | Not run | Not run | Not run |
 | Intent redirection | Not run | Not run | Not run | Not run |
 
-Physical NFC injection (4 cases) is tracked separately under issue #6.
+Physical NFC injection (4 supplementary cases) is tracked separately under issue #6. The four intent-redirection cells are excluded from the evaluated runtime scope: DeepLinkActivity parses the URI but does not forward the received intent to another component. This is an implementation scope exclusion, not a measured Resistant result. The executable software scope is therefore routing, unauthenticated access, and amount tampering across four flavors (12 cells).
 
 ## Expected behavior (hypotheses to confirm, not results)
 
 These are predictions from the design; they become results only once run and
 evidenced.
 
-- **Interception:** EvilDemo can receive the link under `customScheme` and
-  `unverifiedWeb`; App Links verification should route `verifiedLinks` and
-  `hardenedLinks` to BankDemo exclusively.
+- **Interception:** a custom-scheme resolver can offer EvilDemo as a competing handler. Record whether the operator selected it through the chooser; do not describe that as silent interception. On API 33, an unapproved HTTPS link may route to the default browser rather than either app. Record the actual receiver instead of assuming EvilDemo wins. Real App Links verification should route `verifiedLinks` and `hardenedLinks` to BankDemo with EvilDemo installed.
 - **Unauthenticated access:** the first three flavors execute a logged-out
   transfer; `hardenedLinks` blocks with `reason=not_authenticated`.
-- **Parameter tampering:** the first three flavors act on the tampered amount;
-  `hardenedLinks` blocks with `reason=bad_signature`.
+- **Parameter tampering:** sign in as alice, generate a fresh signed $100 transfer, change only the amount to $200 while retaining its timestamp, nonce and signature, then deliver it explicitly to isolate authorization. The first three flavors are expected to execute $200 (balance $4,800); `hardenedLinks` should block with `reason=bad_signature`. Both amounts fit the starting balance, so insufficient funds cannot explain a rejection. This is separate from the historical forged-signature case.
 - **Intent redirection:** `DeepLinkActivity` never forwards the inbound intent,
   so there should be no redirection sink in any flavor.
 - **Positive control:** a signed-in owner using a correctly signed link (see
@@ -56,3 +53,9 @@ evidenced.
 6. Note the receiving app/activity and whether `ACTION=EXECUTED` appears.
 7. Assign the outcome and save evidence under `experiments/evidence/`.
 8. Add a row to `results.csv`.
+
+## Executable matrix harness
+
+`automation/scripts/run-matrix-suite.py` runs the 12 applicable cells after the existing four priority controls. The fresh public-host workflow builds all flavors, checks genuine OS verification and implicit routing, runs the original priority controls, then executes this matrix. It saves each initial UI, post-delivery UI, screenshot, raw Logcat, exact command, link state, device fingerprint and source commit. Custom-scheme attacker selection uses the visible OS chooser and Just once, never an explicitly forced attacker component or a forced successful domain state.
+
+The suite writes `MATRIX-SUITE-STATUS.json` and `matrix-results.csv` in its evidence artifact. Failed or ambiguous cases remain Not run; only completed, checked cases receive a security outcome. Preserve the raw artifact before updating the shared CSV and matrix. A passing automated run does not satisfy the separate human teammate reproduction gate in #8, and no NFC result is inferred from emulator tests.

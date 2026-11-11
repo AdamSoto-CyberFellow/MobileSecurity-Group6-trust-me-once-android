@@ -1,0 +1,4 @@
+BankDemo (unverified web) | Flavor: WEB_UNVERIFIED
+Hardened: false
+
+Signed out | Simulated login. All data is fake. | SIGN IN AS ALICE | SIGN OUT | OPEN ACCOUNTS

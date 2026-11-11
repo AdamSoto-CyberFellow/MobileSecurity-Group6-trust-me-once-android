@@ -8,7 +8,7 @@
 
 ## Project Status
 
-The Android testbed is implemented and committed: BankDemo (four flavors) and EvilDemo build from the committed Gradle wrapper under `android/`, the domain association file is in place, and the attack payloads, test plan, and docs are written. No experimental **findings** are claimed yet; the test matrix below stays "Not run" until cases are executed on the emulator with saved evidence.
+The testbed is implemented and the [software validation closeout](docs/software-validation-closeout-2026-11-11.md) records 12 applicable software matrix trials and four priority controls passing on a fresh API 33 emulator. Four intent-redirection cells are excluded because the target has no forwarding sink. See the [canonical results matrix](experiments/README.md) and [raw run evidence](experiments/evidence/closeout-43107646565/). Independent human teammate sign-off remains open; NFC phone evidence is tracked separately under #6.
 
 ## Overview
 
@@ -86,12 +86,12 @@ A controlled test application that will:
 
 ### Domain Association Server
 
-The proposed HTTPS host is `bankdemo.test`.
+The runtime-validated public HTTPS host is `adamsoto-cyberfellow.github.io`; the default `bankdemo.test` configuration remains a separate local setup whose original verification failed. See [domain setup](domain/README.md).
 
 It will serve:
 
 ```text
-https://bankdemo.test/.well-known/assetlinks.json
+https://adamsoto-cyberfellow.github.io/.well-known/assetlinks.json
 ```
 
 The local hosting approach must be validated on the emulator before it is treated as working infrastructure. The installed application's package name and signing certificate fingerprint must match the domain association file.
@@ -204,19 +204,7 @@ NFC changes the delivery channel. Its results must be interpreted alongside the 
 
 ## Planned Test Matrix
 
-The proposal targets five attack vectors across four configurations, for 20 planned cases.
-
-| Attack vector | Custom scheme | Unverified HTTPS | Verified App Links | Hardened App Links |
-|---|---|---|---|---|
-| Interception / competing-handler routing | Not run | Not run | Not run | Not run |
-| Unauthenticated access | Not run | Not run | Not run | Not run |
-| Parameter tampering | Not run | Not run | Not run | Not run |
-| Intent redirection | Not run | Not run | Not run | Not run |
-| Physical NFC injection | Not run | Not run | Not run | Not run |
-
-**Scope decision pending:** The proposal describes NFC as supplementary while including it in the 20-case matrix. The team will confirm whether all four NFC cases are required or whether the final scope consists of 16 core software cases and four supplementary hardware cases.
-
-Unperformed tests will remain marked **Not run**.
+The original proposal displayed 20 cells. The evaluated scope is 12 applicable software cases (routing, unauthenticated access and amount tampering across four flavors), four explicit intent-redirection exclusions (no forwarding sink), and four supplementary NFC delivery cells. The [canonical results matrix](experiments/README.md) holds the current outcomes and evidence links. Excluded cells are not executed tests or Resistant results; unperformed supplementary cases remain Not run. Issue #6 requires a physical/software comparison for at least one flavor.
 
 ## Experimental Procedure
 
