@@ -17,10 +17,12 @@ about the handset, real banking apps, or every NFC/deep-link configuration.
 The expected safe behavior would be to reject a signed-out transfer; the
 deliberately vulnerable build instead executed it.
 
-This folder is an evidence handoff for Ashley, not an update to the
-CSV-coupled evidence store. The existing results schema and matrix are
-unchanged. Issue #6 and final cleanup are not automatically closed by this
-record.
+The two reviewed runs are now recorded in the unchanged 17-column
+[results CSV](../../experiments/results.csv), with
+[per-run evidence folders](../../experiments/evidence/) linking to these
+preserved screenshots. Only the two supported `verifiedLinks` matrix
+cells are updated. Issue #6 and final cleanup are not automatically closed
+by this record.
 
 ## Environment and starting state
 
@@ -132,9 +134,9 @@ download the raw committed files when checking those text entries.
 - The observed signed-out transfer is vulnerable under both tested
   delivery conditions. This is the one-flavor cross-channel comparison
   required by issue #6, not the complete four-flavor attack matrix.
-- Ashley can integrate the two evidenced runs into the existing results
-  format after review. Keep unmeasured activity/domain fields explicit
-  rather than inventing Logcat, timestamps, or OS state.
+- Ashley can review the two recorded runs in the existing results format.
+  Their unmeasured activity/domain fields remain explicit; no Logcat,
+  timestamps, or OS state are invented.
 - No hardenedLinks physical NFC run, broad interception test, or
   intent-redirection result is established here.
 - Phone NFC was restored to OFF and emulation stopped; Play Protect and
