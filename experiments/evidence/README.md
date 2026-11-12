@@ -29,6 +29,16 @@ The CI harness saves a consistent set of files per run:
 - `post-action-ui.xml` / `post-action-text.txt` — the app's UI state after delivery
 - `screenshot.png` — screenshot of the resulting screen
 
+## Physical-phone records
+
+The same case/run/flavor naming rule applies to physical-phone rows.
+Their run-folder `README.md` links to the reviewed screenshots and shared
+provenance retained in the repository, avoiding duplicate image files.
+It records the actual reset/delivery procedure and distinguishes
+operator reports from captured UI. If Logcat, domain state or the activity
+class was not captured, say so; do not generate substitute raw evidence.
+All linked proof files must exist in the same checkout.
+
 ## Suite-level file
 
 - `PRIORITY-SUITE-STATUS.json` — machine-generated summary across all cases in a run.

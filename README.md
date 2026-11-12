@@ -8,7 +8,7 @@
 
 ## Project Status
 
-The testbed is implemented and the [software validation closeout](docs/software-validation-closeout-2026-11-11.md) records 12 applicable software matrix trials and four priority controls passing on a fresh API 33 emulator. Four intent-redirection cells are excluded because the target has no forwarding sink. See the [canonical results matrix](experiments/README.md) and [raw run evidence](experiments/evidence/closeout-43107646565/). Independent human teammate sign-off remains open; NFC phone evidence is tracked separately under #6.
+The testbed is implemented and the [software validation closeout](docs/software-validation-closeout-2026-11-11.md) records 12 applicable software matrix trials and four priority controls passing on a fresh API 33 emulator. Four intent-redirection cells are excluded because the target has no forwarding sink. See the [canonical results matrix](experiments/README.md) and [raw run evidence](experiments/evidence/closeout-43107646565/). Independent human teammate sign-off remains open. Isha's one-flavor NFC/software comparison is integrated from PRs #13–#15; it satisfies #6's experimental minimum without claiming hardened NFC or phone domain verification.
 
 ## Overview
 

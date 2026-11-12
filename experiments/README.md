@@ -21,7 +21,7 @@ Cells start as "Not run" and change only when a valid run with saved evidence ex
 | Unauthenticated access | Vulnerable [a][d] | Vulnerable [d] | Vulnerable [d] | Resistant [a][d] |
 | Parameter tampering | Vulnerable [d] | Vulnerable [d] | Vulnerable [d] | Resistant [a][b][d] |
 | Intent redirection | Excluded [f] | Excluded [f] | Excluded [f] | Excluded [f] |
-| Physical NFC injection | Not run | Not run | Not run | Not run |
+| Physical NFC injection | Not run | Not run | Vulnerable [c] | Not run |
 
 **Notes:**
 - **[a]** Results from the API 33 CI run of 2026-10-27 (source commit `b6d801f`). These
@@ -35,7 +35,9 @@ Cells start as "Not run" and change only when a valid run with saved evidence ex
 - **[e]** The unverified HTTPS link resolved to Chrome FirstRunActivity; no completed browser navigation is claimed. Resistant applies only to attacker interception in that default routing trial, not application authorization.
 - **[f]** No inbound-intent forwarding sink exists in DeepLinkActivity. These four cells are excluded from the evaluated runtime scope, not security outcomes. Twelve software cells are applicable.
 
-The public-host API 33 runs establish real OS verification and implicit BankDemo routing for both verified flavors. The earlier `bankdemo.test: legacy_failure` is historical and does not describe the public host or the physical phone. Issue #4 is closed. The phone's domain state remains unmeasured. Isha's phone comparison is preserved in PR #14 and its results integration in PR #15; those separate PRs are not silently merged by this software record.
+The public-host API 33 runs establish real OS verification and implicit BankDemo routing for both verified flavors. The earlier `bankdemo.test: legacy_failure` is historical and does not describe the public host or the physical phone. Issue #4 is closed. The phone's domain state remains unmeasured. Isha's separately collected phone comparison and its two CSV rows are now integrated through merged PRs #13–#15. The verifiedLinks phone transfer executed through both NFC and EvilDemo; no hardened NFC or measured phone verification is claimed.
+
+- **[c]** The November 11 same-phone verifiedLinks comparison executed a signed-out simulated $5,000 transfer through both Flipper NFC and EvilDemo, ending at $0. [Phone evidence](../docs/nfc-comparison-2026-11-11/README.md) distinguishes screenshots from operator-reported device/OS and physical interaction. Phone verification and exact activity were not captured.
 
 ### Legend
 
