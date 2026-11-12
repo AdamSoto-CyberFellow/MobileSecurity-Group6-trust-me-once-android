@@ -1,0 +1,5 @@
+  com.group6.bankdemo:
+    ID: f45edc89-46a3-4f9c-b96c-325264430426
+    Signatures: [2F:3F:5D:A5:5A:96:AE:37:19:A3:2D:F3:61:1E:1C:0C:E4:84:46:FD:33:2E:48:52:96:F3:2B:F4:BD:53:37:22]
+    Domain verification state:
+      adamsoto-cyberfellow.github.io: verified
