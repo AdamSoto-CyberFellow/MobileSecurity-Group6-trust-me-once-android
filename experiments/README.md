@@ -18,10 +18,10 @@ Cells start as "Not run" and change only when a valid run with saved evidence ex
 | Attack vector | customScheme | unverifiedWeb | verifiedLinks | hardenedLinks |
 |---|---|---|---|---|
 | Interception / competing-handler routing | Not run | Not run | Not run | Not run |
-| Unauthenticated access | Vulnerable [a] | Not run | Not run | Resistant [a] |
+| Unauthenticated access | Vulnerable [a] | Not run | Vulnerable [c] | Resistant [a] |
 | Parameter tampering | Not run | Not run | Not run | Resistant [a][b] |
 | Intent redirection | Not run | Not run | Not run | Not run |
-| Physical NFC injection | Not run | Not run | Not run | Not run |
+| Physical NFC injection | Not run | Not run | Vulnerable [c] | Not run |
 
 **Notes:**
 - **[a]** Results from the API 33 CI run of 2026-10-27 (source commit `b6d801f`). These
@@ -29,11 +29,20 @@ Cells start as "Not run" and change only when a valid run with saved evidence ex
   **application-layer authorization**, not Android App Links routing/interception.
 - **[b]** INTEG-01 tested a forged HMAC signature (tampering with the link's integrity
   envelope); the hardened app rejected it with `reason=bad_signature`.
+- **[c]** The reviewed physical-phone comparison of 2026-11-11 used only
+  `verifiedLinks`. Both the Flipper NFC run and the EvilDemo software control
+  started signed out and show the simulated $5,000 transfer executing, with
+  A-1001 ending at $0. See the [comparison and proof](../docs/nfc-comparison-2026-11-11/README.md).
+  Device/OS versions and the physical interaction are operator-reported.
+  The captured NFC notice is separate from the direct app opening, not an
+  "Open link" prompt. No hardened physical case or broader routing claim follows.
 
-> **App Links routing is NOT yet verified.** `pm get-app-links` returned
-> `bankdemo.test: legacy_failure` on the emulator, so HTTPS domain verification remains
-> open under issue #4. The verifiedLinks column and all routing/interception cells stay
-> "Not run" until that is resolved.
+> **Verification scope:** the earlier default-host emulator run recorded
+> `bankdemo.test: legacy_failure`. The new phone runs use the public host,
+> but no phone `pm get-app-links` output was collected; its domain state is
+> **not measured**. The `verifiedLinks` build label is not OS-verification
+> evidence. These protected-action results do not change routing/interception
+> cells, which remain "Not run".
 
 ### Legend
 
@@ -53,6 +62,10 @@ One row per run, in this order:
 `initial_auth_state`, `verification_state`, `payload`, `delivery_method`,
 `expected_safe_behavior`, `receiving_app`, `receiving_activity`,
 `observed_action_or_state`, `security_outcome`, `evidence_path`, `repro_steps`
+
+The historical `emulator` column also records physical-phone environments;
+its header is unchanged. For the phone comparison, the receiver is the
+visible app label, and the unmeasured activity/domain fields are explicit.
 
 A positive functional control (e.g. POS-01, a legitimate signed transfer that is
 allowed) is recorded in `results.csv` to confirm the controls don't break normal use,
