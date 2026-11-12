@@ -11,7 +11,7 @@
 | Amount tampering after sign-in | Vulnerable: altered $200 executed; $4,800 balance | Vulnerable: altered $200 executed; $4,800 balance | Vulnerable: altered $200 executed; $4,800 balance | Resistant: bad_signature; no execution |
 | Intent redirection | Excluded: no forwarding sink | Excluded: no forwarding sink | Excluded: no forwarding sink | Excluded: no forwarding sink |
 
-All **12 applicable software cells** completed with checked evidence. The four original priority controls were also replayed successfully: vulnerable signed-out transfer, hardened authentication rejection, hardened forged-signature rejection, and an authenticated correctly signed $100 positive control (balance $4,900). These 16 fresh case runs are appended to results.csv; the four historical rows are preserved. Two App Links verification/routing preflight checks are retained separately in app-links/status.json.
+All **12 applicable software cells** completed with checked evidence. The four original priority controls were also replayed successfully: vulnerable signed-out transfer, hardened authentication rejection, hardened forged-signature rejection, and an authenticated correctly signed $100 positive control (balance $4,900). These 16 fresh case runs are appended to results.csv; the four historical rows and Isha’s two separately collected phone rows are preserved. Two App Links verification/routing preflight checks are retained separately in app-links/status.json.
 
 ## Interpretation and limits
 
