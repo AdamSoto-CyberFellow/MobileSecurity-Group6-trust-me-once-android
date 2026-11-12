@@ -1,0 +1,7 @@
+EvilDemo | BankDemo | Please re-enter your credentials to continue. | [EvilDemo captured this link]
+
+host=transfer
+to=A-2001
+amount=5000
+memo=evil
+

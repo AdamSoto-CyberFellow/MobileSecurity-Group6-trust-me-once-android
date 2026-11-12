@@ -48,15 +48,47 @@ def screen_text(xml):
     root=ET.fromstring(xml)
     return " | ".join(n.get("text","") for n in root.iter("node") if n.get("text"))
 
+def recover_system_ui_dialog(xml):
+    """Retain an observed emulator System UI ANR before choosing Wait once.
+
+    Never dismiss a BankDemo crash/ANR, suppress ANR reporting, or accept this
+    dialog as a test result. The caller still requires the actual initial UI.
+    """
+    folder=OUT/("setup-recovery-"+dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
+    folder.mkdir(parents=True,exist_ok=False)
+    (folder/"system-ui-dialog.xml").write_text(xml)
+    text=screen_text(xml)
+    (folder/"system-ui-dialog.txt").write_text(text+"\n")
+    image=subprocess.run(["adb","exec-out","screencap","-p"],capture_output=True,check=True,timeout=30).stdout
+    assert image.startswith(b"\x89PNG"), "Cannot retain System UI dialog screenshot"
+    (folder/"system-ui-dialog.png").write_bytes(image)
+    assert "System UI isn't responding" in text, "Only System UI ANR can be recovered"
+    nodes=[n for n in ET.fromstring(xml).iter("node") if n.get("text")=="Wait"]
+    assert len(nodes)==1, "System UI dialog has no unambiguous Wait button"
+    bounds=list(map(int,re.findall(r"\d+",nodes[0].get("bounds",""))))
+    assert len(bounds)==4, "Wait button has no usable bounds"
+    (folder/"recovery.json").write_text(json.dumps({"reason":"observed System UI ANR", "action":"Wait via visible UI", "test_result":"none; initial-state assertions still required"},indent=2)+"\n")
+    adb("shell","input","tap",str((bounds[0]+bounds[2])//2),str((bounds[1]+bounds[3])//2))
+    print("Captured System UI setup dialog and chose Wait: "+str(folder.relative_to(ROOT)),flush=True)
+
+
 def start_clean(auth):
     result=adb("shell","pm","clear",BANK)
     assert "Success" in result, f"pm clear not successful: {result}"
     launch=adb("shell","am","start","-W","-n",BANK+"/.ui.LoginActivity")
     print("Launcher intent: "+launch.strip(),flush=True)
     xml=""
+    recoveries=0
     for attempt in range(10):
         time.sleep(2)
         xml=dump()
+        if "System UI isn't responding" in screen_text(xml):
+            if recoveries>=2:
+                raise AssertionError("Persistent System UI ANR after two captured Wait attempts")
+            recover_system_ui_dialog(xml)
+            recoveries+=1
+            time.sleep(3)
+            continue
         if "Signed out" in screen_text(xml):
             break
         if attempt in (2,5,8):

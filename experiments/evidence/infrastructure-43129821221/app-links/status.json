@@ -1,0 +1,25 @@
+{
+  "host": "adamsoto-cyberfellow.github.io",
+  "source_commit": "06c6015ea4c9e33ca25878449b30ee3dc16bcfa2",
+  "timestamp_utc": "2026-11-12T00:55:13.804661+00:00",
+  "run_url": "https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/43129821221",
+  "scope": "CI device observation; not independent human teammate sign-off",
+  "status": "PASSED",
+  "flavors": [
+    {
+      "flavor": "verifiedLinks",
+      "apk_sha256": "727b3ea9db981f487d1fc1438eb7df379ae1502ef7b60f87f59e14ba978748a2",
+      "verified": true,
+      "implicit_bankdemo_routing": true,
+      "expected_behavior": true
+    },
+    {
+      "flavor": "hardenedLinks",
+      "apk_sha256": "f91af5227f0626f4be6d6d88899ec9a4581f7ede6b131850276d1249ebfa2717",
+      "verified": true,
+      "implicit_bankdemo_routing": true,
+      "expected_behavior": true
+    }
+  ],
+  "device_fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys"
+}

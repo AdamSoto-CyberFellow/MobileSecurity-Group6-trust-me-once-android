@@ -1,0 +1,4 @@
+BankDemo (hardened) | Flavor: WEB_HARDENED
+Hardened: true
+
+Signed in as alice | Simulated login. All data is fake. | SIGN IN AS ALICE | SIGN OUT | OPEN ACCOUNTS

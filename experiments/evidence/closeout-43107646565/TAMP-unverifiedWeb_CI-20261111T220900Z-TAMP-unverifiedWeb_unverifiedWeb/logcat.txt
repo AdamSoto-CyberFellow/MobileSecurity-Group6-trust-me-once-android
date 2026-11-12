@@ -1,0 +1,6 @@
+--------- beginning of main
+11-11 22:11:17.706  9161  9161 I BankDemo: [WEB_UNVERIFIED] ROUTING received_by=DeepLinkActivity uri=https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amount=200&memo=matrix&ts=1794435077&nonce=cbaf47511233b0b3&sig=eeb2dbecd801d8cebb81a0cfe72f268cd89f7ae4d8e28b6fd52d164d626c36c5
+11-11 22:11:17.706  9161  9161 I BankDemo: [WEB_UNVERIFIED] referrer=android-app://com.android.shell hardened=false
+11-11 22:11:17.718  9161  9161 I BankDemo: [WEB_UNVERIFIED] REQUEST action=transfer to=A-2001 amount=200 memo=matrix ts=1794435077 nonce=cbaf47511233b0b3 sig_present=true
+11-11 22:11:17.718  9161  9161 I BankDemo: [WEB_UNVERIFIED] DECISION=ALLOW reason=no_app_layer_checks_vulnerable_baseline
+11-11 22:11:17.718  9161  9161 I BankDemo: [WEB_UNVERIFIED] ACTION=EXECUTED transfer A-1001->A-2001 $200 (logged_in=alice)

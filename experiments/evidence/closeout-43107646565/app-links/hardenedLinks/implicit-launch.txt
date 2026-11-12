@@ -1,0 +1,7 @@
+Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://adamsoto-cyberfellow.github.io/... }
+Status: ok
+LaunchState: COLD
+Activity: com.group6.bankdemo/.ui.DeepLinkActivity
+TotalTime: 4471
+WaitTime: 4511
+Complete

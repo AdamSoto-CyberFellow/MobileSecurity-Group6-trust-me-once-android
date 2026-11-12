@@ -1,0 +1,5 @@
+
+# Preserve downloaded validation evidence byte-for-byte on every platform.
+experiments/evidence/closeout-43107646565/** -text
+experiments/evidence/infrastructure-43117515706/** -text whitespace=-blank-at-eol,-blank-at-eof
+experiments/evidence/infrastructure-43129821221/** -text whitespace=-blank-at-eol,-blank-at-eof

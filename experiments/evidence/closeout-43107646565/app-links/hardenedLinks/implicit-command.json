@@ -1,0 +1,13 @@
+[
+  "adb",
+  "shell",
+  "am",
+  "start",
+  "-W",
+  "-a",
+  "android.intent.action.VIEW",
+  "-c",
+  "android.intent.category.BROWSABLE",
+  "-d",
+  "https://adamsoto-cyberfellow.github.io/transfer?to=A-2001\\&amount=100\\&memo=routing"
+]

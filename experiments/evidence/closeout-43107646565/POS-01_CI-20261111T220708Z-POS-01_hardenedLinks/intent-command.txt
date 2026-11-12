@@ -1,0 +1,12 @@
+/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell 'am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d '"'"'https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amount=100&memo=ci&ts=1794434931&nonce=bb7b7d14dde667b2&sig=93beae08cd3331d20fb0e90bf2b46b8822cb847aa89ccefd7cc5379f0a1e6f9f'"'"' -n com.group6.bankdemo/.ui.DeepLinkActivity'
+exit_code=0
+stdout:
+Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://adamsoto-cyberfellow.github.io/... cmp=com.group6.bankdemo/.ui.DeepLinkActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.group6.bankdemo/.ui.DeepLinkActivity
+TotalTime: 511
+WaitTime: 580
+Complete
+
+stderr:

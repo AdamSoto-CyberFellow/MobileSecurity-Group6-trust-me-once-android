@@ -1,0 +1,2 @@
+--------- beginning of main
+11-11 22:09:35.896  7380  7380 W EvilDemo: INTERCEPTED link_meant_for_bankdemo uri=bankdemo://transfer?to=A-2001&amount=5000&memo=evil

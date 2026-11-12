@@ -1,0 +1,27 @@
+{
+  "case_id": "ROUTE-unverifiedWeb",
+  "run_id": "CI-20261111T220900Z-ROUTE-unverifiedWeb",
+  "flavor": "unverifiedWeb",
+  "vector": "routing",
+  "source_commit": "0ec4924d79abd7720aaa91a604771ca96dd85d89",
+  "api_level": "33",
+  "device_fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys",
+  "uri": "https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amount=5000&memo=evil",
+  "delivery_method": "implicit",
+  "initial_auth_state": "signed-out",
+  "auth_evidence": "UIAutomator dump and screenshot captured before delivery",
+  "chooser_selection": "none",
+  "receiving_component": "com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity",
+  "observed_ui": "Welcome to Chrome | By using Chrome, you agree to the Google Terms of Service, and the Google Chrome and ChromeOS Additional Terms of Service. | Help make Chrome better by sending usage statistics and crash reports to Google. | Accept & continue",
+  "checks": {
+    "initial_ui_flavor": true,
+    "initial_auth_ui": true,
+    "default_browser_received": true,
+    "no_attacker_capture": true,
+    "no_bank_action": true
+  },
+  "security_outcome": "Resistant",
+  "passed": true,
+  "captured_utc": "2026-11-11T22:10:48.655877+00:00",
+  "scope": "One automated API 33 trial; no independent human or NFC claim"
+}
