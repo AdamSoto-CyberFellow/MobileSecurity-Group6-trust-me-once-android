@@ -1,0 +1,8 @@
+{
+  "started_utc": "20261112T005629Z",
+  "status": "FAILED",
+  "scope": "explicit BankDemo authorization ONLY, no verified domain or OS routing claims",
+  "cases": [],
+  "error": "Reset state unconfirmed after retries: System UI isn't responding | Close app | Wait",
+  "completed_utc": "2026-11-12T00:57:27.402974+00:00"
+}
