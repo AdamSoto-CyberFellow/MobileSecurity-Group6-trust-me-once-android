@@ -1,45 +1,22 @@
-# Demo outline
+# Software demo outline
 
-A tight sequence for the recorded demonstration. It walks the security spectrum
-from fully vulnerable to fully hardened using the same logical payload each time,
-so the audience sees exactly one variable change at a time.
+The current recording script, presentation plan and evidence index are in [Outputs](../Outputs/README.md). Use the [seven-minute narration](../Outputs/software-demo-script.md) and [historical evidence viewer](../Outputs/evidence-viewer.html).
 
-Keep two Logcat panes open: `adb logcat -s BankDemo:V` and
-`adb logcat -s EvilDemo:V`.
+Keep a visible label: **Historical runtime evidence, November 11, 2026, run 43107646565, API 33; not a new live test.** The narrated clip is still to be recorded and reviewed under #22.
 
-## 0. Setup (30s)
-- Show the four flavors and EvilDemo. Explain the two decisions: routing vs
-  authorization.
+| Time | Show | Evidence boundary |
+|---|---|---|
+| 0:00–0:45 | Four flavors, tested source 0ec4924 and environment | Distinguish measured source from later main/preparation commit |
+| 0:45–1:35 | Custom-scheme chooser and EvilDemo capture | Implicit routing, visible user-mediated selection; no silent hijack |
+| 1:35–2:25 | Signed-out customScheme transfer and $0 result | Explicit BankDemo authorization test; initial state plus ACTION=EXECUTED |
+| 2:25–3:30 | Public-host verifiedLinks state and signed-out transfer | Real OS verified state; implicit BankDemo routing still executes unauthorized action |
+| 3:30–4:15 | Hardened signed-out rejection | not_authenticated and no executed transfer |
+| 4:15–5:15 | Signed-in amount-only tampering and forged signature | bad_signature; sign in first to isolate integrity; published key is demo material |
+| 5:15–6:10 | Signed-in valid $100 positive control | ALLOW, EXECUTED, $4,900 balance; legitimate control, not an attack cell |
+| 6:10–7:00 | Matrix, limits and handoff | Twelve applicable software cells; four redirection exclusions; one physical NFC flavor |
 
-## 1. customScheme — routing fails and authorization fails (90s)
-- Install `customScheme` + EvilDemo.
-- Fire the custom-scheme transfer from EvilDemo (or `payloads.md`).
-- Show EvilDemo's `InterceptActivity` can receive `bankdemo://` (routing is
-  contestable), and that BankDemo executes a logged-out transfer when it does
-  receive it (`ACTION=EXECUTED`, `LOGGED_OUT`).
+The unverified HTTPS routing trial reached Chrome FirstRunActivity. Do not stage or claim an observed HTTPS chooser or completed browser navigation. The custom-scheme chooser is a different measured case.
 
-## 2. unverifiedWeb — HTTPS without verification still contestable (60s)
-- Install `unverifiedWeb` + EvilDemo.
-- Fire the HTTPS transfer. Show the disambiguation / competing handler: HTTPS
-  alone did not establish ownership.
+Use adamsoto-cyberfellow.github.io for the public-host results. Historical bankdemo.test verification failed; phone domain verification remains unmeasured. Frida is optional for the reported results. Embedded HMAC and shared signing keys are demonstration material, not production sender authentication.
 
-## 3. verifiedLinks — routing fixed, authorization still broken (90s)
-- Install `verifiedLinks`. Show `pm get-app-links com.group6.bankdemo` =
-  `verified`. EvilDemo can no longer receive the link.
-- Now fire the HTTPS transfer so it reaches BankDemo legitimately. It STILL
-  executes a logged-out transfer. Key message: verified routing is not
-  authorization.
-
-## 4. hardenedLinks — both decisions enforced (120s)
-- Install `hardenedLinks`.
-- Logged out: fire the transfer → `DECISION=BLOCK reason=not_authenticated`.
-- Fire the forged-signature payload → `reason=bad_signature`.
-- Fire the tampered amount → `reason=bad_signature`.
-- Positive control: sign in, generate a valid link with
-  `automation/scripts/sign-link.py`, fire it → `ACTION=EXECUTED`. Controls
-  preserve legitimate function.
-
-## 5. Takeaway (30s)
-- Routing controls (App Links) stop the wrong app from receiving the link.
-- Authorization controls stop the right app from running an unauthorized action.
-- You need both. Each alone leaves a complete attack path open.
+Isha records the actual physical interaction separately. No hardware recording or independent teammate sign-off is implied by this outline.

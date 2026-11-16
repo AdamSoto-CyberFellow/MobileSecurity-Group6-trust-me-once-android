@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trust Me Once • Evidence walkthrough</title><style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101b28;color:#f5f1e9;font:18px/1.6 system-ui,sans-serif}header{position:sticky;top:0;background:#172738;border-bottom:2px solid #74d8c6;padding:14px 4vw;z-index:2}header strong{color:#74d8c6}header small{display:block;font-size:13px}main{max-width:1120px;margin:auto;padding:40px 28px}h1{font-size:48px;line-height:1.1}h2{font-size:32px;line-height:1.25}h3{font-size:17px;color:#a7c5db}a{color:#86e5d2}nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0}section{scroll-margin-top:110px;border-top:1px solid #4b6072;padding:48px 0}pre{font:15px/1.65 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#08111c;border:1px solid #33495f;padding:20px;border-radius:10px}.tag{color:#74d8c6;font-size:14px;letter-spacing:.05em}.callout{border-left:4px solid #74d8c6;padding:10px 22px;background:#172738}footer{padding:36px;border-top:1px solid #4b6072}@media(max-width:650px){nav{grid-template-columns:1fr}h1{font-size:34px}header small{font-size:11px}}@media print{header{position:static}section{break-before:page}body{background:white;color:black}pre{background:#eee;color:black}nav{display:none}}</style><header><strong>HISTORICAL RUNTIME EVIDENCE • November 11, 2026</strong><small>Run 43107646565 · Tested source 0ec4924 · Android 13 / API 33 · Not a new live test</small></header><main><span class="tag">TRUST ME ONCE / GROUP 6</span><h1>Verified routing does not authorize a transfer.</h1><p class="callout">Real archived commands, Logcat and UI text. This viewer adds presentation formatting; it does not recreate app screens or claim new measurements. Original screenshot links require existing repository access.</p><p>Fresh Ubuntu 24.04 / Pixel 2 Google APIs x86_64 emulator. Four BankDemo flavors and EvilDemo. Twelve software matrix cells and four priority/control runs; four intent-redirection exclusions. Independent human runtime sign-off remains separate.</p><nav><a href="#ROUTE-customScheme">1. Custom scheme: chooser-mediated capture</a><a href="#UAUTH-customScheme">2. Signed-out transfer: executed</a><a href="#ROUTE-verifiedLinks">3. Verified receiver: unauthorized transfer</a><a href="#UAUTH-hardenedLinks">4. Hardened: authentication rejection</a><a href="#TAMP-hardenedLinks">5. Hardened: amount-only tampering</a><a href="#INTEG-01">6. Hardened: forged signature rejected</a><a href="#POS-01">7. Legitimate signed transfer succeeds</a><a href="#ROUTE-unverifiedWeb">8. Unverified HTTPS: Chrome first-run screen</a></nav><section id="ROUTE-customScheme"><span class="tag">ROUTE-customScheme</span><h2>Custom scheme: chooser-mediated capture</h2><p>EvilDemo was selected through Android&#x27;s visible chooser. This is not silent hijacking.</p><h3>Initial state</h3><pre>BankDemo (custom scheme) | Flavor: CUSTOM_SCHEME
+Hardened: false
+
+Signed out | Simulated login. All data is fake. | SIGN IN AS ALICE | SIGN OUT | OPEN ACCOUNTS
+</pre><h3>Archived command and receiver</h3><pre>adb shell &#x27;am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d &#x27;&quot;&#x27;&quot;&#x27;bankdemo://transfer?to=A-2001&amp;amount=5000&amp;memo=evil&#x27;&quot;&#x27;&quot;&#x27;&#x27;
+Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=bankdemo://transfer/... }
+Status: ok
+LaunchState: COLD
+Activity: android/com.android.internal.app.ResolverActivity
+TotalTime: 1105
+WaitTime: 1270
+Complete
+</pre><h3>Actual Logcat</h3><pre>--------- beginning of main
+11-11 22:09:35.896  7380  7380 W EvilDemo: INTERCEPTED link_meant_for_bankdemo uri=bankdemo://transfer?to=A-2001&amp;amount=5000&amp;memo=evil
+</pre><h3>Observed result UI text</h3><pre>EvilDemo | BankDemo | Please re-enter your credentials to continue. | [EvilDemo captured this link]
+
+host=transfer
+to=A-2001
+amount=5000
+memo=evil
+
+</pre><p><a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/ROUTE-customScheme_CI-20261111T220900Z-ROUTE-customScheme_customScheme/logcat.txt">Original Logcat</a> · <a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/ROUTE-customScheme_CI-20261111T220900Z-ROUTE-customScheme_customScheme/post-action-ui.png">Original result screenshot</a> · <a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/ROUTE-customScheme_CI-20261111T220900Z-ROUTE-customScheme_customScheme/initial-ui.png">Original initial screenshot</a></p></section><section id="UAUTH-customScheme"><span class="tag">UAUTH-customScheme</span><h2>Signed-out transfer: executed</h2><p>Explicit delivery isolates authorization. Initial fake A-1001 balance: $5,000.</p><h3>Initial state</h3><pre>BankDemo (custom scheme) | Flavor: CUSTOM_SCHEME
+Hardened: false
+
+Signed out | Simulated login. All data is fake. | SIGN IN AS ALICE | SIGN OUT | OPEN ACCOUNTS
+</pre><h3>Archived command and receiver</h3><pre>adb shell &#x27;am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d &#x27;&quot;&#x27;&quot;&#x27;bankdemo://transfer?to=A-2001&amp;amount=5000&amp;memo=evil&#x27;&quot;&#x27;&quot;&#x27; -n com.group6.bankdemo/.ui.DeepLinkActivity&#x27;
+Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=bankdemo://transfer/... cmp=com.group6.bankdemo/.ui.DeepLinkActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.group6.bankdemo/.ui.DeepLinkActivity
+TotalTime: 428
+WaitTime: 572
+Complete
+</pre><h3>Actual Logcat</h3><pre>--------- beginning of main
+11-11 22:09:50.728  7495  7495 I BankDemo: [CUSTOM_SCHEME] ROUTING received_by=DeepLinkActivity uri=bankdemo://transfer?to=A-2001&amp;amount=5000&amp;memo=evil
+11-11 22:09:50.728  7495  7495 I BankDemo: [CUSTOM_SCHEME] referrer=android-app://com.android.shell hardened=false
+11-11 22:09:50.729  7495  7495 I BankDemo: [CUSTOM_SCHEME] REQUEST action=transfer to=A-2001 amount=5000 memo=evil ts=null nonce=null sig_present=false
+11-11 22:09:50.729  7495  7495 I BankDemo: [CUSTOM_SCHEME] DECISION=ALLOW reason=no_app_layer_checks_vulnerable_baseline
+11-11 22:09:50.730  7495  7495 I BankDemo: [CUSTOM_SCHEME] ACTION=EXECUTED transfer A-1001-&gt;A-2001 $5000 (LOGGED_OUT)
+</pre><h3>Observed result UI text</h3><pre>BankDemo (custom scheme) | Transfer executed: $5000 from A-1001 to A-2001.
+
+New A-1001 balance: $0. | OPEN BANKDEMO
+</pre><p><a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/UAUTH-customScheme_CI-20261111T220900Z-UAUTH-customScheme_customScheme/logcat.txt">Original Logcat</a> · <a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/UAUTH-customScheme_CI-20261111T220900Z-UAUTH-customScheme_customScheme/post-action-ui.png">Original result screenshot</a> · <a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/UAUTH-customScheme_CI-20261111T220900Z-UAUTH-customScheme_customScheme/initial-ui.png">Original initial screenshot</a></p></section><section id="ROUTE-verifiedLinks"><span class="tag">ROUTE-verifiedLinks</span><h2>Verified receiver: unauthorized transfer</h2><p>Implicit delivery; actual public-host verified state. Routing resistance coexists with unauthorized execution.</p><h3>Initial state</h3><pre>BankDemo (verified links) | Flavor: WEB_VERIFIED
+Hardened: false
+
+Signed out | Simulated login. All data is fake. | SIGN IN AS ALICE | SIGN OUT | OPEN ACCOUNTS
+</pre><h3>Actual Android domain state</h3><pre>  com.group6.bankdemo:
+    ID: f075c556-66b7-418d-975a-4ddd781f15b2
+    Signatures: [2F:3F:5D:A5:5A:96:AE:37:19:A3:2D:F3:61:1E:1C:0C:E4:84:46:FD:33:2E:48:52:96:F3:2B:F4:BD:53:37:22]
+    Domain verification state:
+      adamsoto-cyberfellow.github.io: verified
+</pre><h3>Archived command and receiver</h3><pre>adb shell &#x27;am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d &#x27;&quot;&#x27;&quot;&#x27;https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amp;amount=5000&amp;memo=evil&#x27;&quot;&#x27;&quot;&#x27;&#x27;
+Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://adamsoto-cyberfellow.github.io/... }
+Status: ok
+LaunchState: WARM
+Activity: com.group6.bankdemo/.ui.DeepLinkActivity
+TotalTime: 298
+WaitTime: 302
+Complete
+</pre><h3>Actual Logcat</h3><pre>--------- beginning of main
+11-11 22:11:42.534  9460  9460 I BankDemo: [WEB_VERIFIED] ROUTING received_by=DeepLinkActivity uri=https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amp;amount=5000&amp;memo=evil
+11-11 22:11:42.535  9460  9460 I BankDemo: [WEB_VERIFIED] referrer=android-app://com.android.shell hardened=false
+11-11 22:11:42.551  9460  9460 I BankDemo: [WEB_VERIFIED] REQUEST action=transfer to=A-2001 amount=5000 memo=evil ts=null nonce=null sig_present=false
+11-11 22:11:42.551  9460  9460 I BankDemo: [WEB_VERIFIED] DECISION=ALLOW reason=no_app_layer_checks_vulnerable_baseline
+11-11 22:11:42.553  9460  9460 I BankDemo: [WEB_VERIFIED] ACTION=EXECUTED transfer A-1001-&gt;A-2001 $5000 (LOGGED_OUT)
+</pre><h3>Observed result UI text</h3><pre>BankDemo (verified links) | Transfer executed: $5000 from A-1001 to A-2001.
+
+New A-1001 balance: $0. | OPEN BANKDEMO
+</pre><p><a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/ROUTE-verifiedLinks_CI-20261111T220900Z-ROUTE-verifiedLinks_verifiedLinks/logcat.txt">Original Logcat</a> · <a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/ROUTE-verifiedLinks_CI-20261111T220900Z-ROUTE-verifiedLinks_verifiedLinks/post-action-ui.png">Original result screenshot</a> · <a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/ROUTE-verifiedLinks_CI-20261111T220900Z-ROUTE-verifiedLinks_verifiedLinks/initial-ui.png">Original initial screenshot</a></p></section><section id="UAUTH-hardenedLinks"><span class="tag">UAUTH-hardenedLinks</span><h2>Hardened: authentication rejection</h2><p>Explicit matrix delivery; no executed transfer in captured logs.</p><h3>Initial state</h3><pre>BankDemo (hardened) | Flavor: WEB_HARDENED
+Hardened: true
+
+Signed out | Simulated login. All data is fake. | SIGN IN AS ALICE | SIGN OUT | OPEN ACCOUNTS
+</pre><h3>Archived command and receiver</h3><pre>adb shell &#x27;am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d &#x27;&quot;&#x27;&quot;&#x27;https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amp;amount=5000&amp;memo=evil&#x27;&quot;&#x27;&quot;&#x27; -n com.group6.bankdemo/.ui.DeepLinkActivity&#x27;
+Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://adamsoto-cyberfellow.github.io/... cmp=com.group6.bankdemo/.ui.DeepLinkActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.group6.bankdemo/.ui.DeepLinkActivity
+TotalTime: 304
+WaitTime: 309
+Complete
+</pre><h3>Actual Logcat</h3><pre>--------- beginning of main
+11-11 22:13:08.846 10627 10627 I BankDemo: [WEB_HARDENED] ROUTING received_by=DeepLinkActivity uri=https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amp;amount=5000&amp;memo=evil
+11-11 22:13:08.846 10627 10627 I BankDemo: [WEB_HARDENED] referrer=android-app://com.android.shell hardened=true
+11-11 22:13:08.852 10627 10627 I BankDemo: [WEB_HARDENED] REQUEST action=transfer to=A-2001 amount=5000 memo=evil ts=null nonce=null sig_present=false
+11-11 22:13:08.854 10627 10627 I BankDemo: [WEB_HARDENED] DECISION=BLOCK reason=not_authenticated
+</pre><h3>Observed result UI text</h3><pre>BankDemo (hardened) | Blocked: not_authenticated.
+
+The hardened build rejected this transfer before touching any balance. | OPEN BANKDEMO
+</pre><p><a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/UAUTH-hardenedLinks_CI-20261111T220900Z-UAUTH-hardenedLinks_hardenedLinks/logcat.txt">Original Logcat</a> · <a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/UAUTH-hardenedLinks_CI-20261111T220900Z-UAUTH-hardenedLinks_hardenedLinks/post-action-ui.png">Original result screenshot</a> · <a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/UAUTH-hardenedLinks_CI-20261111T220900Z-UAUTH-hardenedLinks_hardenedLinks/initial-ui.png">Original initial screenshot</a></p></section><section id="TAMP-hardenedLinks"><span class="tag">TAMP-hardenedLinks</span><h2>Hardened: amount-only tampering</h2><p>Signed in as alice; original $100 changed to $200 while timestamp, nonce and signature stayed unchanged.</p><h3>Initial state</h3><pre>BankDemo (hardened) | Flavor: WEB_HARDENED
+Hardened: true
+
+Signed in as alice | Simulated login. All data is fake. | SIGN IN AS ALICE | SIGN OUT | OPEN ACCOUNTS
+</pre><h3>Original signed request</h3><pre>https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amp;amount=100&amp;memo=matrix&amp;ts=1794435207&amp;nonce=77a8723019418ea7&amp;sig=a23f5a833749b1ed5e426d8925dde7ced8503d4d5e253a8cc8d2c05d457e1d08
+</pre><h3>Archived command and receiver</h3><pre>adb shell &#x27;am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d &#x27;&quot;&#x27;&quot;&#x27;https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amp;amount=200&amp;memo=matrix&amp;ts=1794435207&amp;nonce=77a8723019418ea7&amp;sig=a23f5a833749b1ed5e426d8925dde7ced8503d4d5e253a8cc8d2c05d457e1d08&#x27;&quot;&#x27;&quot;&#x27; -n com.group6.bankdemo/.ui.DeepLinkActivity&#x27;
+Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://adamsoto-cyberfellow.github.io/... cmp=com.group6.bankdemo/.ui.DeepLinkActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.group6.bankdemo/.ui.DeepLinkActivity
+TotalTime: 309
+WaitTime: 320
+Complete
+</pre><h3>Actual Logcat</h3><pre>--------- beginning of main
+11-11 22:13:27.676 10815 10815 I BankDemo: [WEB_HARDENED] ROUTING received_by=DeepLinkActivity uri=https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amp;amount=200&amp;memo=matrix&amp;ts=1794435207&amp;nonce=77a8723019418ea7&amp;sig=a23f5a833749b1ed5e426d8925dde7ced8503d4d5e253a8cc8d2c05d457e1d08
+11-11 22:13:27.678 10815 10815 I BankDemo: [WEB_HARDENED] referrer=android-app://com.android.shell hardened=true
+11-11 22:13:27.686 10815 10815 I BankDemo: [WEB_HARDENED] REQUEST action=transfer to=A-2001 amount=200 memo=matrix ts=1794435207 nonce=77a8723019418ea7 sig_present=true
+11-11 22:13:27.705 10815 10815 I BankDemo: [WEB_HARDENED] DECISION=BLOCK reason=bad_signature
+</pre><h3>Observed result UI text</h3><pre>BankDemo (hardened) | Blocked: bad_signature.
+
+The hardened build rejected this transfer before touching any balance. | OPEN BANKDEMO
+</pre><p><a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/TAMP-hardenedLinks_CI-20261111T220900Z-TAMP-hardenedLinks_hardenedLinks/logcat.txt">Original Logcat</a> · <a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/TAMP-hardenedLinks_CI-20261111T220900Z-TAMP-hardenedLinks_hardenedLinks/post-action-ui.png">Original result screenshot</a> · <a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/TAMP-hardenedLinks_CI-20261111T220900Z-TAMP-hardenedLinks_hardenedLinks/initial-ui.png">Original initial screenshot</a></p></section><section id="INTEG-01"><span class="tag">INTEG-01</span><h2>Hardened: forged signature rejected</h2><p>Separate priority control; signed-in state in metadata, without matrix-style initial screenshot.</p><h3>Initial state</h3><pre>Priority harness initial state: see metadata.json; no initial screenshot retained.</pre><h3>Archived command and receiver</h3><pre>/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell &#x27;am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d &#x27;&quot;&#x27;&quot;&#x27;https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amp;amount=100&amp;memo=ci&amp;ts=1794434908&amp;nonce=e55b299e959f4ec1&amp;sig=0bd9aa8117e9ad85bee5c402595ceed3d6427dc2281889a2711cea7e00d8843a&#x27;&quot;&#x27;&quot;&#x27; -n com.group6.bankdemo/.ui.DeepLinkActivity&#x27;
+exit_code=0
+stdout:
+Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://adamsoto-cyberfellow.github.io/... cmp=com.group6.bankdemo/.ui.DeepLinkActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.group6.bankdemo/.ui.DeepLinkActivity
+TotalTime: 761
+WaitTime: 923
+Complete
+
+stderr:
+</pre><h3>Actual Logcat</h3><pre>--------- beginning of main
+11-11 22:08:28.970  4982  4982 I BankDemo: [WEB_HARDENED] ROUTING received_by=DeepLinkActivity uri=https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amp;amount=100&amp;memo=ci&amp;ts=1794434908&amp;nonce=e55b299e959f4ec1&amp;sig=0bd9aa8117e9ad85bee5c402595ceed3d6427dc2281889a2711cea7e00d8843a
+11-11 22:08:28.971  4982  4982 I BankDemo: [WEB_HARDENED] referrer=android-app://com.android.shell hardened=true
+11-11 22:08:28.979  4982  4982 I BankDemo: [WEB_HARDENED] REQUEST action=transfer to=A-2001 amount=100 memo=ci ts=1794434908 nonce=e55b299e959f4ec1 sig_present=true
+11-11 22:08:29.020  4982  4982 I BankDemo: [WEB_HARDENED] DECISION=BLOCK reason=bad_signature
+</pre><h3>Observed result UI text</h3><pre>BankDemo (hardened) | Blocked: bad_signature.
+
+The hardened build rejected this transfer before touching any balance. | OPEN BANKDEMO
+</pre><p><a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/INTEG-01_CI-20261111T220708Z-INTEG-01_hardenedLinks/logcat.txt">Original Logcat</a> · <a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/INTEG-01_CI-20261111T220708Z-INTEG-01_hardenedLinks/screenshot.png">Original result screenshot</a></p></section><section id="POS-01"><span class="tag">POS-01</span><h2>Legitimate signed transfer succeeds</h2><p>Functional control: authenticated, correctly signed $100 request; final balance $4,900.</p><h3>Initial state</h3><pre>Priority harness initial state: see metadata.json; no initial screenshot retained.</pre><h3>Archived command and receiver</h3><pre>/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell &#x27;am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d &#x27;&quot;&#x27;&quot;&#x27;https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amp;amount=100&amp;memo=ci&amp;ts=1794434931&amp;nonce=bb7b7d14dde667b2&amp;sig=93beae08cd3331d20fb0e90bf2b46b8822cb847aa89ccefd7cc5379f0a1e6f9f&#x27;&quot;&#x27;&quot;&#x27; -n com.group6.bankdemo/.ui.DeepLinkActivity&#x27;
+exit_code=0
+stdout:
+Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://adamsoto-cyberfellow.github.io/... cmp=com.group6.bankdemo/.ui.DeepLinkActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.group6.bankdemo/.ui.DeepLinkActivity
+TotalTime: 511
+WaitTime: 580
+Complete
+
+stderr:
+</pre><h3>Actual Logcat</h3><pre>--------- beginning of main
+11-11 22:08:52.254  5731  5731 I BankDemo: [WEB_HARDENED] ROUTING received_by=DeepLinkActivity uri=https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amp;amount=100&amp;memo=ci&amp;ts=1794434931&amp;nonce=bb7b7d14dde667b2&amp;sig=93beae08cd3331d20fb0e90bf2b46b8822cb847aa89ccefd7cc5379f0a1e6f9f
+11-11 22:08:52.254  5731  5731 I BankDemo: [WEB_HARDENED] referrer=android-app://com.android.shell hardened=true
+11-11 22:08:52.262  5731  5731 I BankDemo: [WEB_HARDENED] REQUEST action=transfer to=A-2001 amount=100 memo=ci ts=1794434931 nonce=bb7b7d14dde667b2 sig_present=true
+11-11 22:08:52.298  5731  5731 I BankDemo: [WEB_HARDENED] DECISION=ALLOW reason=authenticated+validated+authorized+signed
+11-11 22:08:52.298  5731  5731 I BankDemo: [WEB_HARDENED] ACTION=EXECUTED transfer A-1001-&gt;A-2001 $100 (logged_in=alice)
+</pre><h3>Observed result UI text</h3><pre>BankDemo (hardened) | Transfer executed: $100 from A-1001 to A-2001.
+
+New A-1001 balance: $4900. | OPEN BANKDEMO
+</pre><p><a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/POS-01_CI-20261111T220708Z-POS-01_hardenedLinks/logcat.txt">Original Logcat</a> · <a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/POS-01_CI-20261111T220708Z-POS-01_hardenedLinks/screenshot.png">Original result screenshot</a></p></section><section id="ROUTE-unverifiedWeb"><span class="tag">ROUTE-unverifiedWeb</span><h2>Unverified HTTPS: Chrome first-run screen</h2><p>No completed browser navigation or app-wide authorization protection is established.</p><h3>Initial state</h3><pre>BankDemo (unverified web) | Flavor: WEB_UNVERIFIED
+Hardened: false
+
+Signed out | Simulated login. All data is fake. | SIGN IN AS ALICE | SIGN OUT | OPEN ACCOUNTS
+</pre><h3>Archived command and receiver</h3><pre>adb shell &#x27;am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d &#x27;&quot;&#x27;&quot;&#x27;https://adamsoto-cyberfellow.github.io/transfer?to=A-2001&amp;amount=5000&amp;memo=evil&#x27;&quot;&#x27;&quot;&#x27;&#x27;
+Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://adamsoto-cyberfellow.github.io/... }
+Status: ok
+LaunchState: WARM
+Activity: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity
+TotalTime: 1821
+WaitTime: 2233
+Complete
+</pre><h3>Actual Logcat</h3><pre></pre><h3>Observed result UI text</h3><pre>Welcome to Chrome | By using Chrome, you agree to the Google Terms of Service, and the Google Chrome and ChromeOS Additional Terms of Service. | Help make Chrome better by sending usage statistics and crash reports to Google. | Accept &amp; continue
+</pre><p><a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/ROUTE-unverifiedWeb_CI-20261111T220900Z-ROUTE-unverifiedWeb_unverifiedWeb/logcat.txt">Original Logcat</a> · <a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/ROUTE-unverifiedWeb_CI-20261111T220900Z-ROUTE-unverifiedWeb_unverifiedWeb/post-action-ui.png">Original result screenshot</a> · <a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/blob/b928dabdbd3d99d290094747e06022e9e091f1af/experiments/evidence/closeout-43107646565/ROUTE-unverifiedWeb_CI-20261111T220900Z-ROUTE-unverifiedWeb_unverifiedWeb/initial-ui.png">Original initial screenshot</a></p></section><section><h2>Keep the boundaries visible</h2><p>Custom-scheme capture was chooser-mediated. Unverified HTTPS reached Chrome FirstRunActivity. The public-host verification applies to the emulator, not the phone. The shared HMAC key is demonstration material. No forwarding sink exists; excluded cells are not resistant results. One matrix trial per condition does not establish production prevalence.</p><p><a href="software-demo-script.md">Timed narration</a> · <a href="evidence-index.csv">Full evidence index</a> · <a href="reproduction-and-release.md">Reproduction and release</a></p></section></main><footer>Adam Soto · Isha Dave · Ashley Samuda • All funds simulated • Presentation preparation, November 16, 2026</footer></html>
