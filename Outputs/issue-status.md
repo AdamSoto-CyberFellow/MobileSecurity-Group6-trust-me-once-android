@@ -4,11 +4,11 @@ Reviewed against main `b928dabdbd3d99d290094747e06022e9e091f1af`, November 16, 2
 
 | Issue | Work prepared in this change | Still needed for full closure |
 |---|---|---|
-| #5 first authorization experiment | Existing measured vulnerable/hardened/control evidence indexed and checked; reproduction consolidated | Second human teammate personally reproduces and attests |
+| #5 first authorization experiment | Existing measured vulnerable/hardened/control evidence indexed and checked; reproduction consolidated; all retained software and phone manifest hashes passed | Second human teammate personally reproduces and attests |
 | #8 build/runtime verification | Existing all-flavor CI build and API 33 evidence reviewed; current Java 17 and public-host instructions supplied | Independent teammate runtime and domain-state evidence; no author self-sign-off |
 | #18 final scope | Replacement scope/methodology/results/access paragraphs; corrected repo demo narrative | Team/instructor agreement; actual one-pager/shared-draft integration and acknowledgment |
 | #22 seven-minute software segment | Timed narration, evidence viewer, shot list and handoff instructions | Record readable, audible narrated segment; review and hand off final clip; Isha records physical interaction |
-| #24 reproducible release | Source freeze, Git-object inventory, evidence hashes, offline verifier, export packager, privacy/access checklist | Accepted #19/#20 review, team visibility decision, teammate clean build/runtime, reviewer-access confirmation |
+| #24 reproducible release | Source freeze, Git-object inventory, evidence hashes, offline verifier, export packager, privacy/access checklist; 341-file ZIP produced and byte-verified | Accepted #19/#20 review, team visibility decision, teammate clean build/runtime, reviewer-access confirmation |
 
 No issue is closed merely because these supporting artifacts exist. No new runtime outcomes or completed technical hours are claimed. Automated preparation/checking is not a teammate attestation.
 
