@@ -10,6 +10,10 @@
 
 The testbed is implemented and the [software validation closeout](docs/software-validation-closeout-2026-11-11.md) records 12 applicable software matrix trials and four priority controls passing on a fresh API 33 emulator. Four intent-redirection cells are excluded because the target has no forwarding sink. See the [canonical results matrix](experiments/README.md) and [raw run evidence](experiments/evidence/closeout-43107646565/). Independent human teammate sign-off remains open. Isha's one-flavor NFC/software comparison is integrated from PRs #13–#15; it satisfies #6's experimental minimum without claiming hardened NFC or phone domain verification.
 
+## Presentation and release preparation
+
+See [Outputs](Outputs/README.md) for the timed software narration, historical evidence viewer, case index, scope/report corrections, reproduction guide and curated release packager. Human narration/recording, independent teammate runtime attestation, shared-document integration and team publication decisions remain explicit acceptance gates.
+
 ## Overview
 
 This project investigates how trust assumptions fail across the Android deep-link pipeline, from external link delivery and operating-system resolution to application routing and authorization.
@@ -298,12 +302,12 @@ All team members will contribute to testing, analysis, writing, and the demonstr
 
 - BankDemo with four security configurations.
 - EvilDemo with controlled attack scenarios.
-- Python test automation and planned Frida instrumentation.
+- Python test automation; Frida is optional and not required for the reported results.
 - HTTPS and Digital Asset Links configuration.
 - Results matrix supported by reproducible evidence.
 - A 10-page analytical report.
 - A 20–25 minute video demonstration.
-- A public repository with build and reproduction instructions.
+- Reviewed source/evidence with build and reproduction instructions. Public publication or an approved private submission alternative remains a team decision; see [release/access checklist](Outputs/reproduction-and-release.md).
 
 ## Planned Report Outline
 

@@ -1,0 +1,35 @@
+name: Validate presentation evidence and package reviewed export
+on:
+  push:
+    branches: ['adam/presentation-outputs']
+    paths: ['Outputs/**', '.github/workflows/presentation-output-validation.yml']
+  pull_request:
+    branches: [main]
+    paths: ['Outputs/**', '.github/workflows/presentation-output-validation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-evidence-and-export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile helpers
+        run: python3 -m py_compile Outputs/*.py
+      - name: Check historical evidence hashes and observations
+        run: python3 Outputs/verify-evidence.py
+      - name: Build and verify curated source and evidence export
+        run: python3 Outputs/package-release.py --destination work/submission-release
+      - name: Retain candidate export for reviewer download
+        uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-submission-candidate-${{ github.run_id }}
+          path: work/submission-release/
+          if-no-files-found: error
+          retention-days: 90
