@@ -45,3 +45,14 @@ Keep `main` as the only long-lived branch. Delete a head branch once its PR is
 merged or closed and anything unique on it has been carried into `main`. Any
 evidence a workflow writes to a branch after merge should be moved into `main`
 before the branch is deleted.
+
+## Reproduction harness fix (PR #28)
+
+While validating this consolidation, the fresh API 33 workflow failed
+ROUTE-customScheme twice on a documentation-only change (run 44381300859); the
+other 15 cases passed. A diagnostic run showed the OS chooser still in the
+foreground after EvilDemo was picked, so the fixed one-second wait missed
+EvilDemo's capture screen. PR #28 replaces the wait with a bounded poll; its
+run 44390749915 passed all 12 matrix cases and four priority controls. The
+failed attempts are infrastructure/harness failures, not security results, and
+no historical evidence was changed.
