@@ -127,10 +127,18 @@ def trial(flavor, vector, stamp):
             tap_node(choices[0])
             time.sleep(1)
             xml, _ = state(folder, 'chooser-selection-ui')
-            once = [n for n in ET.fromstring(xml).iter('node') if n.get('text', '').lower() == 'just once']
-            if once:
-                tap_node(once[0])
+            # The API 33 resolver can stay open after the app is picked and the
+            # "Just once" button may not accept the first tap. Wait for the
+            # chosen handler's own screen instead of a fixed delay.
+            for _ in range(15):
+                once = [n for n in ET.fromstring(xml).iter('node')
+                        if n.get('text', '').lower() == 'just once' and n.get('enabled') != 'false']
+                if once:
+                    tap_node(once[0])
                 time.sleep(1)
+                xml = base.dump()
+                if 'EvilDemo captured this link' in base.screen_text(xml):
+                    break
             chooser_selected = True
     xml, visible = state(folder, 'post-action-ui')
     logs = base.adb('logcat', '-d', '-v', 'threadtime', '-s', 'BankDemo:V', 'EvilDemo:V', '*:S')
