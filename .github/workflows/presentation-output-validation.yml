@@ -1,7 +1,7 @@
 name: Validate presentation evidence and package reviewed export
 on:
   push:
-    branches: ['adam/presentation-outputs']
+    branches: [main]
     paths: ['Outputs/**', '.github/workflows/presentation-output-validation.yml']
   pull_request:
     branches: [main]
@@ -26,6 +26,11 @@ jobs:
         run: python3 Outputs/verify-evidence.py
       - name: Build and verify curated source and evidence export
         run: python3 Outputs/package-release.py --destination work/submission-release
+      - name: Compare packaged bytes with the committed release manifest
+        run: |
+          if [ -f Outputs/release/RELEASE-SHA256SUMS ]; then
+            diff Outputs/release/RELEASE-SHA256SUMS work/submission-release/RELEASE-SHA256SUMS
+          fi
       - name: Retain candidate export for reviewer download
         uses: actions/upload-artifact@v4
         with:

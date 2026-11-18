@@ -1,5 +1,7 @@
 # Attack payloads and ADB reproduction
 
+> **Host note:** HTTPS payloads below use the default `bankdemo.test` host. For builds made with `-PlinkHost=adamsoto-cyberfellow.github.io`, substitute that host. Signed links must be generated fresh with `automation/scripts/sign-link.py`; the forged-signature example is intentionally invalid.
+
 Every payload EvilDemo fires has an exact `adb shell am start` equivalent here,
 so teammates can reproduce each case **without installing EvilDemo**. These use
 implicit intents (`-a android.intent.action.VIEW` with a data URI and no target

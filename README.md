@@ -18,7 +18,7 @@ See [Outputs](Outputs/README.md) for the timed software narration, historical ev
 
 This project investigates how trust assumptions fail across the Android deep-link pipeline, from external link delivery and operating-system resolution to application routing and authorization.
 
-A controlled Android testbed will compare four progressively hardened link-handling configurations against five planned attack vectors. Repeatable intent delivery and telemetry will help distinguish controls that protect link routing from application checks that prevent unauthorized actions.
+A controlled Android testbed compares four progressively hardened link-handling configurations. The proposal planned five attack vectors; three software vectors apply to all four configurations, intent redirection is excluded because the target has no forwarding sink, and physical NFC delivery was measured for one configuration. Repeatable intent delivery and telemetry distinguish controls that protect link routing from application checks that prevent unauthorized actions.
 
 The project examines two separate security decisions:
 
@@ -33,16 +33,16 @@ Successful routing to the intended application does not establish that the incom
 
 ## Security Configurations
 
-BankDemo will use one shared codebase with four Gradle product flavors.
+BankDemo uses one shared codebase with four Gradle product flavors.
 
-| Configuration | Proposed flavor | Link handling | Application controls |
+| Configuration | Flavor | Link handling | Application controls |
 |---|---|---|---|
 | Custom URI schemes | `customScheme` | `bankdemo://...` | Deliberately vulnerable baseline |
 | Unverified web links | `unverifiedWeb` | HTTPS links without domain verification | Same baseline application behavior |
 | Verified Android App Links | `verifiedLinks` | HTTPS links with `android:autoVerify="true"` and Digital Asset Links | Same baseline application behavior |
 | Hardened App Links | `hardenedLinks` | Verified HTTPS App Links | Authentication, input validation, authorization, and safe navigation |
 
-Shared screens, fake data, and action behavior will remain consistent across configurations so comparisons focus on the security controls.
+Shared screens, fake data, and action behavior remain consistent across configurations so comparisons focus on the security controls.
 
 ## Deep-Link Contract
 
@@ -52,7 +52,7 @@ This is the published contract that EvilDemo (#3), the HTTPS host (#4), the Flip
 **Signing certificate SHA-256** (shared demo debug key, committed):
 `2F:3F:5D:A5:5A:96:AE:37:19:A3:2D:F3:61:1E:1C:0C:E4:84:46:FD:33:2E:48:52:96:F3:2B:F4:BD:53:37:22`
 
-**Canonical routes:**
+**Canonical routes:** default builds use `bankdemo.test`; the runtime-validated builds use `-PlinkHost=adamsoto-cyberfellow.github.io`, which substitutes that host in the HTTPS form below.
 
 | Action | HTTPS form | Custom-scheme form |
 |---|---|---|
@@ -80,31 +80,30 @@ All accounts and transactions are simulated.
 
 ### EvilDemo — Adversary Application
 
-A controlled test application that will:
+A controlled test application that can:
 
 - Register competing intent filters.
 - Attempt to receive links intended for BankDemo.
 - Send crafted intents.
 - Modify deep-link parameters.
-- Exercise defined intent-redirection scenarios.
+
+Intent redirection was proposed, but BankDemo has no component that forwards an attacker-supplied intent and no redirection payload was built, so the four redirection cells are excluded from the evaluated scope rather than reported as results.
 
 ### Domain Association Server
 
 The runtime-validated public HTTPS host is `adamsoto-cyberfellow.github.io`; the default `bankdemo.test` configuration remains a separate local setup whose original verification failed. See [domain setup](domain/README.md).
 
-It will serve:
+It serves:
 
 ```text
 https://adamsoto-cyberfellow.github.io/.well-known/assetlinks.json
 ```
 
-The local hosting approach must be validated on the emulator before it is treated as working infrastructure. The installed application's package name and signing certificate fingerprint must match the domain association file.
-
-Actual Android domain-verification status will be retained as evidence. Manually selecting a preferred handler will not be treated as proof of verification.
+The installed application's package name and signing certificate fingerprint match this association file. Fresh API 33 emulator runs recorded genuine `pm get-app-links` verification for both verified flavors on this host. Manually selecting a preferred handler is not treated as proof of verification, and the physical phone's domain state was not measured.
 
 ### Tools
 
-| Tool | Planned purpose |
+| Tool | Purpose in this project |
 |---|---|
 | Android Studio | Application development and emulator management |
 | API 33 Android Virtual Device | Primary experimental environment |
@@ -112,85 +111,41 @@ Actual Android domain-verification status will be retained as evidence. Manually
 | Logcat | Activity, routing, and application-decision evidence |
 | Python | Repeatable test execution and evidence collection |
 | JADX | Static inspection of compiled applications |
-| Frida | Runtime observation where additional instrumentation is needed |
-| Flipper Zero and an NFC-capable Android device | Supplementary physical NFC delivery, if included |
+| Frida | Optional; not used for the reported results |
+| Flipper Zero and an NFC-capable Android device | One-flavor physical NFC delivery comparison (#6) |
 
-## Planned Repository Structure
-
-The following structure will be created as implementation progresses:
+## Repository Structure
 
 ```text
 .
 ├── README.md
-├── .gitignore
-├── android/
-│   ├── gradle/
-│   ├── gradlew
-│   ├── gradlew.bat
-│   ├── settings.gradle.kts
-│   ├── build.gradle.kts
-│   ├── bankdemo/
-│   └── evildemo/
+├── .github/workflows/      # API 33 emulator validation, fresh reproduction, Outputs checks
+├── android/                # Gradle project: bankdemo (4 flavors), evildemo, demo signing key
 ├── automation/
-│   ├── scripts/
-│   ├── payloads/
-│   └── frida/
-├── domain/
-│   ├── .well-known/
-│   │   └── assetlinks.json
-│   └── README.md
+│   ├── scripts/            # setup check, link signing, App Links check, priority and matrix suites
+│   └── payloads/           # adb equivalents of every EvilDemo payload
+├── domain/                 # assetlinks.json and hosting notes
+├── hardware/               # Flipper NFC payload and phone procedure (#6)
 ├── experiments/
 │   ├── test-plan.md
-│   ├── results.csv
-│   └── evidence/
-└── docs/
-    ├── setup.md
-    ├── architecture.md
-    └── demo-outline.md
+│   ├── results.csv         # one row per evidenced run
+│   └── evidence/           # raw logs, screenshots, UI dumps and archived run sets
+├── docs/                   # setup, architecture, closeout records, reproduction notes
+└── Outputs/                # presentation, scope corrections, reproduction guide, release package
 ```
 
 ## Getting Started
 
-Start with our [development environment setup guide](docs/setup.md). It covers the API 33 emulator, ADB, Logcat, and a repeatable setup check. App build instructions will be added after the Android modules are available.
-
-### 1. Clone the Repository
+The simplest route needs no local Android toolchain: with repository access, run **Actions → Fresh API 33 App Links and authorization reproduction → Run workflow**. For a local build, follow [docs/setup.md](docs/setup.md) with JDK 17 and the committed Gradle wrapper. Both routes are documented with exact commands in [Outputs/reproduction-and-release.md](Outputs/reproduction-and-release.md).
 
 ```bash
 git clone https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android.git
 cd MobileSecurity-Group6-trust-me-once-android
+export BANKDEMO_LINK_HOST=adamsoto-cyberfellow.github.io
+(cd android && bash gradlew assembleDebug -PlinkHost="$BANKDEMO_LINK_HOST" --no-daemon)
 ```
 
-### 2. Prepare the Development Environment
-
-- Install Android Studio.
-- Install the Android SDK and platform tools.
-- Create an API 33 Android Virtual Device.
-- Record the emulator image and configuration.
-- Record the JDK, Android Gradle plugin, and SDK versions used by the project.
-- Use the committed Gradle wrapper for builds.
-
-### 3. Open the Android Project
-
-Once the Android project is committed, open the `android/` directory in Android Studio and synchronize the project.
-
-Install one BankDemo configuration at a time alongside EvilDemo to avoid competing BankDemo installations affecting routing comparisons.
-
-### 4. Configure Domain Verification
-
-Follow the hosting instructions that will be added to `domain/README.md`.
-
-Confirm:
-
-- The emulator can resolve and securely reach the selected host.
-- The association file matches the installed package and signing certificate.
-- Android reports the domain as verified.
-- Verification and user link-handling state are recorded for each relevant test.
-
-### 5. Run the First Experiment
-
-Follow the procedure that will be added to `experiments/test-plan.md`.
-
-The first experiment will compare a logged-out request for a protected action against the vulnerable and hardened configurations.
+Install one BankDemo configuration at a time alongside EvilDemo; all flavors share the package name `com.group6.bankdemo`. Domain hosting is described in [domain/README.md](domain/README.md) and the experiment procedure in [experiments/test-plan.md](experiments/test-plan.md). Historical evidence can be checked offline with `python3 Outputs/verify-evidence.py`.
 
 ## Attack Vectors
 
@@ -202,11 +157,11 @@ The first experiment will compare a logged-out request for a protected action ag
 | Intent redirection | Determine whether attacker-controlled navigation reaches an unintended component |
 | Physical NFC injection | Deliver a defined payload through NFC and observe routing and authorization behavior |
 
-For HTTPS configurations, the interception row will test competing web-link handlers rather than a custom URI scheme.
+For HTTPS configurations, the interception row tests competing web-link handlers rather than a custom URI scheme. Intent redirection is listed because it was proposed; it is excluded from the evaluated scope (no forwarding sink).
 
 NFC changes the delivery channel. Its results must be interpreted alongside the routing and authorization behavior of the delivered payload.
 
-## Planned Test Matrix
+## Test Matrix Scope
 
 The original proposal displayed 20 cells. The evaluated scope is 12 applicable software cases (routing, unauthenticated access and amount tampering across four flavors), four explicit intent-redirection exclusions (no forwarding sink), and four supplementary NFC delivery cells. The [canonical results matrix](experiments/README.md) holds the current outcomes and evidence links. Excluded cells are not executed tests or Resistant results; unperformed supplementary cases remain Not run. Issue #6 requires a physical/software comparison for at least one flavor.
 
@@ -225,24 +180,24 @@ For each case:
 9. Save the reproduction steps and supporting evidence.
 10. Repeat according to the agreed test plan.
 
-Equivalent logical payloads will be used across configurations, with URI formats adjusted where necessary.
+Equivalent logical payloads are used across configurations, with URI formats adjusted where necessary.
 
-Routing experiments will use implicit intents without forcing the destination package or activity. Explicit intents may be used in separately identified component-access tests.
+Routing experiments use implicit intents without forcing the destination package or activity. Authorization and amount-tampering trials use explicitly addressed BankDemo intents to isolate application decisions; they make no routing claim.
 
-Legitimate authorized requests will also be tested to confirm that security controls preserve intended functionality.
+Legitimate authorized requests are also tested to confirm that security controls preserve intended functionality.
 
 ## Outcomes and Evidence
 
-Completed, valid tests will receive one of two security outcomes:
+Completed, valid tests receive one of two security outcomes:
 
 - **Vulnerable:** The defined attack causes unintended routing or unauthorized privileged behavior.
 - **Resistant:** The defined attack fails to cause the prohibited behavior under the documented test conditions.
 
-Tests that have not run or are blocked by setup failures will not receive a security outcome.
+Tests that have not run or are blocked by setup failures receive no security outcome. Excluded cells are scope limitations, not passing results.
 
 Opening an activity alone does not demonstrate authorization bypass. Evidence must show access to protected data or execution of the protected action.
 
-Each result will record:
+Each result records:
 
 - Test case ID and run ID.
 - Source commit and BankDemo configuration.
@@ -258,22 +213,20 @@ Each result will record:
 
 ## First Technical Milestone
 
-The initial milestone is complete when:
-
-- [ ] All three teammates can clone and build the project.
-- [ ] BankDemo and EvilDemo run on the API 33 emulator.
-- [ ] BankDemo supports simulated login/logout and one protected action.
-- [ ] A crafted logged-out request executes the action in a vulnerable configuration.
-- [ ] The hardened configuration blocks the equivalent request.
-- [ ] A legitimate authorized request still succeeds.
-- [ ] Android App Links verification is independently confirmed.
-- [ ] Logs show the receiving activity and whether the action executed.
-- [ ] A second teammate reproduces the results using the repository instructions.
+- [ ] All three teammates can clone and build the project. (Ashley's independent compilation is recorded in [BUILD-VERIFICATION_ashley.md](experiments/evidence/BUILD-VERIFICATION_ashley.md).)
+- [x] BankDemo and EvilDemo run on the API 33 emulator.
+- [x] BankDemo supports simulated login/logout and one protected action.
+- [x] A crafted logged-out request executes the action in a vulnerable configuration.
+- [x] The hardened configuration blocks the equivalent request.
+- [x] A legitimate authorized request still succeeds.
+- [x] Android App Links verification is confirmed by the OS on the public host in fresh emulator runs. (Phone domain state not measured.)
+- [x] Logs show the receiving activity and whether the action executed.
+- [ ] A second teammate reproduces the runtime results using the repository instructions (#8, #20).
 
 ## Team Workflow
 
-- Keep `main` as the shared working version.
-- Create a short-lived branch for each task.
+- Keep `main` as the shared working version and the only long-lived branch.
+- Create a short-lived branch for each task and delete it after merge ([branch record](docs/branch-reconciliation.md)).
 - Link changes to a GitHub issue.
 - Submit a pull request describing the change and its validation.
 - Have another teammate review changes before merging.
@@ -326,9 +279,9 @@ All team members will contribute to testing, analysis, writing, and the demonstr
 
 This is a controlled comparative experiment using purpose-built applications. It does not measure the prevalence of deep-link vulnerabilities in production Android applications.
 
-Results will apply to the tested configurations, payloads, device environment, and initial state. Differences across Android versions and user link-handling settings may affect routing behavior.
+Results apply to the tested configurations, payloads, device environment, and initial state. Differences across Android versions and user link-handling settings may affect routing behavior.
 
-NFC is a supplementary delivery mechanism, subject to the final scope decision.
+NFC is a supplementary delivery mechanism measured for one flavor (`verifiedLinks`) on one phone. No hardened NFC result is claimed.
 
 ## References
 
