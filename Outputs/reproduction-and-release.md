@@ -4,12 +4,12 @@
 
 | Role | Exact reference |
 |---|---|
-| Reviewed main snapshot | `b928dabdbd3d99d290094747e06022e9e091f1af` |
-| Snapshot tree | `2762d79408bb2975ae23849bd921d8cb0ff003dd` |
+| Reviewed source snapshot | `66f4298050693714a1bd335b46123c10d4cbbca8` (November 18 consolidation; earlier snapshot `b928dab`) |
+| Snapshot tree | `151aa03c56cd6cd7e18579b11d983bafa6f9e3a5` |
 | Historical November 11 measured source | `0ec4924d79abd7720aaa91a604771ca96dd85d89` |
 | Successful measured workflow | [43107646565](https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/43107646565) |
 | Durable retained evidence | `experiments/evidence/closeout-43107646565/` with original SHA256SUMS |
-| Current preparation/release commit | Commit containing this Outputs folder; identify it with `git log -1 --format=%H -- Outputs` |
+| Current preparation/release commit | Recorded as `outputs_commit` in the ZIP's RELEASE-PROVENANCE.json |
 
 The source that produced the historical observations is not relabeled as the preparation commit. The snapshot includes later harness recovery changes for a System UI setup dialog. Infrastructure-only failed attempts remain separate; zero completed cases do not become resistance findings.
 
@@ -28,7 +28,7 @@ Use an authenticated clone, a supported API 33 emulator host and JDK 17. The scr
 ```sh
 git clone https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android.git
 cd MobileSecurity-Group6-trust-me-once-android
-git checkout b928dabdbd3d99d290094747e06022e9e091f1af
+git checkout 66f4298050693714a1bd335b46123c10d4cbbca8
 # Select an installed JDK 17 in JAVA_HOME before continuing.
 java -version
 export BANKDEMO_LINK_HOST=adamsoto-cyberfellow.github.io
@@ -59,7 +59,7 @@ python3 Outputs/verify-evidence.py
 python3 Outputs/package-release.py --destination work/submission-release
 ```
 
-The packager checks the frozen snapshot against source-inventory.json, then exports reviewed source, setup/workflows, the original closeout and NFC comparison evidence, and Outputs. It excludes Git history, local working files, user archives, infrastructure-failure archives and unrelated historical evidence sets. It preserves original included bytes, produces per-file SHA-256 and ZIP SHA-256 manifests, and extracts/checks its own result. The intentionally public demo keystore and Gradle wrapper JAR are required build inputs and remain included. Their purpose/password is already documented in android/app-signing/README.md; they are not personal signing credentials. No other keys are whitelisted.
+To refreeze after a reviewed source change, run `python3 Outputs/freeze-source.py <commit>` and set `FROZEN` in package-release.py to the same commit. The packager checks the frozen snapshot against source-inventory.json, then exports reviewed source, setup/workflows, the original closeout and NFC comparison evidence, and Outputs. It excludes Git history, local working files, user archives, infrastructure-failure archives and unrelated historical evidence sets. It preserves original included bytes, produces per-file SHA-256 and ZIP SHA-256 manifests, and extracts/checks its own result. The intentionally public demo keystore and Gradle wrapper JAR are required build inputs and remain included. Their purpose/password is already documented in android/app-signing/README.md; they are not personal signing credentials. No other keys are whitelisted.
 
 The export is a **candidate for team release review**, not an assertion that an instructor accepted a private alternative. No visibility change or new reviewer permission is made by these scripts. Private GitHub links require existing access; Isha/Ashley should verify their own access. A grader who lacks access needs the ZIP via the approved course submission route or team-approved repository access.
 
@@ -70,7 +70,9 @@ The export is a **candidate for team release review**, not an assertion that an 
 - [x] Browser/cloud and Java 17 routes consolidated.
 - [x] Existing raw evidence retained with original provenance/hashes.
 - [x] Curated export logic excludes history and unrelated files.
-- [ ] Full export produced and clean build/runtime reproduced by a teammate.
+- [x] Obsolete branches reconciled against main; unique work preserved; branch tips recoverable from PR refs ([record](../docs/branch-reconciliation.md)).
+- [x] Full export produced from the refrozen source and checked from a clean clone (see [validation report](validation-report.md)).
+- [ ] Clean build/runtime reproduced by a teammate.
 - [ ] Independent human sign-off accepted under #20; results review accepted under #19.
 - [ ] Team scope and publication/private-export decision recorded under #18.
 - [ ] Isha confirms final source/evidence access and final submission links.

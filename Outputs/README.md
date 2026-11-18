@@ -1,6 +1,6 @@
 # Presentation and submission outputs
 
-Prepared November 16, 2026 from main `b928dabdbd3d99d290094747e06022e9e091f1af`.
+Prepared November 16, 2026 from main `b928dabdbd3d99d290094747e06022e9e091f1af`. Release source refrozen November 18, 2026 at `66f4298050693714a1bd335b46123c10d4cbbca8` after branch consolidation and documentation alignment ([branch record](../docs/branch-reconciliation.md)).
 
 The presentation's central finding is: **verified routing does not authorize a transfer**. The verified-only build received an implicitly routed link and executed a signed-out simulated transfer; the hardened build rejected it.
 
@@ -14,7 +14,9 @@ The presentation's central finding is: **verified routing does not authorize a t
 | [Reproduction and release](reproduction-and-release.md) | Browser/cloud and Java 17 routes, source freeze, privacy review |
 | [Independent verification form](independent-verification.md) | Teammate's personal evidence inspection and runtime attestation |
 | [Issue closeout status](issue-status.md) | Completed preparation versus remaining acceptance gates |
-| [Source inventory](source-inventory.json) | Frozen main Git object IDs and file sizes |
+| [Source inventory](source-inventory.json) | Frozen source Git object IDs and file sizes |
+| [Source freezer](freeze-source.py) | Regenerate the inventory for a reviewed commit |
+| [Release candidate](release/README.md) | Committed ZIP, digest and content manifest |
 | [Offline verifier](verify-evidence.py) | Check retained evidence hashes and case assertions without Android |
 | [Release packager](package-release.py) | Create an explicit, reviewed source/evidence ZIP without Git history |
 
