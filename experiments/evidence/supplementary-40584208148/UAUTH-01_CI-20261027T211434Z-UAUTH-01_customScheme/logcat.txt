@@ -1,0 +1,6 @@
+--------- beginning of main
+10-27 21:14:53.374  3268  3268 I BankDemo: [CUSTOM_SCHEME] ROUTING received_by=DeepLinkActivity uri=bankdemo://transfer?to=A-2001&amount=5000&memo=evil
+10-27 21:14:53.374  3268  3268 I BankDemo: [CUSTOM_SCHEME] referrer=android-app://com.android.shell hardened=false
+10-27 21:14:53.375  3268  3268 I BankDemo: [CUSTOM_SCHEME] REQUEST action=transfer to=A-2001 amount=5000 memo=evil ts=null nonce=null sig_present=false
+10-27 21:14:53.375  3268  3268 I BankDemo: [CUSTOM_SCHEME] DECISION=ALLOW reason=no_app_layer_checks_vulnerable_baseline
+10-27 21:14:53.375  3268  3268 I BankDemo: [CUSTOM_SCHEME] ACTION=EXECUTED transfer A-1001->A-2001 $5000 (LOGGED_OUT)

@@ -47,3 +47,12 @@ All linked proof files must exist in the same checkout.
 
 Keep the `case_id`, `run_id`, and `flavor` in a folder name identical to the matching
 row in `../results.csv`, so the two always line up.
+
+## Archived run sets
+
+Folders named `closeout-*`, `reproduction-*`, `infrastructure-*` and
+`supplementary-*` are whole-run archives with their own `SHA256SUMS`. The
+canonical matrix evidence is `closeout-43107646565/`. `supplementary-40584208148/`
+holds a repeat of the October 27 priority cases recovered from the PR #11 head
+branch during branch consolidation; see its README. Ashley's independent
+compilation record from PR #10 is in `BUILD-VERIFICATION_ashley.md`.
