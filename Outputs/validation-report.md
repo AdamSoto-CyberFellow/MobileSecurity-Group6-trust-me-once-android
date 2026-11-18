@@ -2,7 +2,7 @@
 
 ## November 18, 2026: consolidation rebuild
 
-Frozen source `66f4298050693714a1bd335b46123c10d4cbbca8`; Outputs snapshot `df2b1e40b789ac4e50757760bfaae9556d67705c`.
+Frozen source `3269c1a1159754c50fd538c2bb7f230b29ad6889`; Outputs snapshot `8445d5c710a6c347b1e2bdb433a8eaf869ab5582`.
 
 ### Completed checks
 
@@ -13,9 +13,11 @@ Frozen source `66f4298050693714a1bd335b46123c10d4cbbca8`; Outputs snapshot `df2b
 - The extracted ZIP was scanned for email addresses, private-key headers and common token prefixes; none found. The only key material is the published demo keystore documented in `android/app-signing/README.md`.
 - Supplementary run 40584208148 files matched their source branch Git objects before being archived.
 
-ZIP SHA-256: `a479ca46f05d9e5c8a7d22d0a9b02a39eee4481ce83e73c9dc04e7bad174842d`.
+ZIP SHA-256: `121035d092a069fe815467ae94b0822e93da4afe1e30c443ad2f47e4e30286ea`.
 
-These are integrity and packaging checks. The PR's GitHub Actions runs are recorded on the PR. No new local Android build was run in this environment, and none of this is independent human sign-off.
+- Fresh API 33 reproduction workflow: run 44381300859 (two attempts, documentation-only change) failed ROUTE-customScheme because the OS chooser stayed open after EvilDemo was picked. The other 15 cases passed. These are harness failures, not security results. With the chooser wait fix (PR #28), run [44390749915](https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/44390749915) built all flavors against the public host and passed all 12 matrix cases and four priority controls. That run is agent-initiated CI, not teammate verification, and its artifacts are not added as canonical evidence.
+
+These are integrity and packaging checks plus CI runs. No new local Android build was run in this environment, and none of this is independent human sign-off.
 
 ## November 16, 2026: first candidate (superseded)
 
