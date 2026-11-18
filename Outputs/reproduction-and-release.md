@@ -4,8 +4,8 @@
 
 | Role | Exact reference |
 |---|---|
-| Reviewed source snapshot | `66f4298050693714a1bd335b46123c10d4cbbca8` (November 18 consolidation; earlier snapshot `b928dab`) |
-| Snapshot tree | `151aa03c56cd6cd7e18579b11d983bafa6f9e3a5` |
+| Reviewed source snapshot | `3269c1a1159754c50fd538c2bb7f230b29ad6889` (November 18 consolidation; earlier snapshot `b928dab`) |
+| Snapshot tree | `d8587722bb30a76228ba5ded33f93bcd8114711a` |
 | Historical November 11 measured source | `0ec4924d79abd7720aaa91a604771ca96dd85d89` |
 | Successful measured workflow | [43107646565](https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/43107646565) |
 | Durable retained evidence | `experiments/evidence/closeout-43107646565/` with original SHA256SUMS |
@@ -28,7 +28,7 @@ Use an authenticated clone, a supported API 33 emulator host and JDK 17. The scr
 ```sh
 git clone https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android.git
 cd MobileSecurity-Group6-trust-me-once-android
-git checkout 66f4298050693714a1bd335b46123c10d4cbbca8
+git checkout 3269c1a1159754c50fd538c2bb7f230b29ad6889
 # Select an installed JDK 17 in JAVA_HOME before continuing.
 java -version
 export BANKDEMO_LINK_HOST=adamsoto-cyberfellow.github.io

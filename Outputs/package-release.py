@@ -9,7 +9,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-FROZEN = '66f4298050693714a1bd335b46123c10d4cbbca8'
+FROZEN = '3269c1a1159754c50fd538c2bb7f230b29ad6889'
 # Post-packaging records: written after the ZIP exists, so never packaged (no recursion).
 POST_PACKAGE = ('Outputs/release/', 'Outputs/validation-report.md')
 OUTPUTS_SPEC = ['--', 'Outputs', ':!Outputs/release', ':!Outputs/validation-report.md']

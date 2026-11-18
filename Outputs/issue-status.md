@@ -1,6 +1,6 @@
 # Assigned issue review and remaining acceptance gates
 
-Reviewed against main `b928dabdbd3d99d290094747e06022e9e091f1af`, November 16, 2026; updated November 18 after branch consolidation (release source `66f4298`). Open assigned issues: #5, #8, #18, #22, #24. #8 lists Ashley as primary owner and Adam as backup; it appeared in Adam's assigned filter.
+Reviewed against main `b928dabdbd3d99d290094747e06022e9e091f1af`, November 16, 2026; updated November 18 after branch consolidation (release source `3269c1a`). Open assigned issues: #5, #8, #18, #22, #24. #8 lists Ashley as primary owner and Adam as backup; it appeared in Adam's assigned filter.
 
 | Issue | Work prepared in this change | Still needed for full closure |
 |---|---|---|
