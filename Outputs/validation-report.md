@@ -1,33 +1,29 @@
-# Validation and preserved release — November 16, 2026
+# Validation and preserved release
 
-Preparation commit: `752bb133d9efe42ce2e32658c4dbd42a121b6e32`.
-[PR #26](https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/pull/26).
-[Successful validation run 43895837589](https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/43895837589), job 133399025253.
+## November 18, 2026: consolidation rebuild
 
-## Completed checks
+Frozen source `3269c1a1159754c50fd538c2bb7f230b29ad6889`; Outputs snapshot `8445d5c710a6c347b1e2bdb433a8eaf869ab5582`.
 
-- All 273 retrieved source/evidence text files matched the frozen main Git blob IDs.
-- Full clean GitHub checkout: Python helpers compiled.
-- SHA-256 validation passed for all 240 files covered by the retained software archive manifest and eight files covered by the phone manifest.
-- Twelve matrix case assertions and four priority/control records passed offline consistency checks; four redirection exclusions remain exclusions.
-- All sixteen case-index log/initial/result URLs map to entries in the frozen source tree.
-- Curated export created: 341 files. Frozen source objects matched their Git hashes and sizes; the ZIP was extracted and all included bytes compared.
-- Downloaded artifact and nested release ZIP independently matched their recorded SHA-256 digests. The offline evidence verifier also passed against the extracted export.
+### Completed checks
 
-These are evidence-integrity and export checks, not a new Android runtime run or independent human sign-off.
+- `freeze-source.py` regenerated the earlier `b928dab` inventory byte for byte before writing the new 583-file inventory, so the freeze method is unchanged.
+- From a fresh clone of the consolidation branch: Python helpers compiled; `verify-evidence.py` passed (240 retained software archive files and 8 phone files hashed; 12 matrix cases, 4 priority controls, 4 exclusions).
+- `package-release.py` produced 346 files. Frozen Git object IDs and sizes matched; the ZIP was extracted and every included byte compared.
+- The extracted ZIP passed its own RELEASE-SHA256SUMS and `verify-evidence.py`.
+- The extracted ZIP was scanned for email addresses, private-key headers and common token prefixes; none found. The only key material is the published demo keystore documented in `android/app-signing/README.md`.
+- Supplementary run 40584208148 files matched their source branch Git objects before being archived.
 
-## Durable candidate ZIP
+ZIP SHA-256: `121035d092a069fe815467ae94b0822e93da4afe1e30c443ad2f47e4e30286ea`.
 
-[trust-me-once-reviewed-candidate.zip](release/trust-me-once-reviewed-candidate.zip)
+- Fresh API 33 reproduction workflow: run 44381300859 (two attempts, documentation-only change) failed ROUTE-customScheme because the OS chooser stayed open after EvilDemo was picked. The other 15 cases passed. These are harness failures, not security results. With the chooser wait fix (PR #28), run [44390749915](https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/44390749915) built all flavors against the public host and passed all 12 matrix cases and four priority controls. That run is agent-initiated CI, not teammate verification, and its artifacts are not added as canonical evidence.
 
-SHA-256: `c7745731b315cb5f4aae565a891308716baed7a4dfb8d5ee2044584f474f869e`
+These are integrity and packaging checks plus CI runs. No new local Android build was run in this environment, and none of this is independent human sign-off.
 
-The ZIP's Outputs snapshot is preparation commit 752bb133; later validation notes and the ZIP itself are outside that snapshot to avoid recursive packaging. The archive includes RELEASE-PROVENANCE.json and RELEASE-SHA256SUMS. The original manifest-covered evidence bytes are preserved. No Git history, personal archives or unrelated signing credentials are included. The published demo signing keystore and wrapper JAR are intentional required build inputs.
+## November 16, 2026: first candidate (superseded)
 
-The original workflow download artifact expires February 14, 2027. This committed ZIP and its underlying source/evidence do not depend on that download.
+Preparation commit `752bb133d9efe42ce2e32658c4dbd42a121b6e32`, [PR #26](https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/pull/26), [validation run 43895837589](https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/43895837589). 341-file ZIP from source `b928dab`, SHA-256 `c7745731b315cb5f4aae565a891308716baed7a4dfb8d5ee2044584f474f869e`. All 273 retrieved text files matched frozen Git blob IDs, manifests passed, and the sixteen case-index links resolved. The ZIP remains retrievable from commit `f0dfc6a`.
 
 ## Remaining checks
 
-- HTML visual rendering could not be verified locally because the available Chromium process could not launch in this execution environment. The HTML is static and its evidence links were checked against the source inventory; visually review it before recording.
-- Android build/runtime was not newly rerun for these documentation/output changes. The measured source/environment remains the historical November 11 run.
-- Human recording/audio review, independent teammate runtime sign-off, actual shared-document integration, scope/access decision and teammate acceptance remain pending.
+- Visually review `evidence-viewer.html` in a browser before recording.
+- Human recording and audio review (#22), independent teammate runtime sign-off (#8, #20), shared-document integration and the scope/access decision (#18), and teammate acceptance of the package (#24) remain pending.

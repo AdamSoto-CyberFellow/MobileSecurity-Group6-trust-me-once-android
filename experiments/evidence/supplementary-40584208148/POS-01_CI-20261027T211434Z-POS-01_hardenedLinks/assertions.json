@@ -1,0 +1,25 @@
+{
+  "case_id": "POS-01",
+  "run_id": "CI-20261027T211434Z-POS-01",
+  "source_commit": "2bc6fbe6f739ea571c7e4b91212d91fa4e3defc5",
+  "evidence_dir": "experiments/evidence/POS-01_CI-20261027T211434Z-POS-01_hardenedLinks",
+  "checks": {
+    "api33": true,
+    "correct_flavor": true,
+    "explicit_authorization_not_routing": true,
+    "initial_login_operator_attested": true,
+    "expected_decision": true,
+    "expected_action": true,
+    "expected_ui_state": true,
+    "screenshot": true,
+    "raw_logcat": true
+  },
+  "passed": true,
+  "decision_lines": [
+    "10-27 21:15:46.519  5863  5863 I BankDemo: [WEB_HARDENED] DECISION=ALLOW reason=authenticated+validated+authorized+signed"
+  ],
+  "action_lines": [
+    "10-27 21:15:46.519  5863  5863 I BankDemo: [WEB_HARDENED] ACTION=EXECUTED transfer A-1001->A-2001 $100 (logged_in=alice)"
+  ],
+  "observed_ui_text": "BankDemo (hardened) | Transfer executed: $100 from A-1001 to A-2001.\n\nNew A-1001 balance: $4900. | OPEN BANKDEMO"
+}

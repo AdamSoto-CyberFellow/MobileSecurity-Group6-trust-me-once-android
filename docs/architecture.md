@@ -1,5 +1,7 @@
 # Architecture
 
+> **Host note:** examples use the default `bankdemo.test` host. Its historical OS verification failed. Runtime-validated builds use `-PlinkHost=adamsoto-cyberfellow.github.io`; see [domain/README.md](../domain/README.md).
+
 This testbed isolates two separate security decisions in the Android deep-link
 pipeline so they can be measured independently:
 

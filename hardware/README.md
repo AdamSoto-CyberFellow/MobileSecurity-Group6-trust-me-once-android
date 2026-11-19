@@ -1,7 +1,6 @@
 # Issue 6: physical NFC and software delivery
 
-**Status: preparation only. No physical NFC result is established by this kit.**
-The Flipper payload needs to be loaded and tested on actual hardware.
+**Status: the one-flavor `verifiedLinks` comparison was run on November 11, 2026.** Results and evidence are in [docs/nfc-comparison-2026-11-11](../docs/nfc-comparison-2026-11-11/README.md) and the [results matrix](../experiments/README.md). The kit below remains the procedure for repeating it; no hardened NFC result is claimed.
 
 The minimum experiment compares the same URI on the same phone using one
 BankDemo flavor. Start with `verifiedLinks`, the deliberately vulnerable HTTPS

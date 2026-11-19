@@ -1,6 +1,6 @@
 {
-  "source_commit": "b928dabdbd3d99d290094747e06022e9e091f1af",
-  "tree_sha": "2762d79408bb2975ae23849bd921d8cb0ff003dd",
+  "source_commit": "3269c1a1159754c50fd538c2bb7f230b29ad6889",
+  "tree_sha": "d8587722bb30a76228ba5ded33f93bcd8114711a",
   "files": [
     {
       "path": ".gitattributes",
@@ -21,6 +21,12 @@
       "size": 3532
     },
     {
+      "path": ".github/workflows/presentation-output-validation.yml",
+      "mode": "100644",
+      "sha": "8fe46188974ef5d6d2b8c26a2e3c0dbe76a9737a",
+      "size": 1492
+    },
+    {
       "path": ".gitignore",
       "mode": "100644",
       "sha": "4bbcefc7f046fd9ee8b1ec3efb1cf9b616349b93",
@@ -29,8 +35,8 @@
     {
       "path": "README.md",
       "mode": "100644",
-      "sha": "d80dae5484f51fc8f771d77c52597bee81f9a8c3",
-      "size": 15563
+      "sha": "648891504c99be6250079e6e041ff4d855d063d2",
+      "size": 16823
     },
     {
       "path": "android/app-signing/README.md",
@@ -311,8 +317,8 @@
     {
       "path": "automation/payloads/payloads.md",
       "mode": "100644",
-      "sha": "f4218fca3d1ad87ab809793cc6efc0cc36ae13d9",
-      "size": 2709
+      "sha": "883492fcf6e42340f526c68d343be1d879cd3fb7",
+      "size": 3006
     },
     {
       "path": "automation/scripts/capture-run.py",
@@ -335,8 +341,8 @@
     {
       "path": "automation/scripts/run-matrix-suite.py",
       "mode": "100644",
-      "sha": "1f10bfcd4d8e6ced3ab12a35260dfe49f12ca1c4",
-      "size": 12365
+      "sha": "41d611d56310fd2f9be7376b2bb11177759edd3b",
+      "size": 12824
     },
     {
       "path": "automation/scripts/run-priority-suite.py",
@@ -359,8 +365,8 @@
     {
       "path": "docs/adam-ashley-handoff.md",
       "mode": "100644",
-      "sha": "ff137ee5cb04cdac5f145cce4596e9a0b85c20cf",
-      "size": 3368
+      "sha": "4f974afcba7904f1e7661be5a19df3ac647e17cb",
+      "size": 3800
     },
     {
       "path": "docs/adam-ashley-results-handoff.md",
@@ -377,14 +383,20 @@
     {
       "path": "docs/architecture.md",
       "mode": "100644",
-      "sha": "648e8c4ed429ec17ca958ff277f59f314e47d28b",
-      "size": 3764
+      "sha": "dfeda5caef1da7913e022059125abdf0d4b38e94",
+      "size": 3987
+    },
+    {
+      "path": "docs/branch-reconciliation.md",
+      "mode": "100644",
+      "sha": "f2e315aa75aca93215d61e6d960d76527e483d69",
+      "size": 3118
     },
     {
       "path": "docs/demo-outline.md",
       "mode": "100644",
-      "sha": "02b7aad601df19ead555660e8331781829eb9afa",
-      "size": 2095
+      "sha": "c451ca212aca83d9c01e143904ed6bcbbda40e04",
+      "size": 2237
     },
     {
       "path": "docs/nfc-comparison-2026-11-11/README.md",
@@ -465,6 +477,12 @@
       "size": 3763
     },
     {
+      "path": "domain/VERIFICATION-CHECKS_ashley.md",
+      "mode": "100644",
+      "sha": "7fc5273df8bdaccf63e667322376b21a58303b1a",
+      "size": 1632
+    },
+    {
       "path": "domain/generate-assetlinks.sh",
       "mode": "100755",
       "sha": "b54303f96bc5ba8529cc842c3b53f205b1dd5c55",
@@ -481,6 +499,12 @@
       "mode": "100644",
       "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
       "size": 0
+    },
+    {
+      "path": "experiments/evidence/BUILD-VERIFICATION_ashley.md",
+      "mode": "100644",
+      "sha": "816046e33c979a10d93185b8b07a6f5c21d3f871",
+      "size": 1364
     },
     {
       "path": "experiments/evidence/INTEG-01_CI-20261027T210324Z-INTEG-01_hardenedLinks/app-links.txt",
@@ -887,8 +911,8 @@
     {
       "path": "experiments/evidence/README.md",
       "mode": "100644",
-      "sha": "6d6881d332c382460459ac892b64b7486ab26e32",
-      "size": 1980
+      "sha": "afb8e7de33b608bf2c0f68f4f555d97e147313eb",
+      "size": 2450
     },
     {
       "path": "experiments/evidence/UAUTH-01_CI-20261027T210324Z-UAUTH-01_customScheme/app-links.txt",
@@ -3243,6 +3267,216 @@
       "size": 112862
     },
     {
+      "path": "experiments/evidence/supplementary-40584208148/INTEG-01_CI-20261027T211434Z-INTEG-01_hardenedLinks/app-links.txt",
+      "mode": "100644",
+      "sha": "c8f41c7f8330658d9d0357054dd992cae90d307b",
+      "size": 249
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/INTEG-01_CI-20261027T211434Z-INTEG-01_hardenedLinks/assertions.json",
+      "mode": "100644",
+      "sha": "c11660ceb1230730448f036ed545a993394c6c40",
+      "size": 854
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/INTEG-01_CI-20261027T211434Z-INTEG-01_hardenedLinks/intent-command.txt",
+      "mode": "100644",
+      "sha": "18a411a3ed1f0eab6bd9668301559c5908c3b8c8",
+      "size": 687
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/INTEG-01_CI-20261027T211434Z-INTEG-01_hardenedLinks/logcat.txt",
+      "mode": "100644",
+      "sha": "27b39b09884e8b59256b3117df86101b2cc94ce3",
+      "size": 665
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/INTEG-01_CI-20261027T211434Z-INTEG-01_hardenedLinks/metadata.json",
+      "mode": "100644",
+      "sha": "694597ab357375c0caf146dd41fd2af7030e9b95",
+      "size": 1178
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/INTEG-01_CI-20261027T211434Z-INTEG-01_hardenedLinks/post-action-text.txt",
+      "mode": "100644",
+      "sha": "98ce9d87453a24e4dcff5704443a7d17b7a960f7",
+      "size": 134
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/INTEG-01_CI-20261027T211434Z-INTEG-01_hardenedLinks/post-action-ui.xml",
+      "mode": "100644",
+      "sha": "0c697119db9cde34d2a054fae6f3c7f110fff3ad",
+      "size": 4357
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/INTEG-01_CI-20261027T211434Z-INTEG-01_hardenedLinks/screenshot.png",
+      "mode": "100644",
+      "sha": "3a2170414d1db1b97a6fe20920638a4818c3b93a",
+      "size": 18526
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/POS-01_CI-20261027T211434Z-POS-01_hardenedLinks/app-links.txt",
+      "mode": "100644",
+      "sha": "c8d8beaed8dc62c401e8d9adef566eaccf5eaae1",
+      "size": 249
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/POS-01_CI-20261027T211434Z-POS-01_hardenedLinks/assertions.json",
+      "mode": "100644",
+      "sha": "c5628927c9a1814adedcfb2b26df750385926b5f",
+      "size": 983
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/POS-01_CI-20261027T211434Z-POS-01_hardenedLinks/intent-command.txt",
+      "mode": "100644",
+      "sha": "c0b190e071f06074912fcb50f7712fc8d5f48b98",
+      "size": 687
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/POS-01_CI-20261027T211434Z-POS-01_hardenedLinks/logcat.txt",
+      "mode": "100644",
+      "sha": "f64b50c5e4d7642de4a035583be1f5b622957cc0",
+      "size": 814
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/POS-01_CI-20261027T211434Z-POS-01_hardenedLinks/metadata.json",
+      "mode": "100644",
+      "sha": "a053a5bc2504bb32c8a317ac150f95939224f94e",
+      "size": 1171
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/POS-01_CI-20261027T211434Z-POS-01_hardenedLinks/post-action-text.txt",
+      "mode": "100644",
+      "sha": "17a6c59faaf939660394f20b1380a38623505f24",
+      "size": 113
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/POS-01_CI-20261027T211434Z-POS-01_hardenedLinks/post-action-ui.xml",
+      "mode": "100644",
+      "sha": "6d9333276e26b68dbe9194797ab231fc38fdcc83",
+      "size": 4336
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/POS-01_CI-20261027T211434Z-POS-01_hardenedLinks/screenshot.png",
+      "mode": "100644",
+      "sha": "ee46daa3b0304a26c033fcfa3cf268a77e120302",
+      "size": 18511
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/PRIORITY-SUITE-STATUS.json",
+      "mode": "100644",
+      "sha": "a1329c81b3dc9ef08f8f317fed815380bd2950b4",
+      "size": 4302
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/README.md",
+      "mode": "100644",
+      "sha": "e232ccd4a638c6228774e7c60fce30849b2e1c5c",
+      "size": 1826
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/SHA256SUMS",
+      "mode": "100644",
+      "sha": "0aedc7126d690b21e461d53b700bd6584ed7407b",
+      "size": 4411
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-01_CI-20261027T211434Z-UAUTH-01_customScheme/app-links.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-01_CI-20261027T211434Z-UAUTH-01_customScheme/assertions.json",
+      "mode": "100644",
+      "sha": "e8271e27434b3d827fe4b707cf9f38a7c6c45760",
+      "size": 989
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-01_CI-20261027T211434Z-UAUTH-01_customScheme/intent-command.txt",
+      "mode": "100644",
+      "sha": "6364a440aa86755063343feb415047dfd89830c5",
+      "size": 571
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-01_CI-20261027T211434Z-UAUTH-01_customScheme/logcat.txt",
+      "mode": "100644",
+      "sha": "92e41ad5743d0f3169ce5291281a65f2a9c8d541",
+      "size": 686
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-01_CI-20261027T211434Z-UAUTH-01_customScheme/metadata.json",
+      "mode": "100644",
+      "sha": "fd1f9ad3ae04339d66cd6200067dafa8790d36ab",
+      "size": 1055
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-01_CI-20261027T211434Z-UAUTH-01_customScheme/post-action-text.txt",
+      "mode": "100644",
+      "sha": "8120c3402f7a83de88ee9685a25799fa7dd9c1fa",
+      "size": 116
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-01_CI-20261027T211434Z-UAUTH-01_customScheme/post-action-ui.xml",
+      "mode": "100644",
+      "sha": "687ea3199a1be5bbe97cddec568d8b9fb907c7f0",
+      "size": 4339
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-01_CI-20261027T211434Z-UAUTH-01_customScheme/screenshot.png",
+      "mode": "100644",
+      "sha": "7ca5c9e531dd70f3876c3435b0f3c7810a3e6b88",
+      "size": 18950
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-02_CI-20261027T211434Z-UAUTH-02_hardenedLinks/app-links.txt",
+      "mode": "100644",
+      "sha": "c2ed1a7bb232b899ff3644f0bef5c1f924e4b55e",
+      "size": 249
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-02_CI-20261027T211434Z-UAUTH-02_hardenedLinks/assertions.json",
+      "mode": "100644",
+      "sha": "d609e80df605bf4190abbfcbb3939ddaa2414d7c",
+      "size": 862
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-02_CI-20261027T211434Z-UAUTH-02_hardenedLinks/intent-command.txt",
+      "mode": "100644",
+      "sha": "b29b5f5516948355a48379361b72552215fe70ef",
+      "size": 584
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-02_CI-20261027T211434Z-UAUTH-02_hardenedLinks/logcat.txt",
+      "mode": "100644",
+      "sha": "2036de047011ad914e4c62b1928966d4f03db68e",
+      "size": 552
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-02_CI-20261027T211434Z-UAUTH-02_hardenedLinks/metadata.json",
+      "mode": "100644",
+      "sha": "8d9924d99944d7248c54f748b875e51989b367e7",
+      "size": 1066
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-02_CI-20261027T211434Z-UAUTH-02_hardenedLinks/post-action-text.txt",
+      "mode": "100644",
+      "sha": "9637ddd7e7c21834f0d3f3bb742a9ea404eb7d8e",
+      "size": 138
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-02_CI-20261027T211434Z-UAUTH-02_hardenedLinks/post-action-ui.xml",
+      "mode": "100644",
+      "sha": "1465c1b87c81b9e45029a7557c824363ff6c1f70",
+      "size": 4361
+    },
+    {
+      "path": "experiments/evidence/supplementary-40584208148/UAUTH-02_CI-20261027T211434Z-UAUTH-02_hardenedLinks/screenshot.png",
+      "mode": "100644",
+      "sha": "f800d12b39ba1de220561af173021cb18c9f8a59",
+      "size": 18092
+    },
+    {
       "path": "experiments/results.csv",
       "mode": "100644",
       "sha": "b728e6067e619d79ab7381d0aad2350ff61fe2b6",
@@ -3257,8 +3491,8 @@
     {
       "path": "hardware/README.md",
       "mode": "100644",
-      "sha": "9242bf98f1e75d84c4d10fb852dbb581598893ac",
-      "size": 8363
+      "sha": "641c114e7ec1be87481c6b9e492b865656d73276",
+      "size": 8543
     },
     {
       "path": "hardware/payloads/bankdemo-https-transfer.nfc",

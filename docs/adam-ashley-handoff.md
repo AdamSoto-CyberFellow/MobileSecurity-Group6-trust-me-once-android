@@ -1,5 +1,7 @@
 # Adam to Ashley — #5 experiment handoff
 
+> **Superseded historical handoff (October 27, 2026).** The status below predates the runtime evidence. Current evaluated scope: 12 applicable software matrix cases and four priority controls passed in run 43107646565, four intent-redirection cells excluded, and a one-flavor NFC/software comparison. See the [canonical results matrix](../experiments/README.md) and [scope corrections](../Outputs/scope-and-report-corrections.md).
+
 Status on 2026-10-27: **No emulator runs executed here. No security outcomes established.** All 20 planned matrix cells remain "Not run." The independent clean-machine compilation result belongs to Ashley's PR #10; it is not device evidence.
 
 ## Locked handoff contract

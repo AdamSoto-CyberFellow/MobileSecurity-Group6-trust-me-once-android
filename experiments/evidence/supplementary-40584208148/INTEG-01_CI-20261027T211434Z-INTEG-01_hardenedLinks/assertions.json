@@ -1,0 +1,23 @@
+{
+  "case_id": "INTEG-01",
+  "run_id": "CI-20261027T211434Z-INTEG-01",
+  "source_commit": "2bc6fbe6f739ea571c7e4b91212d91fa4e3defc5",
+  "evidence_dir": "experiments/evidence/INTEG-01_CI-20261027T211434Z-INTEG-01_hardenedLinks",
+  "checks": {
+    "api33": true,
+    "correct_flavor": true,
+    "explicit_authorization_not_routing": true,
+    "initial_login_operator_attested": true,
+    "expected_decision": true,
+    "expected_action": true,
+    "expected_ui_state": true,
+    "screenshot": true,
+    "raw_logcat": true
+  },
+  "passed": true,
+  "decision_lines": [
+    "10-27 21:15:27.688  5262  5262 I BankDemo: [WEB_HARDENED] DECISION=BLOCK reason=bad_signature"
+  ],
+  "action_lines": [],
+  "observed_ui_text": "BankDemo (hardened) | Blocked: bad_signature.\n\nThe hardened build rejected this transfer before touching any balance. | OPEN BANKDEMO"
+}
