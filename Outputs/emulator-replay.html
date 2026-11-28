@@ -127,9 +127,27 @@
 @keyframes putAway{0%,35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(5vh) scale(.84) rotate(3deg)}}
 @keyframes takeStage{to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.endPixel,#ending.off .endPixel,#ending.off .endTitle{animation:none}#ending.off .endPixel{opacity:0}#ending.off .endTitle{opacity:1}}
+
+/* Evidence occupies a full presentation column whenever a capture is available. */
+.workspace .contextGrid{grid-template-columns:minmax(0,1fr)}
+.workspace .context,.workspace .archive{min-width:0}
+.workspace>.archive{padding:clamp(10px,1vw,17px);align-self:center}
+.workspace>.archive .eyebrow{margin-bottom:10px}
+.workspace>.archive #capture{display:flex;justify-content:center;background:#101719;border:0;cursor:zoom-in}
+.workspace>.archive #preview{display:block;width:100%;height:auto;max-height:clamp(260px,61vh,750px);object-fit:contain;object-position:center}
+.workspace>.archive #captureText{font-size:.83rem;margin:9px 0 4px}
+@media(min-width:900px){
+ .workspace.withCapture{display:grid;grid-template-columns:minmax(224px,.92fr) minmax(235px,1.05fr) minmax(220px,.9fr);gap:clamp(12px,1.7vw,28px)}
+ .withCapture .context h1{font-size:clamp(1.65rem,2.65vw,3rem)}
+ .withCapture .lead{font-size:clamp(.92rem,1.2vw,1.16rem)}
+ .withCapture .bench{padding-inline:clamp(8px,.9vw,16px)}
+ .withCapture .handset{max-width:100%}
+}
+@media(min-width:621px) and (max-width:899px){.workspace.withCapture>.archive{grid-column:1/-1;width:min(100%,480px);justify-self:center}}
+@media(max-width:620px){.workspace>.archive{width:100%}}
 </style></head>
 <body><header><div class="brand"><span class="logo" aria-hidden="true">↗</span>Trust Me Once</div><span class="meta"><span class="dot">●</span> Recorded API 33 evidence · November 11, 2026</span><button id="full">Full screen</button></header>
-<main><nav class="bar" id="cases" aria-label="Demo cases"></nav><div class="workspace">
+<main><nav class="bar" id="cases" aria-label="Demo cases"></nav><div class="workspace" id="workspace">
 <section class="bench" id="pixelBench" aria-label="Interactive Android phone"><div class="device-meta"><b>GOOGLE PIXEL</b><span>Pixel 2 run · API 33</span></div>
 <div class="orbit" id="orbit" tabindex="0" role="group" aria-label="Rotate Pixel with arrow keys, Home for front view"><div class="handset" id="handset"><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-8px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-6px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-4px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-2px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(0px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(2px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(4px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(6px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(8px)"></div><div class="rear" aria-hidden="true"><div class="camera-bar"><div class="camera-glass"><i class="lens"></i><i class="lens"></i><i class="lens"></i><i class="flash"></i></div></div><span class="pixel-mark">G</span></div><div class="phone" id="frontFace"><div class="display" id="phoneDisplay"><div class="status"><span>Android</span><i></i><span>▴ ▮</span></div><div class="appbar" id="bankBar"><span>▤</span> BankDemo</div>
 <div class="appBody" id="bankBody"><div class="account"><b>A-1001</b><span id="session"></span></div><div class="money"><small>Simulated balance</small><strong class="value" id="balance"></strong></div>
@@ -144,8 +162,8 @@
 <div class="flightTop"><span>Inside the Pixel</span><small>Interactive OS cutaway</small></div>
 <div class="chassis"><div class="board" id="chipMap"><span class="soc">PIXEL · SOFTWARE LAYERS</span><div class="zone"><b class="zoneLabel">Android OS / routing</b><div class="matrix"><button class="chip"><span >Web link</span><small>HTTPS host</small></button><button class="chip"><span >App identity</span><small>Digital Asset Links</small></button><button class="chip"><span >Domain state</span><small>Verified host</small></button><button class="chip"><span >Resolver</span><small>Deliver to app</small></button></div></div><div class="zone app"><b class="zoneLabel">BankDemo / authorization</b><div class="matrix"><button class="chip"><span >User session</span><small>Signed out</small></button><button class="chip"><span id="outChip">Transfer decision</span><small>App outcome</small></button></div></div><svg id="paths" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg></div></div><div class="flightHUD"><div class="eyebrow" id="systemName"></div><h2 id="flightTitle"></h2><p id="flightSub"></p><button id="flightNext">Continue →</button></div></section></section>
 <section class="context" aria-live="polite"><div class="eyebrow" id="index"></div><h1 id="heading"></h1><p class="lead" id="explain"></p><div class="contextGrid" id="reviewGrid"><div class="map"><h2 id="mapTitle"></h2><div id="diagram"></div><div class="fork" aria-label="Possible app outcomes"><span id="deny">Stop transfer</span><span id="allow">Move funds</span></div></div>
-<section class="archive" id="archivePanel" hidden aria-label="Archived test evidence"><div class="eyebrow" id="captureLabel"></div><button id="capture" title="Enlarge original emulator screenshot"><img id="preview" alt=""><span>Enlarge ↗</span></button><p id="captureText"></p><small id="captureId"></small></section></div>
-<aside id="measured" hidden><small id="proofLabel"></small><code id="proofLine"></code></aside><div class="meter" id="meter" aria-hidden="true"></div><div class="controls"><button id="prev" aria-label="Previous step">← Back</button><button id="next" class="primary">Next →</button><button id="play">▶ Play</button><button id="reset">Restart case</button></div></section></div>
+</div>
+<aside id="measured" hidden><small id="proofLabel"></small><code id="proofLine"></code></aside><div class="meter" id="meter" aria-hidden="true"></div><div class="controls"><button id="prev" aria-label="Previous step">← Back</button><button id="next" class="primary">Next →</button><button id="play">▶ Play</button><button id="reset">Restart case</button></div></section><section class="archive" id="archivePanel" hidden aria-label="Archived test evidence"><div class="eyebrow" id="captureLabel"></div><button id="capture" title="Enlarge original emulator screenshot"><img id="preview" alt=""></button><p id="captureText"></p><small id="captureId"></small></section></div>
 <div class="foot"><span>Arrow keys to step · Space to play or pause</span><a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/43107646565" target="_blank" rel="noopener">Run 43107646565 ↗</a></div></main>
 <dialog id="ending" aria-labelledby="endHeading"><div class="endLayout">
 <div class="endPixel"><div class="endDisplay"><div class="endPower"><div class="symbol" aria-hidden="true">⏻</div><h2 id="endHeading">Power off</h2>
@@ -252,7 +270,7 @@ function render(){
  const evidence=captureFor(k,step);
  el("archivePanel").hidden=!evidence;
  el("capture").hidden=!evidence;
- el("reviewGrid").classList.toggle("diagramOnly",!evidence);
+ el("workspace").classList.toggle("withCapture",Boolean(evidence));
  if(evidence){
   el("captureLabel").textContent=evidence.label;
   el("captureText").textContent=evidence.caption;
