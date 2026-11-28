@@ -27,13 +27,42 @@
 .orbit-tools button{font:600 .72rem var(--mono);padding:6px 11px;background:#202c29;border-color:#587063}
 .orbit-hint{text-align:center;margin:6px 0 0;font:11px/1.4 var(--mono);color:#d0dbd2}
 @media(prefers-reduced-motion:reduce){.orbit.snap .handset{transition:none}}
+/* The illustrated notification and resolver share the reconstructed Pixel display. */
+#phoneDisplay{isolation:isolate}
+.phoneScene{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;overflow:hidden;border-radius:inherit}
+.phoneScene[hidden],.phoneScene [hidden]{display:none}
+.homeView{background:radial-gradient(ellipse at 105% 83%,#426751 0 28%,transparent 28.4%),radial-gradient(ellipse at -28% 103%,#7d9478 0 53%,transparent 53.4%),linear-gradient(158deg,#dce7ca,#adc4a4 63%,#759884);color:#18352c}
+.homeStatus{display:flex;justify-content:space-between;align-items:center;font:600 10px var(--mono);padding:9px 15px}
+.homeStatus:after{content:"";width:6px;height:6px;position:absolute;left:49%;border-radius:50%;background:#28392b}
+.homeClock{padding:14% 8% 0;font:500 clamp(2.8rem,6.7vh,4.6rem)/1 system-ui;letter-spacing:-.08em}
+.homeDate{padding:5px 9%;font-size:.72rem}
+.notice{display:block;text-align:left;margin:14px 8px 0;border:1px solid #fff9;background:#f2f6ebf5;color:#1d342a;padding:12px;border-radius:17px;box-shadow:0 7px 17px #243d3029;animation:notifyIn .55s .4s cubic-bezier(.21,.78,.31,1) both}
+.notice small{display:flex;gap:6px;align-items:center;color:#466353;font-size:.62rem}.notice small b{display:grid;place-items:center;background:#41674e;color:white;border-radius:6px;width:20px;height:20px}
+.notice strong,.notice span{display:block}.notice strong{font-size:1rem;margin-top:7px}.notice span{font-size:.76rem;margin:3px 0 9px}.notice em{font:650 .72rem system-ui;background:#d8e9ce;border-radius:12px;padding:3px 10px;color:#21452b}
+.homeFooter{margin:auto 10px 8px;text-align:center;color:#f5fff5;font:600 .65rem var(--mono);text-shadow:0 1px 3px #1c3124}.homeFooter:after,.resolverView:after{content:"";display:block;width:62px;height:4px;border-radius:5px;background:currentColor;margin:10px auto 0}
+.resolverView{justify-content:center;align-items:center;text-align:center;padding:14px;background:#e5efdf;color:#163f2d}
+.resolverView:after{position:absolute;bottom:10px}
+.resolveMark{display:grid;place-items:center;width:60px;height:60px;border-radius:20px;background:#235d42;color:#f1f6e8;font:700 32px system-ui;box-shadow:0 0 0 10px #c5dcbc;animation:resolvePulse 1.4s ease-in-out 2}
+.resolverView small{margin-top:25px;font-size:.65rem}.resolverView strong{font-size:1.32rem;letter-spacing:-.04em;margin:5px 0}.resolverView p{font-size:.76rem;margin:0;color:#43634c}
+.decisionIcon{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#d8eacd;color:#315638;font-weight:800}
+#phoneDisplay[data-view="decision"] .appbar,#phoneDisplay[data-view="receipt"] .money{animation:launchIn .5s ease-out}
+#phoneDisplay[data-view="receipt"] .operation{border-block-style:dashed}
+@keyframes notifyIn{from{opacity:0;transform:translateY(-25px)}to{opacity:1;transform:none}}
+@keyframes launchIn{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes resolvePulse{50%{box-shadow:0 0 0 15px #d3e4cb}}
+@media(prefers-reduced-motion:reduce){.notice,.resolveMark,#phoneDisplay[data-view] *{animation:none!important}}
 </style></head>
 <body><header><div class="brand"><span class="logo" aria-hidden="true">↗</span>Trust Me Once</div><span class="meta"><span class="dot">●</span> Recorded API 33 evidence · November 11, 2026</span><button id="full">Full screen</button></header>
 <main><nav class="bar" id="cases" aria-label="Demo cases"></nav><div class="workspace">
 <section class="bench" aria-label="Interactive Android phone"><div class="device-meta"><b>GOOGLE PIXEL</b><span>Pixel 2 run · API 33</span></div>
-<div class="orbit" id="orbit" tabindex="0" role="group" aria-label="Rotate Pixel with arrow keys, Home for front view"><div class="handset" id="handset"><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-8px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-6px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-4px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-2px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(0px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(2px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(4px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(6px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(8px)"></div><div class="rear" aria-hidden="true"><div class="camera-bar"><div class="camera-glass"><i class="lens"></i><i class="lens"></i><i class="lens"></i><i class="flash"></i></div></div><span class="pixel-mark">G</span></div><div class="phone" id="frontFace"><div class="display"><div class="status"><span>Android</span><i></i><span>▴ ▮</span></div><div class="appbar"><span>▤</span> BankDemo</div>
-<div class="appBody"><div class="account"><b>A-1001</b><span id="session"></span></div><div class="money"><small>Simulated balance</small><strong class="value" id="balance"></strong></div>
-<div class="operation" id="operation"><small id="phase"></small><h2 id="screenTitle"></h2><p id="screenCopy"></p></div><button class="action" id="tap"></button></div><div class="gesture"></div></div></div>
+<div class="orbit" id="orbit" tabindex="0" role="group" aria-label="Rotate Pixel with arrow keys, Home for front view"><div class="handset" id="handset"><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-8px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-6px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-4px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-2px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(0px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(2px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(4px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(6px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(8px)"></div><div class="rear" aria-hidden="true"><div class="camera-bar"><div class="camera-glass"><i class="lens"></i><i class="lens"></i><i class="lens"></i><i class="flash"></i></div></div><span class="pixel-mark">G</span></div><div class="phone" id="frontFace"><div class="display" id="phoneDisplay"><div class="status"><span>Android</span><i></i><span>▴ ▮</span></div><div class="appbar" id="bankBar"><span>▤</span> BankDemo</div>
+<div class="appBody" id="bankBody"><div class="account"><b>A-1001</b><span id="session"></span></div><div class="money"><small>Simulated balance</small><strong class="value" id="balance"></strong></div>
+<div class="operation" id="operation"><small id="phase"></small><h2 id="screenTitle"></h2><p id="screenCopy"></p></div><button class="action" id="tap"></button></div><div class="gesture"></div>
+<div id="home" class="phoneScene homeView" hidden><div class="homeStatus"><span>Android</span><span>▴ ▮</span></div>
+<div class="homeClock" aria-hidden="true">10:08</div><div class="homeDate">Wednesday, November 11</div>
+<button id="notification" class="notice" aria-label="Open the illustrated transfer notification"><small><b>↗</b>Shared link · now</small><strong>Transfer request</strong><span>View a $5,000 request in BankDemo.</span><em>Open link →</em></button>
+<div class="homeFooter">Illustrated notification</div></div>
+<div id="resolver" class="phoneScene resolverView" hidden><div class="resolveMark">▤</div><small>ANDROID APP LINKS</small><strong>Opening BankDemo</strong><p>Website association verified</p></div></div></div>
 </div></div><div class="orbit-tools"><button id="showBack">Show back</button><button id="showFront">Face front</button></div><p class="orbit-hint">Drag the phone to rotate</p><div class="phone-label">Interactive reconstruction · archived run</div></section>
 <section class="context" aria-live="polite"><div class="eyebrow" id="index"></div><h1 id="heading"></h1><p class="lead" id="explain"></p><div class="map"><h2 id="mapTitle"></h2><div id="diagram"></div><div class="fork" aria-label="Possible app outcomes"><span id="deny">Stop transfer</span><span id="allow">Move funds</span></div></div>
 <div class="meter" id="meter" aria-hidden="true"></div><div class="controls"><button id="prev" aria-label="Previous step">← Back</button><button id="next" class="primary">Next →</button><button id="play">▶ Play</button><button id="reset">Restart case</button></div><button id="capture">View original capture</button></section></div>
@@ -53,9 +82,9 @@ const images={
 };
 const cases=[
  {name:"Verified link",session:"Signed out",amount:5000,start:"vstart",end:"vend",route:true,allowed:true,
- title:"The right app opens.",summary:"Android recognizes the website and opens BankDemo. This build accepts the transfer while the user is signed out.",result:"The money moves.",reason:"The app accepted the signed-out request. Its recorded screen shows a $5,000 transfer and a $0 balance."},
+ title:"A transfer request arrives.",summary:"Tap the notification on the Pixel. Follow the link into BankDemo and watch what happens to the signed-out account.",result:"The money moves.",reason:"The app accepted the signed-out request. Its recorded screen shows a $5,000 transfer and a $0 balance."},
  {name:"Hardened link",session:"Signed out",amount:5000,start:"hstart",end:"hend",route:true,allowed:false,
- title:"Same link. Same destination.",summary:"Android again opens BankDemo. This time the app checks who is signed in before moving money.",result:"The balance holds.",reason:"BankDemo found no signed-in user and blocked the transfer. The simulated account kept its $5,000."},
+ title:"Try the same request again.",summary:"Tap the notification to follow the same link into the hardened build. This time BankDemo checks the user’s session.",result:"The balance holds.",reason:"BankDemo found no signed-in user and blocked the transfer. The simulated account kept its $5,000."},
  {name:"Baseline",session:"Signed out",amount:5000,start:"bstart",end:"bend",route:false,allowed:true,
  title:"Start with the baseline.",summary:"This check sends the request directly to BankDemo to observe how the original app handles a signed-out user.",result:"The baseline pays out.",reason:"The original app accepted a $5,000 transfer while signed out. The recorded account balance fell to $0."},
  {name:"Changed amount",session:"Signed in as Alice",amount:200,start:"tstart",end:"tend",route:false,allowed:false,
@@ -81,6 +110,11 @@ function move(delta){let pos=c*4+s+delta;if(pos<0||pos>=cases.length*4)return;c=
 function manual(delta){stop();move(delta);}
 function render(){
  const k=cases[c], f=stages(k)[s], ended=s===3, balance=ended&&k.allowed?5000-k.amount:5000;
+ const view=k.route?["home","resolver","decision","receipt"][s]:"bank";
+ el("phoneDisplay").dataset.view=view;
+ const overlay=view==="home"||view==="resolver";
+ el("home").hidden=view!=="home";el("resolver").hidden=view!=="resolver";
+ el("bankBar").inert=overlay;el("bankBody").inert=overlay;
  const fields={index:k.name+"  /  "+(s+1)+" of 4",heading:f[0],explain:f[1],phase:f[2],screenTitle:f[3],screenCopy:f[4],tap:f[5],session:k.session,balance:usd(balance),mapTitle:k.route?"How the link travels":"How the app handles this request"};
  Object.entries(fields).forEach(([id,value])=>el(id).textContent=value);
  el("deny").className=s>=2&&!k.allowed?"no":"";el("allow").className=s>=2&&k.allowed?"yes":"";el("operation").dataset.state=s>=2?(k.allowed?"allowed":"blocked"):"pending";
@@ -89,10 +123,25 @@ function render(){
  el("meter").innerHTML=steps.map((_,i)=>'<i class="'+(i<=s?'filled':'')+'"></i>').join("");
  Array.from(el("cases").children).forEach((b,i)=>b.setAttribute("aria-pressed",i===c));
  el("prev").disabled=c===0&&s===0;el("next").disabled=c===cases.length-1&&ended;
- el("capture").hidden=!f[6];el("capture").textContent=s===0?"View original starting screen":"View original result screen";
+ if(k.route&&s===2){
+   el("screenTitle").textContent=k.allowed?"Transfer accepted":"Sign-in required";
+   el("screenCopy").textContent=k.allowed?"BankDemo accepted $5,000 while signed out.":"BankDemo stopped the signed-out request.";
+ }
+ el("capture").hidden=!f[6];el("capture").textContent=s===0?"View archived app starting screen":"View original result screen";
  const card=el("operation");card.classList.remove("arrive");void card.offsetWidth;card.classList.add("arrive");
  if(el("next").disabled)stop();
 }
+function openNotification(){
+ if(!cases[c].route||s!==0)return;
+ stop();
+ move(1);
+ timer=setInterval(()=>{
+   move(1);
+   if(s===3)stop();
+ },2600);
+ el("play").textContent="Ⅱ Pause";
+}
+el("notification").onclick=openNotification;
 function togglePlay(){if(timer){stop();return}if(el("next").disabled)choose(0);timer=setInterval(()=>move(1),6500);el("play").textContent="Ⅱ Pause";}
 cases.forEach((k,i)=>{let b=document.createElement("button");b.textContent=k.name;b.onclick=()=>choose(i);el("cases").append(b)});
 el("tap").onclick=()=>el("next").disabled?choose(0):manual(1);
