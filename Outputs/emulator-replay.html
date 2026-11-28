@@ -96,6 +96,37 @@
 @keyframes runTrace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.diving #inside,.diving .orbit,#paths path.signal{animation:none}}
 .contextGrid.diagramOnly{grid-template-columns:minmax(0,1fr)}.archive[hidden]{display:none}
+
+#ending{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;border:0;border-radius:0;padding:0;color:#ecf4e9;background:radial-gradient(ellipse at center,#243b39,#0b1418 74%);overflow:auto}
+#ending[open]{display:grid;place-items:center}
+#ending::backdrop{background:#0b1418}
+.endLayout{position:relative;width:100%;min-height:100%;display:grid;place-items:center;padding:42px 10px;box-sizing:border-box}
+.endPixel{position:relative;width:min(32vh,290px,74vw);aspect-ratio:.49;border:3px solid #afb49e;border-radius:38px;background:#171c1a;box-shadow:0 28px 55px #020708aa,inset 0 0 0 2px #424a42;padding:7px;animation:presentPixel 1.05s cubic-bezier(.2,.78,.22,1) both}
+.endDisplay{border-radius:28px;position:relative;height:100%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(153deg,#a8baa0,#658672 48%,#253f38);color:#fff}
+.endDisplay:before{content:"";position:absolute;top:7px;width:8px;height:8px;border-radius:50%;background:#101a16}
+.endDisplay:after{content:"";position:absolute;bottom:10px;width:25%;height:4px;border-radius:4px;background:#e2eee0}
+.endPower{width:100%;text-align:center;padding:0 12px}
+.endPower .symbol{width:55px;height:55px;margin:0 auto 12px;display:grid;place-items:center;background:#e6f1da;color:#224130;border-radius:18px;font-size:28px}
+.endPower h2{margin:0 0 20px;font-size:clamp(20px,3.6vh,32px)}
+.track{position:relative;display:block;background:#172e27dd;border-radius:99px;height:46px;border:1px solid #c0d1bd;overflow:hidden}
+.track span{position:absolute;inset:0;display:grid;place-items:center;padding-left:28px;pointer-events:none;font-size:12px}
+.track input{position:absolute;inset:0;margin:0;width:100%;height:100%;appearance:none;-webkit-appearance:none;background:transparent;cursor:ew-resize;touch-action:none}
+.track input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:radial-gradient(circle,#355543 0 12%,#daebd2 14%);width:39px;height:39px;border-radius:50%;border:2px solid #fff9}
+.track input::-moz-range-thumb{background:#daebd2;width:35px;height:35px;border-radius:50%;border:2px solid #fff9}
+.track:focus-within{outline:3px solid #fff;outline-offset:2px}
+.endTitle{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;pointer-events:none;padding:20px;opacity:0}
+.endTitle h2{font-size:clamp(32px,6vw,84px);line-height:1.03;letter-spacing:-.055em;margin:10px 0}
+.endTitle p{margin:0;color:#c2dcc6;font-size:clamp(16px,2vw,28px)}
+.endTitle small{color:var(--mint);letter-spacing:.13em;text-transform:uppercase}
+.endExit{position:absolute;bottom:12px;left:14px;font-size:.74rem;background:transparent;border-color:#465a50}
+#ending.off .endDisplay{background:#050909}
+#ending.off .endPower,#ending.off .endDisplay:after{visibility:hidden}
+#ending.off .endPixel{animation:putAway 1.5s ease-in forwards}
+#ending.off .endTitle{animation:takeStage .8s 1.3s ease-out forwards}
+@keyframes presentPixel{from{opacity:.2;transform:translate(-12vw,6vh) scale(.68) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes putAway{0%,35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(5vh) scale(.84) rotate(3deg)}}
+@keyframes takeStage{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.endPixel,#ending.off .endPixel,#ending.off .endTitle{animation:none}#ending.off .endPixel{opacity:0}#ending.off .endTitle{opacity:1}}
 </style></head>
 <body><header><div class="brand"><span class="logo" aria-hidden="true">↗</span>Trust Me Once</div><span class="meta"><span class="dot">●</span> Recorded API 33 evidence · November 11, 2026</span><button id="full">Full screen</button></header>
 <main><nav class="bar" id="cases" aria-label="Demo cases"></nav><div class="workspace">
@@ -116,6 +147,12 @@
 <section class="archive" id="archivePanel" hidden aria-label="Archived test evidence"><div class="eyebrow" id="captureLabel"></div><button id="capture" title="Enlarge original emulator screenshot"><img id="preview" alt=""><span>Enlarge ↗</span></button><p id="captureText"></p><small id="captureId"></small></section></div>
 <aside id="measured" hidden><small id="proofLabel"></small><code id="proofLine"></code></aside><div class="meter" id="meter" aria-hidden="true"></div><div class="controls"><button id="prev" aria-label="Previous step">← Back</button><button id="next" class="primary">Next →</button><button id="play">▶ Play</button><button id="reset">Restart case</button></div></section></div>
 <div class="foot"><span>Arrow keys to step · Space to play or pause</span><a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/43107646565" target="_blank" rel="noopener">Run 43107646565 ↗</a></div></main>
+<dialog id="ending" aria-labelledby="endHeading"><div class="endLayout">
+<div class="endPixel"><div class="endDisplay"><div class="endPower"><div class="symbol" aria-hidden="true">⏻</div><h2 id="endHeading">Power off</h2>
+<label class="track"><span>Swipe right to power off</span><input id="shutdown" type="range" min="0" max="100" step="1" value="0" aria-label="Swipe right to power off the demo Pixel" aria-describedby="keyPower"></label>
+<small id="keyPower" style="display:block;margin-top:12px;font-size:10px">Keyboard · press End</small></div></div></div>
+<div class="endTitle" id="nfcTitle" aria-hidden="true"><small>Next · Isha Dave</small><h2>Physical NFC delivery</h2><p>One phone. Two ways to deliver the same link.</p></div>
+<button class="endExit" id="endExit">Back to receipt</button></div></dialog>
 <dialog id="modal"><h2 id="captureName"></h2><img id="photo" alt="Archived BankDemo emulator screenshot"><form method="dialog"><button>Close capture</button></form></dialog>
 <script>
 const images={
@@ -157,7 +194,7 @@ function move(delta){
  else s+=delta;
  render();
 }
-function manual(delta){stop();move(delta)}
+function manual(delta){stop();if(delta>0&&c===cases.length-1&&currentStep()==="receipt"){openEnding();return}move(delta)}
 function captureFor(k,step){
  if(step==="receipt"){
   return {key:k.end,label:k.allowed?"Transfer completed":"Transfer blocked",
@@ -182,7 +219,7 @@ function describe(k,step){
  case "setup":return [k.title,k.summary,"Starting state","Transfer request",amount+" requested from the simulated account.","Open request"];
  case "received":return [k.route?"BankDemo opens.":"BankDemo receives the request.",k.route?"Android has finished choosing the receiver. BankDemo now owns the decision about whether this account can send money.":"This test delivered the request directly to BankDemo to isolate its authorization decision.","Request received","Transfer to A-2001",amount+" requested · "+k.session,"See decision"];
  case "decision":return [k.allowed?"BankDemo accepts the request.":"BankDemo blocks the request.",k.name==="Changed amount"?"The received amount differs from the signed amount. The integrity check fails.":k.name==="Valid payment"?"The user is signed in and the payment matches the signed request. Both checks pass.":k.allowed?"This build processes the transfer even though the account is signed out.":"The hardened build requires a signed-in session. The current session fails that check.","App decision",k.allowed?"Transfer accepted":"Transfer blocked",k.allowed?"Request accepted for "+amount+".":k.name==="Changed amount"?"Amount integrity check failed.":"A signed-in user is required.","Show balance"];
- default:return [k.result,k.reason,"Recorded outcome",k.allowed?"Transfer complete":"Transfer blocked",k.allowed?amount+" transferred to A-2001.":"The balance stayed at $5,000.",c===cases.length-1?"Replay from beginning":"Continue to "+cases[c+1].name];
+ default:return [k.result,k.reason,"Recorded outcome",k.allowed?"Transfer complete":"Transfer blocked",k.allowed?amount+" transferred to A-2001.":"The balance stayed at $5,000.",c===cases.length-1?"Power off Pixel →":"Continue to "+cases[c+1].name];
  }
 }
 function render(){
@@ -205,7 +242,7 @@ function render(){
  }));
  el("meter").innerHTML=seq.map((_,i)=>'<i class="'+(i<=s?'filled':'')+'"></i>').join("");
  Array.from(el("cases").children).forEach((b,i)=>b.setAttribute("aria-pressed",i===c));
- el("prev").disabled=c===0&&s===0;el("next").disabled=c===cases.length-1&&ended;
+ el("prev").disabled=c===0&&s===0;el("next").textContent=c===cases.length-1&&ended?"Finish demo →":"Next →";
  showInside(k,step);
  const routeProof=k.route&&["association","route","received"].includes(step);
  const actionProof=k.route&&decided;
@@ -224,19 +261,42 @@ function render(){
   el("captureId").textContent=k.route?("ROUTE-"+(k.allowed?"verifiedLinks":"hardenedLinks")):({Baseline:"UAUTH-customScheme","Changed amount":"TAMP-hardenedLinks","Valid payment":"POS-01"})[k.name];
  }
  const card=el("operation");card.classList.remove("arrive");void card.offsetWidth;card.classList.add("arrive");
- if(el("next").disabled)stop();
+ if(c===cases.length-1&&ended)stop();
 }
 el("notification").onclick=()=>manual(1);
 el("openApp").onclick=()=>manual(1);
-function togglePlay(){if(timer){stop();return}if(el("next").disabled)choose(0);timer=setInterval(()=>move(1),6500);el("play").textContent="Ⅱ Pause";}
+function togglePlay(){if(c===cases.length-1&&currentStep()==="receipt"){openEnding();return}if(timer){stop();return}timer=setInterval(()=>move(1),6500);el("play").textContent="Ⅱ Pause";}
 cases.forEach((k,i)=>{let b=document.createElement("button");b.textContent=k.name;b.onclick=()=>choose(i);el("cases").append(b)});
-el("tap").onclick=()=>el("next").disabled?choose(0):manual(1);
+el("tap").onclick=()=>manual(1);
 el("next").onclick=()=>manual(1);el("prev").onclick=()=>manual(-1);el("reset").onclick=()=>choose(c);el("play").onclick=togglePlay;
 el("capture").onclick=()=>{stop();const k=cases[c],evidence=captureFor(k,currentStep());if(!evidence)return;el("photo").src=images[evidence.key];el("captureName").textContent=k.name+" · "+evidence.label;el("modal").showModal()};
+function openEnding(){
+ stop();
+ if(el("ending").open)return;
+ el("ending").classList.remove("off");
+ el("shutdown").disabled=false;
+ el("shutdown").value=0;
+ el("nfcTitle").setAttribute("aria-hidden","true");
+ el("ending").setAttribute("aria-labelledby","endHeading");
+ el("ending").showModal();
+ el("shutdown").focus();
+}
+function finishSwipe(){
+ if(Number(el("shutdown").value)<96||el("shutdown").disabled)return;
+ el("shutdown").value=100;
+ el("ending").classList.add("off");
+ el("nfcTitle").setAttribute("aria-hidden","false");
+ el("ending").setAttribute("aria-labelledby","nfcTitle");
+ el("shutdown").disabled=true;
+ el("endExit").focus({preventScroll:true});
+}
+el("shutdown").addEventListener("input",finishSwipe);
+el("shutdown").addEventListener("pointerup",()=>{if(!el("shutdown").disabled)el("shutdown").value=0});
+el("endExit").onclick=()=>el("ending").close();
 el("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 document.addEventListener("fullscreenchange",()=>el("full").textContent=document.fullscreenElement?"Exit full screen":"Full screen");
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
-document.addEventListener("keydown",e=>{if(el("modal").open||e.metaKey||e.ctrlKey||e.altKey)return;
+document.addEventListener("keydown",e=>{if(el("modal").open||el("ending").open||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();manual(e.key==="ArrowRight"?1:-1)}
  else if(e.code==="Space"&&!(e.target.closest("button,a"))){e.preventDefault();togglePlay()}});
 // Rotation is presentation state and never advances the archived run.
