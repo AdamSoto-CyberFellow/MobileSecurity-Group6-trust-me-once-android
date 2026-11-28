@@ -5,14 +5,36 @@
 *{box-sizing:border-box}body{margin:0}button,a{font:inherit}button{color:inherit;cursor:pointer;background:#273132;border:1px solid var(--edge);border-radius:8px;padding:8px 13px}button:hover{filter:brightness(1.15)}button:focus-visible,a:focus-visible{outline:3px solid #62cdea;outline-offset:3px}button:disabled{opacity:.4;cursor:default}header,.bar,.controls,.meter,.device-meta,.row,.appbar,.account,.trace,.foot{display:flex;align-items:center;gap:10px}header{padding:14px 3vw;border-bottom:1px solid var(--edge);justify-content:space-between}.brand{font-weight:750;letter-spacing:-.045em;font-size:1.3rem}.logo{display:inline-grid;place-items:center;background:var(--mint);color:#18382d;width:31px;height:31px;border-radius:8px;margin-right:8px}.mono,.eyebrow,.meta,.key,.value,small,.status,.note{font-family:var(--mono)}.meta,.eyebrow,.note{font-size:.73rem;color:var(--soft)}.dot{color:var(--mint)}main{max-width:1500px;margin:auto;padding:14px 3vw}.bar{gap:5px;flex-wrap:wrap;margin-bottom:14px}.bar button{font-size:.84rem;background:transparent;border-color:transparent}.bar button[aria-pressed=true]{background:#314539;border-color:#5b8065;color:var(--mint)}.workspace{display:grid;grid-template-columns:minmax(330px,.86fr) minmax(420px,1.14fr);gap:clamp(18px,3vw,48px);align-items:center}.bench{border:1px solid var(--edge);border-radius:16px;padding:12px 20px 13px;background-color:#1c2729;background-image:radial-gradient(#47554e 1px,transparent 1px);background-size:15px 15px}.device-meta{justify-content:space-between;font:11px var(--mono);color:#d1dfcf}.device-meta b{letter-spacing:.08em}.phone{position:relative;display:flex;flex-direction:column;width:clamp(238px,35vh,318px);aspect-ratio:0.512;margin:10px auto 0;padding:9px;background:#202628;border-radius:35px;border:2px solid #67706e;box-shadow:0 10px 24px #060a0a88,inset 0 0 0 3px #0c1011}.phone:after{content:"";position:absolute;top:25%;right:-5px;width:3px;height:9%;border-radius:3px;background:#919c97}.display{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#f2f4eb;color:#173329;border-radius:25px}.status{display:flex;justify-content:space-between;align-items:center;padding:6px 15px 3px;font-size:10px;background:#e6eadf}.status i{position:absolute;left:49%;background:#192422;width:7px;height:7px;border-radius:50%}.appbar{font-weight:750;padding:11px 14px;border-bottom:1px solid #c7d1c4;font-size:.94rem}.appbar span{background:#244c38;color:#d8f8ce;border-radius:5px;padding:3px 6px}.appBody{flex:1;display:flex;flex-direction:column;min-height:0;padding:14px;gap:11px}.account{justify-content:space-between;color:#4f6356;font-size:.73rem}.money{color:white;background:#234e3a;border-radius:13px;padding:14px 13px 12px}.money small{color:#c3d7c8;font-size:.65rem}.value{display:block;font-size:clamp(1.65rem,3.7vh,2.2rem);line-height:1.25;font-weight:650;letter-spacing:-.06em}.operation{border-block:1px solid #ced7c9;padding:13px 0}.operation small{color:#4c685a;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase}.operation h2{font-size:1.13rem;line-height:1.22;margin:5px 0}.operation p{font-size:.81rem;margin:0;color:#405348}.action{margin-top:auto;border:0;background:#224d39;color:white;font-weight:700;font-size:.86rem;min-height:42px}.gesture{width:65px;height:4px;border-radius:9px;background:#4e5e53;margin:2px auto 10px}.phone-label{color:#baccc0;font-size:.68rem;text-align:center;font-family:var(--mono);margin:9px 0 0}.eyebrow{color:var(--mint);letter-spacing:.12em;text-transform:uppercase}.context h1{font-size:clamp(1.85rem,3.25vw,3.7rem);line-height:1.02;letter-spacing:-.055em;margin:9px 0 12px;max-width:17ch}.lead{font-size:clamp(1rem,1.45vw,1.35rem);color:#ced8d0;max-width:54ch;margin:0 0 18px}.map{border:1px solid var(--edge);border-radius:13px;padding:12px 16px;background:var(--panel)}.map h2{font-size:.81rem;margin:0 0 10px}.trace{display:grid;gap:0;grid-template-columns:23px 1fr auto;position:relative;min-height:36px;color:#a0aca7;font-size:.86rem}.trace i{position:relative;z-index:1;grid-column:1;width:11px;height:11px;border:2px solid #65766e;border-radius:50%;background:var(--panel)}.trace:not(:last-child):after{content:"";position:absolute;left:5px;height:100%;top:50%;width:1px;background:#58675f}.trace em{font:normal .75rem var(--mono);color:#bdcac0;text-align:right}.trace.on{color:var(--lime);font-weight:700}.trace.on i{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 4px #b2ee822a}.trace.done i{background:#659476}.controls{margin:14px 0 6px;flex-wrap:wrap}.primary{background:var(--mint);color:#183529;font-weight:750;border-color:var(--mint)}.meter{height:3px;gap:4px;margin-top:12px}.meter i{flex:1;height:3px;background:#384745}.meter i.filled{background:var(--mint)}.foot{justify-content:space-between;flex-wrap:wrap;margin-top:14px;font-size:.74rem;color:var(--soft)}a{color:var(--mint)}dialog{background:#202829;color:var(--paper);border:1px solid #63776d;border-radius:12px;max-height:92vh;max-width:92vw}dialog::backdrop{background:#0b1011dd}dialog img{display:block;max-height:70vh;max-width:76vw;margin:10px auto}dialog h2{font-size:1rem;margin:0}dialog form{text-align:center}.arrive{animation:arrive .34s ease-out}@keyframes arrive{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.arrive{animation:none}}@media(max-width:820px){.workspace{grid-template-columns:minmax(245px,.9fr) minmax(295px,1fr);gap:14px}.bench{padding:10px}.trace em{font-size:.68rem}.trace{grid-template-columns:18px 1fr auto}}@media(max-width:620px){.workspace{display:flex;flex-direction:column;align-items:stretch}.context{padding:4px}.phone{width:245px}.context h1{max-width:none}.bar{flex-wrap:nowrap;overflow:auto}.bar button{white-space:nowrap}header .meta{display:none}}@media(min-width:821px) and (max-height:750px){header{padding-block:8px}main{padding-top:8px}.bar{margin-bottom:8px}.phone{width:235px}.bench{padding-block:8px}.appBody{padding:10px;gap:7px}.money,.operation{padding-block:9px}}
 
 .fork{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0 0 23px;padding-top:9px;border-top:1px solid var(--edge)}.fork span{padding:6px 8px;color:#a8b5af;border-radius:6px;background:#242d2e;font:11px var(--mono);text-align:center}.fork .yes{background:#344f3c;color:#d4f8cf}.fork .no{background:#594331;color:#ffe3ae}.operation[data-state="blocked"]{border-color:#ad7945}.operation[data-state="blocked"] h2{color:#88521f}.operation[data-state="allowed"] h2{color:#195941}
+/* The casing and both faces share one perspective transform. */
+.bench{position:relative}
+.orbit{perspective:1150px;display:grid;place-items:center;position:relative;margin:12px 0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:2px}
+.orbit:focus-visible{outline:2px solid var(--mint);border-radius:12px}
+.orbit.dragging{cursor:grabbing}
+.handset{width:clamp(228px,32vh,304px);aspect-ratio:.5;position:relative;transform-style:preserve-3d;transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
+.orbit.snap .handset{transition:transform .58s cubic-bezier(.22,.76,.2,1)}
+.phone,.rear,.rim-slice{position:absolute;inset:0;border-radius:34px}
+.handset .phone{width:100%;height:100%;margin:0;padding:7px;aspect-ratio:auto;background:#171b18;border:2px solid #bdc1a8;box-shadow:inset 0 0 0 1px #4a5147;transform:translateZ(9px);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.handset .phone:after{display:none}
+.handset .display{border-radius:25px}
+.rim-slice{background:linear-gradient(108deg,#7c816d 0%,#b9bca3 11%,#777d68 38%,#e1e2cc 65%,#929680 87%,#636959);border:1px solid #a1a78e;pointer-events:none}
+.rear{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(180deg) translateZ(9px);transform-style:preserve-3d;border:2px solid #c5c8af;background:linear-gradient(125deg,#b5b89f 0%,#a4aa91 25%,#959d83 59%,#858e75 100%);box-shadow:inset 0 0 0 2px #929984,inset 3px 3px 10px #d8dcc680;display:grid;place-items:center}
+.pixel-mark{font:600 2.7rem/1 Arial,sans-serif;color:#e3e5d5;text-shadow:0 1px 1px #6a745d;transform:translateZ(1px)}
+.camera-bar{position:absolute;left:7%;right:7%;top:9%;height:14%;border-radius:999px;background:linear-gradient(155deg,#f1f0db,#9d9c82 28%,#707560 62%,#d9dac0);border:1px solid #e1e3ce;box-shadow:0 6px 4px #4b513b66,0 2px 1px #60654e;transform:translateZ(5px);padding:5px}
+.camera-glass{height:100%;border-radius:inherit;display:flex;align-items:center;justify-content:space-around;padding-inline:7%;background:linear-gradient(155deg,#1d2122,#080b0c 55%,#2a2d2c);box-shadow:inset 0 1px 3px #060705}
+.lens{width:16%;aspect-ratio:1;border-radius:50%;border:2px solid #1e2023;background:radial-gradient(circle at 37% 32%,#91a4c7 0%,#39354e 10%,#0a0c16 28%,#283040 50%,#090b0b 68%);box-shadow:0 0 0 1px #383b38}
+.flash{width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f8f7dd,#d9dbd0 57%,#a4a99b)}
+.orbit-tools{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.orbit-tools button{font:600 .72rem var(--mono);padding:6px 11px;background:#202c29;border-color:#587063}
+.orbit-hint{text-align:center;margin:6px 0 0;font:11px/1.4 var(--mono);color:#d0dbd2}
+@media(prefers-reduced-motion:reduce){.orbit.snap .handset{transition:none}}
 </style></head>
 <body><header><div class="brand"><span class="logo" aria-hidden="true">↗</span>Trust Me Once</div><span class="meta"><span class="dot">●</span> Recorded API 33 evidence · November 11, 2026</span><button id="full">Full screen</button></header>
 <main><nav class="bar" id="cases" aria-label="Demo cases"></nav><div class="workspace">
-<section class="bench" aria-label="Interactive Android phone"><div class="device-meta"><b>PIXEL 2</b><span>Android 13</span></div>
-<div class="phone"><div class="display"><div class="status"><span>Android</span><i></i><span>▴ ▮</span></div><div class="appbar"><span>▤</span> BankDemo</div>
+<section class="bench" aria-label="Interactive Android phone"><div class="device-meta"><b>GOOGLE PIXEL</b><span>Pixel 2 run · API 33</span></div>
+<div class="orbit" id="orbit" tabindex="0" role="group" aria-label="Rotate Pixel with arrow keys, Home for front view"><div class="handset" id="handset"><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-8px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-6px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-4px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-2px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(0px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(2px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(4px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(6px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(8px)"></div><div class="rear" aria-hidden="true"><div class="camera-bar"><div class="camera-glass"><i class="lens"></i><i class="lens"></i><i class="lens"></i><i class="flash"></i></div></div><span class="pixel-mark">G</span></div><div class="phone" id="frontFace"><div class="display"><div class="status"><span>Android</span><i></i><span>▴ ▮</span></div><div class="appbar"><span>▤</span> BankDemo</div>
 <div class="appBody"><div class="account"><b>A-1001</b><span id="session"></span></div><div class="money"><small>Simulated balance</small><strong class="value" id="balance"></strong></div>
 <div class="operation" id="operation"><small id="phase"></small><h2 id="screenTitle"></h2><p id="screenCopy"></p></div><button class="action" id="tap"></button></div><div class="gesture"></div></div></div>
-<div class="phone-label">Interactive reconstruction · archived run</div></section>
+</div></div><div class="orbit-tools"><button id="showBack">Show back</button><button id="showFront">Face front</button></div><p class="orbit-hint">Drag the phone to rotate</p><div class="phone-label">Interactive reconstruction · archived run</div></section>
 <section class="context" aria-live="polite"><div class="eyebrow" id="index"></div><h1 id="heading"></h1><p class="lead" id="explain"></p><div class="map"><h2 id="mapTitle"></h2><div id="diagram"></div><div class="fork" aria-label="Possible app outcomes"><span id="deny">Stop transfer</span><span id="allow">Move funds</span></div></div>
 <div class="meter" id="meter" aria-hidden="true"></div><div class="controls"><button id="prev" aria-label="Previous step">← Back</button><button id="next" class="primary">Next →</button><button id="play">▶ Play</button><button id="reset">Restart case</button></div><button id="capture">View original capture</button></section></div>
 <div class="foot"><span>Arrow keys to step · Space to play or pause</span><a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/43107646565" target="_blank" rel="noopener">Run 43107646565 ↗</a></div></main>
@@ -82,5 +104,53 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
 document.addEventListener("keydown",e=>{if(el("modal").open||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();manual(e.key==="ArrowRight"?1:-1)}
  else if(e.code==="Space"&&!(e.target.closest("button,a"))){e.preventDefault();togglePlay()}});
+// Rotation is presentation state and never advances the archived run.
+const orbit=el("orbit"), handset=el("handset");
+let yaw=0, pitch=0, drag=null;
+function orient(){
+ handset.style.setProperty("--pitch",pitch+"deg");
+ handset.style.setProperty("--yaw",yaw+"deg");
+ const frontFacing=Math.cos(yaw*Math.PI/180)*Math.cos(pitch*Math.PI/180)>0.06;
+ el("frontFace").inert=!frontFacing;
+}
+function face(angle){
+ stop();
+ orbit.classList.add("snap");
+ // Return from any number of spins using the shortest turn.
+ yaw+=((angle-yaw)%360+540)%360-180;
+ pitch+=((0-pitch)%360+540)%360-180;
+ orient();
+}
+el("showBack").onclick=()=>face(180);
+el("showFront").onclick=()=>face(0);
+orbit.addEventListener("pointerdown",e=>{
+ if(!e.isPrimary||e.button!==0||e.target.closest("button"))return;
+ stop();orbit.classList.remove("snap");orbit.classList.add("dragging");
+ drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch};
+ orbit.setPointerCapture(e.pointerId);
+});
+orbit.addEventListener("pointermove",e=>{
+ if(!drag||e.pointerId!==drag.pointer)return;
+ yaw=drag.yaw+(e.clientX-drag.x)*.7;
+ pitch=drag.pitch-(e.clientY-drag.y)*.55;
+ orient();
+});
+function release(e){
+ if(!drag||e.pointerId!==drag.pointer)return;
+ drag=null;orbit.classList.remove("dragging");
+}
+["pointerup","pointercancel","lostpointercapture"].forEach(type=>orbit.addEventListener(type,release));
+orbit.addEventListener("keydown",e=>{
+ if(e.target!==orbit||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home"].includes(e.key))return;
+ e.preventDefault();e.stopPropagation();stop();
+ if(e.key==="Home"){face(0);return}
+ orbit.classList.remove("snap");
+ if(e.key==="ArrowLeft")yaw-=15;
+ if(e.key==="ArrowRight")yaw+=15;
+ if(e.key==="ArrowUp")pitch+=15;
+ if(e.key==="ArrowDown")pitch-=15;
+ orient();
+});
+
 render();
 </script></body></html>
