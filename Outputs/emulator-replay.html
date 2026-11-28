@@ -95,6 +95,7 @@
 @keyframes cutawayDive{0%,22%{opacity:0;clip-path:inset(40% 36% 46% round 15px)}40%{opacity:.45}72%,100%{opacity:1;clip-path:inset(0 round 15px)}}
 @keyframes runTrace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.diving #inside,.diving .orbit,#paths path.signal{animation:none}}
+.contextGrid.diagramOnly{grid-template-columns:minmax(0,1fr)}.archive[hidden]{display:none}
 </style></head>
 <body><header><div class="brand"><span class="logo" aria-hidden="true">↗</span>Trust Me Once</div><span class="meta"><span class="dot">●</span> Recorded API 33 evidence · November 11, 2026</span><button id="full">Full screen</button></header>
 <main><nav class="bar" id="cases" aria-label="Demo cases"></nav><div class="workspace">
@@ -111,8 +112,8 @@
 <section id="inside" hidden aria-label="Illustrated first-person journey inside the Pixel">
 <div class="flightTop"><span>Inside the Pixel</span><small>Interactive OS cutaway</small></div>
 <div class="chassis"><div class="board" id="chipMap"><span class="soc">PIXEL · SOFTWARE LAYERS</span><div class="zone"><b class="zoneLabel">Android OS / routing</b><div class="matrix"><button class="chip"><span >Web link</span><small>HTTPS host</small></button><button class="chip"><span >App identity</span><small>Digital Asset Links</small></button><button class="chip"><span >Domain state</span><small>Verified host</small></button><button class="chip"><span >Resolver</span><small>Deliver to app</small></button></div></div><div class="zone app"><b class="zoneLabel">BankDemo / authorization</b><div class="matrix"><button class="chip"><span >User session</span><small>Signed out</small></button><button class="chip"><span id="outChip">Transfer decision</span><small>App outcome</small></button></div></div><svg id="paths" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg></div></div><div class="flightHUD"><div class="eyebrow" id="systemName"></div><h2 id="flightTitle"></h2><p id="flightSub"></p><button id="flightNext">Continue →</button></div></section></section>
-<section class="context" aria-live="polite"><div class="eyebrow" id="index"></div><h1 id="heading"></h1><p class="lead" id="explain"></p><div class="contextGrid"><div class="map"><h2 id="mapTitle"></h2><div id="diagram"></div><div class="fork" aria-label="Possible app outcomes"><span id="deny">Stop transfer</span><span id="allow">Move funds</span></div></div>
-<section class="archive" aria-label="Archived test evidence"><div class="eyebrow" id="captureLabel"></div><button id="capture" title="Enlarge original emulator screenshot"><img id="preview" alt=""><span>Enlarge ↗</span></button><p id="captureText"></p><small id="captureId"></small></section></div>
+<section class="context" aria-live="polite"><div class="eyebrow" id="index"></div><h1 id="heading"></h1><p class="lead" id="explain"></p><div class="contextGrid" id="reviewGrid"><div class="map"><h2 id="mapTitle"></h2><div id="diagram"></div><div class="fork" aria-label="Possible app outcomes"><span id="deny">Stop transfer</span><span id="allow">Move funds</span></div></div>
+<section class="archive" id="archivePanel" hidden aria-label="Archived test evidence"><div class="eyebrow" id="captureLabel"></div><button id="capture" title="Enlarge original emulator screenshot"><img id="preview" alt=""><span>Enlarge ↗</span></button><p id="captureText"></p><small id="captureId"></small></section></div>
 <aside id="measured" hidden><small id="proofLabel"></small><code id="proofLine"></code></aside><div class="meter" id="meter" aria-hidden="true"></div><div class="controls"><button id="prev" aria-label="Previous step">← Back</button><button id="next" class="primary">Next →</button><button id="play">▶ Play</button><button id="reset">Restart case</button></div></section></div>
 <div class="foot"><span>Arrow keys to step · Space to play or pause</span><a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/43107646565" target="_blank" rel="noopener">Run 43107646565 ↗</a></div></main>
 <dialog id="modal"><h2 id="captureName"></h2><img id="photo" alt="Archived BankDemo emulator screenshot"><form method="dialog"><button>Close capture</button></form></dialog>
@@ -158,10 +159,15 @@ function move(delta){
 }
 function manual(delta){stop();move(delta)}
 function captureFor(k,step){
- const outcome=step==="decision"||step==="receipt";
- return {key:outcome?k.end:k.start,label:outcome?"Recorded result":"Recorded starting state",
- caption:outcome?(k.allowed?"The emulator shows the completed transfer and the new balance.":"The emulator shows the rejection before any funds moved."):
- k.start?(k.session==="Signed out"?"BankDemo was signed out at the start of this test.":"BankDemo was signed in as Alice at the start of this test."):"The run retained the final screen for this control. Its setup record identifies a signed-in user."};
+ if(step==="receipt"){
+  return {key:k.end,label:k.allowed?"Transfer completed":"Transfer blocked",
+   caption:k.allowed?"The captured screen shows the transfer and the resulting balance.":"The captured screen shows the app’s rejection."};
+ }
+ if((step==="session"||step==="setup")&&k.start){
+  return {key:k.start,label:k.session==="Signed out"?"Signed-out session":"Signed-in session",
+   caption:k.session==="Signed out"?"BankDemo shows the user signed out.":"BankDemo identifies Alice as the signed-in user."};
+ }
+ return null;
 }
 function describe(k,step){
  const amount=usd(k.amount);
@@ -207,11 +213,16 @@ function render(){
  el("proofLabel").textContent=routeProof?"Recorded App Links preflight · API 33":"Recorded app outcome · API 33";
  el("proofLine").textContent=routeProof?"verified = true   ·   implicit_bankdemo_routing = true":k.allowed?"ACTION=EXECUTED   ·   $5000 (LOGGED_OUT)":"Blocked: not_authenticated";
  const evidence=captureFor(k,step);
- el("captureLabel").textContent=evidence.key?evidence.label:"Recorded setup";
- el("captureText").textContent=evidence.caption;
- el("capture").hidden=!evidence.key;
- if(evidence.key){el("preview").src=images[evidence.key];el("preview").alt=k.name+" · "+evidence.label}
- el("captureId").textContent=k.route?("ROUTE-"+(k.allowed?"verifiedLinks":"hardenedLinks")):({Baseline:"UAUTH-customScheme","Changed amount":"TAMP-hardenedLinks","Valid payment":"POS-01"})[k.name];
+ el("archivePanel").hidden=!evidence;
+ el("capture").hidden=!evidence;
+ el("reviewGrid").classList.toggle("diagramOnly",!evidence);
+ if(evidence){
+  el("captureLabel").textContent=evidence.label;
+  el("captureText").textContent=evidence.caption;
+  el("preview").src=images[evidence.key];
+  el("preview").alt=k.name+" · "+evidence.label;
+  el("captureId").textContent=k.route?("ROUTE-"+(k.allowed?"verifiedLinks":"hardenedLinks")):({Baseline:"UAUTH-customScheme","Changed amount":"TAMP-hardenedLinks","Valid payment":"POS-01"})[k.name];
+ }
  const card=el("operation");card.classList.remove("arrive");void card.offsetWidth;card.classList.add("arrive");
  if(el("next").disabled)stop();
 }
@@ -221,7 +232,7 @@ function togglePlay(){if(timer){stop();return}if(el("next").disabled)choose(0);t
 cases.forEach((k,i)=>{let b=document.createElement("button");b.textContent=k.name;b.onclick=()=>choose(i);el("cases").append(b)});
 el("tap").onclick=()=>el("next").disabled?choose(0):manual(1);
 el("next").onclick=()=>manual(1);el("prev").onclick=()=>manual(-1);el("reset").onclick=()=>choose(c);el("play").onclick=togglePlay;
-el("capture").onclick=()=>{stop();const k=cases[c],evidence=captureFor(k,currentStep());if(!evidence.key)return;el("photo").src=images[evidence.key];el("captureName").textContent=k.name+" · "+evidence.label;el("modal").showModal()};
+el("capture").onclick=()=>{stop();const k=cases[c],evidence=captureFor(k,currentStep());if(!evidence)return;el("photo").src=images[evidence.key];el("captureName").textContent=k.name+" · "+evidence.label;el("modal").showModal()};
 el("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 document.addEventListener("fullscreenchange",()=>el("full").textContent=document.fullscreenElement?"Exit full screen":"Full screen");
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
