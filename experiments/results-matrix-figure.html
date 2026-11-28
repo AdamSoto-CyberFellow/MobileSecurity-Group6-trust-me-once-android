@@ -30,13 +30,13 @@
   <div class="legend" id="legend"></div>
   <p class="foot" id="fig-foot"></p>
   <div class="edit">
-    <strong>How to change a cell (e.g. the flagged one):</strong>
+    <strong>How to change a cell:</strong>
     <ol style="margin:6px 0 0; padding-left:18px;">
       <li>Open this file in a text editor (right-click &rarr; Open with &rarr; Notepad / VS Code).</li>
-      <li>Scroll to the <code>// ---- EDIT HERE ----</code> section and find the flagged line:<br>
-        <code>{ status: "flagged", note: "to confirm" },</code></li>
-      <li>Replace it with the agreed outcome, e.g. <code>{ status: "resistant" },</code> or <code>{ status: "notrun" },</code></li>
-      <li>Allowed values (lowercase, in quotes): <code>vulnerable</code>, <code>resistant</code>, <code>excluded</code>, <code>notrun</code>, <code>flagged</code>.</li>
+      <li>Scroll to the <code>// ---- EDIT HERE ----</code> section and find the cell, e.g.:<br>
+        <code>{ status: "inconclusive" },</code></li>
+      <li>Replace the status with the agreed outcome, e.g. <code>{ status: "resistant" },</code> or <code>{ status: "notrun" },</code></li>
+      <li>Allowed values (lowercase, in quotes): <code>vulnerable</code>, <code>resistant</code>, <code>excluded</code>, <code>notrun</code>, <code>inconclusive</code>.</li>
       <li>Save the file, then reload it in a browser to see the change. Screenshot for the slides.</li>
     </ol>
   </div>
@@ -47,16 +47,16 @@
   // Title, subtitle and footnote:
   const TITLE = "Deep-link security outcomes across four BankDemo configurations";
   const SUBTITLE = "Five attack vectors tested on Android 13 (API 33). Each cell is the observed security outcome.";
-  const FOOTNOTE = "Tested on an Android 13 emulator. NFC was tested on a real phone instead. 'Excluded' means the test did not apply to this app, not that it failed.";
+  const FOOTNOTE = "Tested on an Android 13 emulator. NFC was tested on a real phone instead. 'Excluded' means the test did not apply to this app, not that it failed. 'Inconclusive (N/C)' means the run stopped at Chrome's first-run screen, so the outcome was not confirmed.";
 
   const COLUMNS = ["custom scheme", "unverified HTTPS", "verified links", "hardened links"];
 
   // One row per attack vector. Each cell: { status, note? }
-  // status options: vulnerable | resistant | excluded | notrun | flagged
+  // status options: vulnerable | resistant | excluded | notrun | inconclusive
   const DATA = [
     { label: "Competing-handler", sub: "routing", cells: [
       { status: "vulnerable" },
-      { status: "flagged", note: "to confirm" },   // <-- the cell the team may change
+      { status: "inconclusive" },   // unverified HTTPS: Inconclusive (N/C) per team decision
       { status: "resistant" },
       { status: "resistant" },
     ]},
@@ -81,8 +81,8 @@
     vulnerable: { bg: "#F7C1C1", fg: "#791F1F", label: "Vulnerable" },
     resistant:  { bg: "#9FE1CB", fg: "#085041", label: "Resistant" },
     excluded:   { bg: "#D3D1C7", fg: "#2C2C2A", label: "Excluded" },
-    notrun:     { bg: "#F7F7F4", fg: "#5F5E5A", label: "Not run", border: "#DADAD2" },
-    flagged:    { bg: "#FAC775", fg: "#633806", label: "Flagged" },
+    notrun:       { bg: "#F7F7F4", fg: "#5F5E5A", label: "Not run", border: "#DADAD2" },
+    inconclusive: { bg: "#FAD7A0", fg: "#633806", label: "Inconclusive (N/C)" },
   };
 
   document.getElementById("fig-title").textContent = TITLE;
@@ -106,12 +106,12 @@
   html += "</tbody></table>";
   document.getElementById("matrix").innerHTML = html;
 
-  const used = ["vulnerable","resistant","excluded","notrun","flagged"];
+  const used = ["vulnerable","resistant","excluded","notrun","inconclusive"];
   let leg = "";
   used.forEach(k => {
     const s = STYLES[k];
     const br = s.border ? ";border:1px solid " + s.border : "";
-    const extra = k === "flagged" ? " — team to confirm" : "";
+    const extra = k === "inconclusive" ? " — run stopped at Chrome's first-run screen" : "";
     leg += "<span><span class='sw' style='background:" + s.bg + br + "'></span>" + s.label + extra + "</span>";
   });
   document.getElementById("legend").innerHTML = leg;
