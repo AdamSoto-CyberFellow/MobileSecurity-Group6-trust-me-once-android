@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Trust Me Once · Android replay</title>
+<style>
+:root{color-scheme:dark;--paper:#edf2e9;--bg:#12181a;--panel:#1b2224;--edge:#384346;--soft:#abbaae;--mint:#baf4b5;--lime:#cafa82;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;font:16px/1.4 "Inter",system-ui,sans-serif;color:var(--paper);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}button,a{font:inherit}button{color:inherit;cursor:pointer;background:#273132;border:1px solid var(--edge);border-radius:8px;padding:8px 13px}button:hover{filter:brightness(1.15)}button:focus-visible,a:focus-visible{outline:3px solid #62cdea;outline-offset:3px}button:disabled{opacity:.4;cursor:default}header,.bar,.controls,.meter,.device-meta,.row,.appbar,.account,.trace,.foot{display:flex;align-items:center;gap:10px}header{padding:14px 3vw;border-bottom:1px solid var(--edge);justify-content:space-between}.brand{font-weight:750;letter-spacing:-.045em;font-size:1.3rem}.logo{display:inline-grid;place-items:center;background:var(--mint);color:#18382d;width:31px;height:31px;border-radius:8px;margin-right:8px}.mono,.eyebrow,.meta,.key,.value,small,.status,.note{font-family:var(--mono)}.meta,.eyebrow,.note{font-size:.73rem;color:var(--soft)}.dot{color:var(--mint)}main{max-width:1500px;margin:auto;padding:14px 3vw}.bar{gap:5px;flex-wrap:wrap;margin-bottom:14px}.bar button{font-size:.84rem;background:transparent;border-color:transparent}.bar button[aria-pressed=true]{background:#314539;border-color:#5b8065;color:var(--mint)}.workspace{display:grid;grid-template-columns:minmax(330px,.86fr) minmax(420px,1.14fr);gap:clamp(18px,3vw,48px);align-items:center}.bench{border:1px solid var(--edge);border-radius:16px;padding:12px 20px 13px;background-color:#1c2729;background-image:radial-gradient(#47554e 1px,transparent 1px);background-size:15px 15px}.device-meta{justify-content:space-between;font:11px var(--mono);color:#d1dfcf}.device-meta b{letter-spacing:.08em}.phone{position:relative;display:flex;flex-direction:column;width:clamp(238px,35vh,318px);aspect-ratio:0.512;margin:10px auto 0;padding:9px;background:#202628;border-radius:35px;border:2px solid #67706e;box-shadow:0 10px 24px #060a0a88,inset 0 0 0 3px #0c1011}.phone:after{content:"";position:absolute;top:25%;right:-5px;width:3px;height:9%;border-radius:3px;background:#919c97}.display{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#f2f4eb;color:#173329;border-radius:25px}.status{display:flex;justify-content:space-between;align-items:center;padding:6px 15px 3px;font-size:10px;background:#e6eadf}.status i{position:absolute;left:49%;background:#192422;width:7px;height:7px;border-radius:50%}.appbar{font-weight:750;padding:11px 14px;border-bottom:1px solid #c7d1c4;font-size:.94rem}.appbar span{background:#244c38;color:#d8f8ce;border-radius:5px;padding:3px 6px}.appBody{flex:1;display:flex;flex-direction:column;min-height:0;padding:14px;gap:11px}.account{justify-content:space-between;color:#4f6356;font-size:.73rem}.money{color:white;background:#234e3a;border-radius:13px;padding:14px 13px 12px}.money small{color:#c3d7c8;font-size:.65rem}.value{display:block;font-size:clamp(1.65rem,3.7vh,2.2rem);line-height:1.25;font-weight:650;letter-spacing:-.06em}.operation{border-block:1px solid #ced7c9;padding:13px 0}.operation small{color:#4c685a;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase}.operation h2{font-size:1.13rem;line-height:1.22;margin:5px 0}.operation p{font-size:.81rem;margin:0;color:#405348}.action{margin-top:auto;border:0;background:#224d39;color:white;font-weight:700;font-size:.86rem;min-height:42px}.gesture{width:65px;height:4px;border-radius:9px;background:#4e5e53;margin:2px auto 10px}.phone-label{color:#baccc0;font-size:.68rem;text-align:center;font-family:var(--mono);margin:9px 0 0}.eyebrow{color:var(--mint);letter-spacing:.12em;text-transform:uppercase}.context h1{font-size:clamp(1.85rem,3.25vw,3.7rem);line-height:1.02;letter-spacing:-.055em;margin:9px 0 12px;max-width:17ch}.lead{font-size:clamp(1rem,1.45vw,1.35rem);color:#ced8d0;max-width:54ch;margin:0 0 18px}.map{border:1px solid var(--edge);border-radius:13px;padding:12px 16px;background:var(--panel)}.map h2{font-size:.81rem;margin:0 0 10px}.trace{display:grid;gap:0;grid-template-columns:23px 1fr auto;position:relative;min-height:36px;color:#a0aca7;font-size:.86rem}.trace i{position:relative;z-index:1;grid-column:1;width:11px;height:11px;border:2px solid #65766e;border-radius:50%;background:var(--panel)}.trace:not(:last-child):after{content:"";position:absolute;left:5px;height:100%;top:50%;width:1px;background:#58675f}.trace em{font:normal .75rem var(--mono);color:#bdcac0;text-align:right}.trace.on{color:var(--lime);font-weight:700}.trace.on i{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 4px #b2ee822a}.trace.done i{background:#659476}.controls{margin:14px 0 6px;flex-wrap:wrap}.primary{background:var(--mint);color:#183529;font-weight:750;border-color:var(--mint)}.meter{height:3px;gap:4px;margin-top:12px}.meter i{flex:1;height:3px;background:#384745}.meter i.filled{background:var(--mint)}.foot{justify-content:space-between;flex-wrap:wrap;margin-top:14px;font-size:.74rem;color:var(--soft)}a{color:var(--mint)}dialog{background:#202829;color:var(--paper);border:1px solid #63776d;border-radius:12px;max-height:92vh;max-width:92vw}dialog::backdrop{background:#0b1011dd}dialog img{display:block;max-height:70vh;max-width:76vw;margin:10px auto}dialog h2{font-size:1rem;margin:0}dialog form{text-align:center}.arrive{animation:arrive .34s ease-out}@keyframes arrive{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.arrive{animation:none}}@media(max-width:820px){.workspace{grid-template-columns:minmax(245px,.9fr) minmax(295px,1fr);gap:14px}.bench{padding:10px}.trace em{font-size:.68rem}.trace{grid-template-columns:18px 1fr auto}}@media(max-width:620px){.workspace{display:flex;flex-direction:column;align-items:stretch}.context{padding:4px}.phone{width:245px}.context h1{max-width:none}.bar{flex-wrap:nowrap;overflow:auto}.bar button{white-space:nowrap}header .meta{display:none}}@media(min-width:821px) and (max-height:750px){header{padding-block:8px}main{padding-top:8px}.bar{margin-bottom:8px}.phone{width:235px}.bench{padding-block:8px}.appBody{padding:10px;gap:7px}.money,.operation{padding-block:9px}}
+
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0 0 23px;padding-top:9px;border-top:1px solid var(--edge)}.fork span{padding:6px 8px;color:#a8b5af;border-radius:6px;background:#242d2e;font:11px var(--mono);text-align:center}.fork .yes{background:#344f3c;color:#d4f8cf}.fork .no{background:#594331;color:#ffe3ae}.operation[data-state="blocked"]{border-color:#ad7945}.operation[data-state="blocked"] h2{color:#88521f}.operation[data-state="allowed"] h2{color:#195941}
+/* The casing and both faces share one perspective transform. */
+.bench{position:relative}
+.orbit{perspective:1150px;display:grid;place-items:center;position:relative;margin:12px 0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:2px}
+.orbit:focus-visible{outline:2px solid var(--mint);border-radius:12px}
+.orbit.dragging{cursor:grabbing}
+.handset{width:clamp(228px,32vh,304px);aspect-ratio:.5;position:relative;transform-style:preserve-3d;transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
+.orbit.snap .handset{transition:transform .58s cubic-bezier(.22,.76,.2,1)}
+.phone,.rear,.rim-slice{position:absolute;inset:0;border-radius:34px}
+.handset .phone{width:100%;height:100%;margin:0;padding:7px;aspect-ratio:auto;background:#171b18;border:2px solid #bdc1a8;box-shadow:inset 0 0 0 1px #4a5147;transform:translateZ(9px);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.handset .phone:after{display:none}
+.handset .display{border-radius:25px}
+.rim-slice{background:linear-gradient(108deg,#7c816d 0%,#b9bca3 11%,#777d68 38%,#e1e2cc 65%,#929680 87%,#636959);border:1px solid #a1a78e;pointer-events:none}
+.rear{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(180deg) translateZ(9px);transform-style:preserve-3d;border:2px solid #c5c8af;background:linear-gradient(125deg,#b5b89f 0%,#a4aa91 25%,#959d83 59%,#858e75 100%);box-shadow:inset 0 0 0 2px #929984,inset 3px 3px 10px #d8dcc680;display:grid;place-items:center}
+.pixel-mark{font:600 2.7rem/1 Arial,sans-serif;color:#e3e5d5;text-shadow:0 1px 1px #6a745d;transform:translateZ(1px)}
+.camera-bar{position:absolute;left:7%;right:7%;top:9%;height:14%;border-radius:999px;background:linear-gradient(155deg,#f1f0db,#9d9c82 28%,#707560 62%,#d9dac0);border:1px solid #e1e3ce;box-shadow:0 6px 4px #4b513b66,0 2px 1px #60654e;transform:translateZ(5px);padding:5px}
+.camera-glass{height:100%;border-radius:inherit;display:flex;align-items:center;justify-content:space-around;padding-inline:7%;background:linear-gradient(155deg,#1d2122,#080b0c 55%,#2a2d2c);box-shadow:inset 0 1px 3px #060705}
+.lens{width:16%;aspect-ratio:1;border-radius:50%;border:2px solid #1e2023;background:radial-gradient(circle at 37% 32%,#91a4c7 0%,#39354e 10%,#0a0c16 28%,#283040 50%,#090b0b 68%);box-shadow:0 0 0 1px #383b38}
+.flash{width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f8f7dd,#d9dbd0 57%,#a4a99b)}
+.orbit-tools{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.orbit-tools button{font:600 .72rem var(--mono);padding:6px 11px;background:#202c29;border-color:#587063}
+.orbit-hint{text-align:center;margin:6px 0 0;font:11px/1.4 var(--mono);color:#d0dbd2}
+@media(prefers-reduced-motion:reduce){.orbit.snap .handset{transition:none}}
+/* The illustrated notification and resolver share the reconstructed Pixel display. */
+#phoneDisplay{isolation:isolate}
+.phoneScene{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;overflow:hidden;border-radius:inherit}
+.phoneScene[hidden],.phoneScene [hidden]{display:none}
+.homeView{background:radial-gradient(ellipse at 105% 83%,#426751 0 28%,transparent 28.4%),radial-gradient(ellipse at -28% 103%,#7d9478 0 53%,transparent 53.4%),linear-gradient(158deg,#dce7ca,#adc4a4 63%,#759884);color:#18352c}
+.homeStatus{display:flex;justify-content:space-between;align-items:center;font:600 10px var(--mono);padding:9px 15px}
+.homeStatus:after{content:"";width:6px;height:6px;position:absolute;left:49%;border-radius:50%;background:#28392b}
+.homeClock{padding:14% 8% 0;font:500 clamp(2.8rem,6.7vh,4.6rem)/1 system-ui;letter-spacing:-.08em}
+.homeDate{padding:5px 9%;font-size:.72rem}
+.notice{display:block;text-align:left;margin:14px 8px 0;border:1px solid #fff9;background:#f2f6ebf5;color:#1d342a;padding:12px;border-radius:17px;box-shadow:0 7px 17px #243d3029;animation:notifyIn .55s .4s cubic-bezier(.21,.78,.31,1) both}
+.notice small{display:flex;gap:6px;align-items:center;color:#466353;font-size:.62rem}.notice small b{display:grid;place-items:center;background:#41674e;color:white;border-radius:6px;width:20px;height:20px}
+.notice strong,.notice span{display:block}.notice strong{font-size:1rem;margin-top:7px}.notice span{font-size:.76rem;margin:3px 0 9px}.notice em{font:650 .72rem system-ui;background:#d8e9ce;border-radius:12px;padding:3px 10px;color:#21452b}
+.homeFooter{margin:auto 10px 8px;text-align:center;color:#f5fff5;font:600 .65rem var(--mono);text-shadow:0 1px 3px #1c3124}.homeFooter:after,.resolverView:after{content:"";display:block;width:62px;height:4px;border-radius:5px;background:currentColor;margin:10px auto 0}
+.resolverView{justify-content:center;align-items:center;text-align:center;padding:14px;background:#e5efdf;color:#163f2d}
+.resolverView:after{position:absolute;bottom:10px}
+.resolveMark{display:grid;place-items:center;width:60px;height:60px;border-radius:20px;background:#235d42;color:#f1f6e8;font:700 32px system-ui;box-shadow:0 0 0 10px #c5dcbc;animation:resolvePulse 1.4s ease-in-out 2}
+.resolverView small{margin-top:25px;font-size:.65rem}.resolverView strong{font-size:1.32rem;letter-spacing:-.04em;margin:5px 0}.resolverView p{font-size:.76rem;margin:0;color:#43634c}
+.decisionIcon{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#d8eacd;color:#315638;font-weight:800}
+#phoneDisplay[data-view="decision"] .appbar,#phoneDisplay[data-view="receipt"] .money{animation:launchIn .5s ease-out}
+#phoneDisplay[data-view="receipt"] .operation{border-block-style:dashed}
+@keyframes notifyIn{from{opacity:0;transform:translateY(-25px)}to{opacity:1;transform:none}}
+@keyframes launchIn{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes resolvePulse{50%{box-shadow:0 0 0 15px #d3e4cb}}
+@media(prefers-reduced-motion:reduce){.notice,.resolveMark,#phoneDisplay[data-view] *{animation:none!important}}
+ .lockGlyph{position:relative;width:16px;height:12px;border-radius:3px;background:#253c30;margin:12% auto 0}.lockGlyph i{position:absolute;left:3px;bottom:9px;width:10px;height:10px;border:2px solid #253c30;border-radius:8px 8px 0 0}.homeClock{padding-top:8%}.resolverView button{margin-top:14px;border:0;border-radius:20px;background:#26583e;color:white;font-size:.8rem}
+ .contextGrid{display:grid;grid-template-columns:minmax(180px,.85fr) minmax(205px,1.15fr);gap:10px;align-items:stretch}.contextGrid .map{padding:12px}.archive{min-width:0;padding:12px;background:#192123;border:1px solid var(--edge);border-radius:13px}.archive .eyebrow{font-size:.63rem;margin-bottom:7px}.archive p{font-size:.78rem;color:#d6e0d5;line-height:1.35;margin:6px 0}.archive small{font:10px var(--mono);color:var(--soft);overflow-wrap:anywhere}.archive button{position:relative;padding:0;width:100%;background:white;overflow:hidden;border-radius:5px;display:block}.archive img{width:100%;height:clamp(116px,15vh,165px);object-fit:cover;object-position:top;display:block}.archive button span{position:absolute;bottom:2px;right:2px;font:10px var(--mono);background:#18352de6;color:white;padding:4px;border-radius:4px}.archive button[hidden]{display:none}.contextGrid .trace{font-size:.76rem;grid-template-columns:16px 1fr auto;gap:3px}.contextGrid .trace em{font-size:.65rem}.contextGrid .fork{margin-left:0;gap:3px}.contextGrid .fork span{padding:5px 2px}
+ @media (min-width:821px){.workspace{grid-template-columns:minmax(275px,.65fr) minmax(465px,1.35fr)}}
+ @media(max-width:960px){.contextGrid{grid-template-columns:1fr}.contextGrid .map{padding:8px 12px}.contextGrid .trace{min-height:24px}}
+ #inside{position:absolute;z-index:5;inset:0;overflow:hidden;border-radius:15px;background:#102429;display:flex;flex-direction:column;color:#e7f6eb}
+#inside{animation:enterPixel .65s cubic-bezier(.2,.62,.23,1) both}@keyframes enterPixel{from{clip-path:inset(28% 32% 23% round 22px);opacity:.2}to{clip-path:inset(0 round 15px);opacity:1}}@media(prefers-reduced-motion:reduce){#inside{animation:none}}
+#inside[hidden],#measured[hidden]{display:none}.flightTop{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:650}.flightTop small{color:#abc9bd;font-size:.64rem}
+#flightCanvas{display:block;width:100%;min-height:0;height:0;flex:1}.flightHUD{padding:14px 18px 18px;border-top:1px solid #395457;background:#14272a}.flightHUD h2{font:600 clamp(1.2rem,2vw,1.9rem)/1.1 system-ui;margin:6px 0}.flightHUD p{color:#c2d4c7;font-size:.87rem;margin:6px 0 10px}.flightHUD button{background:var(--mint);color:#18372b;border:0;font-weight:650}#measured{background:#192326;border-left:3px solid #7db79f;padding:7px 10px;margin-top:8px}#measured small,#measured code{display:block;font-size:.69rem;overflow-wrap:anywhere}#measured small{color:#a9c6b8}#measured code{color:#e0f4df;margin-top:3px}
+/* Pixel cutaway: the numbered contacts share a board, with an explicit boundary between layers. */
+.bench{overflow:hidden}
+#inside{animation:none;background:linear-gradient(135deg,#172a2c,#0b191f 76%);padding:10px}
+.flightTop{padding:2px 5px 8px;font-size:.85rem}
+.flightTop small{font-size:.61rem}
+.chassis{position:relative;flex:1;min-height:0;align-self:center;width:min(100%,375px);padding:14px 13px 11px;border:2px solid #808c80;border-radius:26px;background:repeating-linear-gradient(90deg,transparent 0 15px,#54796a12 16px),repeating-linear-gradient(0deg,transparent 0 15px,#54796a12 16px),#0c2027;box-shadow:inset 0 0 0 4px #25393a,0 4px 12px #041014}
+.chassis:before{content:"";position:absolute;top:4px;left:46%;width:8%;height:3px;background:#657771;border-radius:5px}
+.board{display:grid;grid-template-rows:25px minmax(130px,2fr) minmax(64px,.96fr);gap:5px;height:100%;position:relative;isolation:isolate}
+.soc{align-self:center;font:600 10px var(--mono);color:#aacbc2;letter-spacing:.09em;padding-left:4px}
+.zone{border:1px solid #58857e66;border-radius:8px;background:#10353680;padding:5px 7px;display:flex;flex-direction:column;min-width:0;position:relative}
+.zone.app{background:#433a2450;border-color:#baa7706b}
+.zoneLabel{font:600 clamp(8px,.7vw,10px) var(--mono);color:#8ee2ce;text-transform:uppercase;letter-spacing:.1em}
+.app .zoneLabel{color:#ffd696}
+.matrix{display:grid;position:relative;flex:1;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px 14px;align-items:center;padding:6px 0}
+.app .matrix{grid-template-rows:1fr}
+.chip{background:#13292d;color:#9cb6b3;line-height:1.15;position:relative;text-align:left;padding:6px 7px;border:1px solid #476763;border-radius:5px;min-height:32px;font-size:clamp(11px,.9vw,14px);font-weight:650;box-shadow:0 2px 0 #071517;z-index:2}
+.chip small{display:block;font:9px var(--mono);color:#a9b9ac;margin-top:2px}
+.chip[data-state="visited"]{color:#c8e9df;border-color:#689082}
+.chip[data-state="current"]{background:#19473d;border-color:#96fac9;color:#e7fff2;box-shadow:0 0 13px #9fffc539}
+.app .chip[data-state="current"]{background:#4b3e2b;color:#fff0ce;border-color:#ffc985}
+#outChip[data-reveal=false]{font-size:0}#outChip[data-reveal=false]:after{content:"Transfer decision";font-size:clamp(11px,.9vw,14px)}
+#paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+#paths path{fill:none;stroke:#395958;stroke-width:2;vector-effect:non-scaling-stroke}
+#paths path.lit{stroke:#91dcb8}
+#paths path.signal{stroke:#d5ffe6;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:0;animation:runTrace 1.5s ease-out}
+.flightHUD{padding:10px 7px 0;margin-top:10px;background:transparent}
+.flightHUD h2{font-size:clamp(1.05rem,1.7vw,1.4rem);margin:4px 0}
+.flightHUD p{overflow-wrap:anywhere;font:clamp(.63rem,.9vw,.78rem) var(--mono);color:#c9eac8;margin:5px 0 8px}
+.flightHUD button{padding:6px 10px;font-size:.8rem}
+.diving .orbit{transform-origin:50% 43%;animation:tapDive 4.8s cubic-bezier(.42,0,.2,1) both}
+.diving #inside{animation:cutawayDive 4.8s ease-in-out both}
+.diving #paths .signal{animation-delay:2.8s;animation-fill-mode:both}
+@keyframes tapDive{0%,15%{transform:scale(1)}65%{transform:scale(2.7)}100%{transform:scale(5.5)}}
+@keyframes cutawayDive{0%,22%{opacity:0;clip-path:inset(40% 36% 46% round 15px)}40%{opacity:.45}72%,100%{opacity:1;clip-path:inset(0 round 15px)}}
+@keyframes runTrace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.diving #inside,.diving .orbit,#paths path.signal{animation:none}}
+.contextGrid.diagramOnly{grid-template-columns:minmax(0,1fr)}.archive[hidden]{display:none}
+
+#ending{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;border:0;border-radius:0;padding:0;color:#ecf4e9;background:radial-gradient(ellipse at center,#243b39,#0b1418 74%);overflow:auto}
+#ending[open]{display:grid;place-items:center}
+#ending::backdrop{background:#0b1418}
+.endLayout{position:relative;width:100%;min-height:100%;display:grid;place-items:center;padding:42px 10px;box-sizing:border-box}
+.endPixel{position:relative;width:min(32vh,290px,74vw);aspect-ratio:.49;border:3px solid #afb49e;border-radius:38px;background:#171c1a;box-shadow:0 28px 55px #020708aa,inset 0 0 0 2px #424a42;padding:7px;animation:presentPixel 1.05s cubic-bezier(.2,.78,.22,1) both}
+.endDisplay{border-radius:28px;position:relative;height:100%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(153deg,#a8baa0,#658672 48%,#253f38);color:#fff}
+.endDisplay:before{content:"";position:absolute;top:7px;width:8px;height:8px;border-radius:50%;background:#101a16}
+.endDisplay:after{content:"";position:absolute;bottom:10px;width:25%;height:4px;border-radius:4px;background:#e2eee0}
+.endPower{width:100%;text-align:center;padding:0 12px}
+.endPower .symbol{width:55px;height:55px;margin:0 auto 12px;display:grid;place-items:center;background:#e6f1da;color:#224130;border-radius:18px;font-size:28px}
+.endPower h2{margin:0 0 20px;font-size:clamp(20px,3.6vh,32px)}
+.track{position:relative;display:block;background:#172e27dd;border-radius:99px;height:46px;border:1px solid #c0d1bd;overflow:hidden}
+.track span{position:absolute;inset:0;display:grid;place-items:center;padding-left:28px;pointer-events:none;font-size:12px}
+.track input{position:absolute;inset:0;margin:0;width:100%;height:100%;appearance:none;-webkit-appearance:none;background:transparent;cursor:ew-resize;touch-action:none}
+.track input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:radial-gradient(circle,#355543 0 12%,#daebd2 14%);width:39px;height:39px;border-radius:50%;border:2px solid #fff9}
+.track input::-moz-range-thumb{background:#daebd2;width:35px;height:35px;border-radius:50%;border:2px solid #fff9}
+.track:focus-within{outline:3px solid #fff;outline-offset:2px}
+.endTitle{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;pointer-events:none;padding:20px;opacity:0}
+.endTitle h2{font-size:clamp(32px,6vw,84px);line-height:1.03;letter-spacing:-.055em;margin:10px 0}
+.endTitle p{margin:0;color:#c2dcc6;font-size:clamp(16px,2vw,28px)}
+.endTitle small{color:var(--mint);letter-spacing:.13em;text-transform:uppercase}
+.endExit{position:absolute;bottom:12px;left:14px;font-size:.74rem;background:transparent;border-color:#465a50}
+#ending.off .endDisplay{background:#050909}
+#ending.off .endPower,#ending.off .endDisplay:after{visibility:hidden}
+#ending.off .endPixel{animation:putAway 1.5s ease-in forwards}
+#ending.off .endTitle{animation:takeStage .8s 1.3s ease-out forwards}
+@keyframes presentPixel{from{opacity:.2;transform:translate(-12vw,6vh) scale(.68) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes putAway{0%,35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(5vh) scale(.84) rotate(3deg)}}
+@keyframes takeStage{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.endPixel,#ending.off .endPixel,#ending.off .endTitle{animation:none}#ending.off .endPixel{opacity:0}#ending.off .endTitle{opacity:1}}
+
+/* Evidence occupies a full presentation column whenever a capture is available. */
+.workspace .contextGrid{grid-template-columns:minmax(0,1fr)}
+.workspace .context,.workspace .archive{min-width:0}
+.workspace>.archive{padding:clamp(10px,1vw,17px);align-self:center}
+.workspace>.archive .eyebrow{margin-bottom:10px}
+.workspace>.archive #capture{display:flex;justify-content:center;background:#101719;border:0;cursor:zoom-in}
+.workspace>.archive #preview{display:block;width:100%;height:auto;max-height:clamp(260px,61vh,750px);object-fit:contain;object-position:center}
+.workspace>.archive #captureText{font-size:.83rem;margin:9px 0 4px}
+@media(min-width:900px){
+ .workspace.withCapture{display:grid;grid-template-columns:minmax(224px,.92fr) minmax(235px,1.05fr) minmax(220px,.9fr);gap:clamp(12px,1.7vw,28px)}
+ .withCapture .context h1{font-size:clamp(1.65rem,2.65vw,3rem)}
+ .withCapture .lead{font-size:clamp(.92rem,1.2vw,1.16rem)}
+ .withCapture .bench{padding-inline:clamp(8px,.9vw,16px)}
+ .withCapture .handset{max-width:100%}
+}
+@media(min-width:621px) and (max-width:899px){.workspace.withCapture>.archive{grid-column:1/-1;width:min(100%,480px);justify-self:center}}
+@media(max-width:620px){.workspace>.archive{width:100%}}
+</style></head>
+<body><header><div class="brand"><span class="logo" aria-hidden="true">↗</span>Trust Me Once</div><span class="meta"><span class="dot">●</span> Recorded API 33 evidence · November 11, 2026</span><button id="full">Full screen</button></header>
+<main><nav class="bar" id="cases" aria-label="Demo cases"></nav><div class="workspace" id="workspace">
+<section class="bench" id="pixelBench" aria-label="Interactive Android phone"><div class="device-meta"><b>GOOGLE PIXEL</b><span>Pixel 2 run · API 33</span></div>
+<div class="orbit" id="orbit" tabindex="0" role="group" aria-label="Rotate Pixel with arrow keys, Home for front view"><div class="handset" id="handset"><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-8px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-6px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-4px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-2px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(0px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(2px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(4px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(6px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(8px)"></div><div class="rear" aria-hidden="true"><div class="camera-bar"><div class="camera-glass"><i class="lens"></i><i class="lens"></i><i class="lens"></i><i class="flash"></i></div></div><span class="pixel-mark">G</span></div><div class="phone" id="frontFace"><div class="display" id="phoneDisplay"><div class="status"><span>Android</span><i></i><span>▴ ▮</span></div><div class="appbar" id="bankBar"><span>▤</span> BankDemo</div>
+<div class="appBody" id="bankBody"><div class="account"><b>A-1001</b><span id="session"></span></div><div class="money"><small>Simulated balance</small><strong class="value" id="balance"></strong></div>
+<div class="operation" id="operation"><small id="phase"></small><h2 id="screenTitle"></h2><p id="screenCopy"></p></div><button class="action" id="tap"></button></div><div class="gesture"></div>
+<div id="home" class="phoneScene homeView" hidden><div class="homeStatus"><span>Android</span><span>▴ ▮</span></div>
+<div class="lockGlyph" aria-label="Locked"><i></i></div><div class="homeClock" aria-hidden="true">10:08</div><div class="homeDate">Wednesday, November 11</div>
+<button id="notification" class="notice" aria-label="Open the illustrated transfer notification"><small><b>↗</b>Shared link · now</small><strong>Transfer request</strong><span>View a $5,000 request in BankDemo.</span><em>Open link →</em></button>
+<div class="homeFooter">Lock screen illustration</div></div>
+<div id="resolver" class="phoneScene resolverView" hidden><div class="resolveMark">▤</div><small>ANDROID APP LINKS</small><strong>Opening BankDemo</strong><p>Website association verified</p><button id="openApp">Open BankDemo →</button></div></div></div>
+</div></div><div class="orbit-tools" id="phoneTools"><button id="showBack">Show back</button><button id="showFront">Face front</button></div><p class="orbit-hint">Drag the phone to rotate</p><div class="phone-label">Interactive reconstruction · archived run</div>
+<section id="inside" hidden aria-label="Illustrated first-person journey inside the Pixel">
+<div class="flightTop"><span>Inside the Pixel</span><small>Interactive OS cutaway</small></div>
+<div class="chassis"><div class="board" id="chipMap"><span class="soc">PIXEL · SOFTWARE LAYERS</span><div class="zone"><b class="zoneLabel">Android OS / routing</b><div class="matrix"><button class="chip"><span >Web link</span><small>HTTPS host</small></button><button class="chip"><span >App identity</span><small>Digital Asset Links</small></button><button class="chip"><span >Domain state</span><small>Verified host</small></button><button class="chip"><span >Resolver</span><small>Deliver to app</small></button></div></div><div class="zone app"><b class="zoneLabel">BankDemo / authorization</b><div class="matrix"><button class="chip"><span >User session</span><small>Signed out</small></button><button class="chip"><span id="outChip">Transfer decision</span><small>App outcome</small></button></div></div><svg id="paths" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg></div></div><div class="flightHUD"><div class="eyebrow" id="systemName"></div><h2 id="flightTitle"></h2><p id="flightSub"></p><button id="flightNext">Continue →</button></div></section></section>
+<section class="context" aria-live="polite"><div class="eyebrow" id="index"></div><h1 id="heading"></h1><p class="lead" id="explain"></p><div class="contextGrid" id="reviewGrid"><div class="map"><h2 id="mapTitle"></h2><div id="diagram"></div><div class="fork" aria-label="Possible app outcomes"><span id="deny">Stop transfer</span><span id="allow">Move funds</span></div></div>
+</div>
+<aside id="measured" hidden><small id="proofLabel"></small><code id="proofLine"></code></aside><div class="meter" id="meter" aria-hidden="true"></div><div class="controls"><button id="prev" aria-label="Previous step">← Back</button><button id="next" class="primary">Next →</button><button id="play">▶ Play</button><button id="reset">Restart case</button></div></section><section class="archive" id="archivePanel" hidden aria-label="Archived test evidence"><div class="eyebrow" id="captureLabel"></div><button id="capture" title="Enlarge original emulator screenshot"><img id="preview" alt=""></button><p id="captureText"></p><small id="captureId"></small></section></div>
+<div class="foot"><span>Arrow keys to step · Space to play or pause</span><a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/43107646565" target="_blank" rel="noopener">Run 43107646565 ↗</a></div></main>
+<dialog id="ending" aria-labelledby="endHeading"><div class="endLayout">
+<div class="endPixel"><div class="endDisplay"><div class="endPower"><div class="symbol" aria-hidden="true">⏻</div><h2 id="endHeading">Power off</h2>
+<label class="track"><span>Swipe right to power off</span><input id="shutdown" type="range" min="0" max="100" step="1" value="0" aria-label="Swipe right to power off the demo Pixel" aria-describedby="keyPower"></label>
+<small id="keyPower" style="display:block;margin-top:12px;font-size:10px">Keyboard · press End</small></div></div></div>
+<div class="endTitle" id="nfcTitle" aria-hidden="true"><small>Next · Isha Dave</small><h2>Physical NFC delivery</h2><p>One phone. Two ways to deliver the same link.</p></div>
+<button class="endExit" id="endExit">Back to receipt</button></div></dialog>
+<dialog id="modal"><h2 id="captureName"></h2><img id="photo" alt="Archived BankDemo emulator screenshot"><form method="dialog"><button>Close capture</button></form></dialog>
+<script>
+const images={
+  "vstart": "../experiments/evidence/closeout-43107646565/ROUTE-verifiedLinks_CI-20261111T220900Z-ROUTE-verifiedLinks_verifiedLinks/initial-ui.png",
+  "vend": "../experiments/evidence/closeout-43107646565/ROUTE-verifiedLinks_CI-20261111T220900Z-ROUTE-verifiedLinks_verifiedLinks/post-action-ui.png",
+  "hstart": "../experiments/evidence/closeout-43107646565/ROUTE-hardenedLinks_CI-20261111T220900Z-ROUTE-hardenedLinks_hardenedLinks/initial-ui.png",
+  "hend": "../experiments/evidence/closeout-43107646565/ROUTE-hardenedLinks_CI-20261111T220900Z-ROUTE-hardenedLinks_hardenedLinks/post-action-ui.png",
+  "tstart": "../experiments/evidence/closeout-43107646565/TAMP-hardenedLinks_CI-20261111T220900Z-TAMP-hardenedLinks_hardenedLinks/initial-ui.png",
+  "tend": "../experiments/evidence/closeout-43107646565/TAMP-hardenedLinks_CI-20261111T220900Z-TAMP-hardenedLinks_hardenedLinks/post-action-ui.png",
+  "bstart": "../experiments/evidence/closeout-43107646565/UAUTH-customScheme_CI-20261111T220900Z-UAUTH-customScheme_customScheme/initial-ui.png",
+  "bend": "../experiments/evidence/closeout-43107646565/UAUTH-customScheme_CI-20261111T220900Z-UAUTH-customScheme_customScheme/post-action-ui.png",
+  "pend": "../experiments/evidence/closeout-43107646565/POS-01_CI-20261111T220708Z-POS-01_hardenedLinks/screenshot.png"
+};
+const cases=[
+ {name:"Verified link",session:"Signed out",amount:5000,start:"vstart",end:"vend",route:true,allowed:true,
+ title:"A transfer request arrives.",summary:"Tap the notification on the Pixel. Follow the link into BankDemo and watch what happens to the signed-out account.",result:"The money moves.",reason:"The app accepted the signed-out request. Its recorded screen shows a $5,000 transfer and a $0 balance."},
+ {name:"Hardened link",session:"Signed out",amount:5000,start:"hstart",end:"hend",route:true,allowed:false,
+ title:"Try the same request again.",summary:"Tap the notification to follow the same link into the hardened build. This time BankDemo checks the user’s session.",result:"The balance holds.",reason:"BankDemo found no signed-in user and blocked the transfer. The simulated account kept its $5,000."},
+ {name:"Baseline",session:"Signed out",amount:5000,start:"bstart",end:"bend",route:false,allowed:true,
+ title:"Start with the baseline.",summary:"This check sends the request directly to BankDemo to observe how the original app handles a signed-out user.",result:"The baseline pays out.",reason:"The original app accepted a $5,000 transfer while signed out. The recorded account balance fell to $0."},
+ {name:"Changed amount",session:"Signed in as Alice",amount:200,start:"tstart",end:"tend",route:false,allowed:false,
+ title:"Someone changed the amount.",summary:"Alice is signed in. The recorded request asks for $200, although the original signed amount was $100.",result:"The app catches the change.",reason:"The amount failed the app’s integrity check. BankDemo rejected the request before any money moved."},
+ {name:"Valid payment",session:"Signed in as Alice",amount:100,start:null,end:"pend",route:false,allowed:true,
+ title:"A legitimate payment.",summary:"Alice is signed in and the $100 amount matches the signed request. This control shows whether ordinary payments still work.",result:"The payment goes through.",reason:"The hardened app accepted the valid $100 transfer. The captured result shows $4,900 remaining."}
+];
+const el=id=>document.getElementById(id);
+const usd=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n);
+let c=0,s=0,timer=null;
+const routeSequence=["lock","notice","enter","identity","association","route","received","session","decision","receipt"];
+const directSequence=["setup","received","decision","receipt"];
+function sequence(k){return k.route?routeSequence:directSequence}
+function currentStep(){return sequence(cases[c])[s]}
+function stop(){clearInterval(timer);timer=null;el("play").textContent="▶ Play"}
+function choose(index){stop();c=index;s=0;render()}
+function move(delta){
+ const last=sequence(cases[c]).length-1;
+ if(delta>0&&s===last){if(c===cases.length-1)return;c++;s=0}
+ else if(delta<0&&s===0){if(c===0)return;c--;s=sequence(cases[c]).length-1}
+ else s+=delta;
+ render();
+}
+function manual(delta){stop();if(delta>0&&c===cases.length-1&&currentStep()==="receipt"){openEnding();return}move(delta)}
+function captureFor(k,step){
+ if(step==="receipt"){
+  return {key:k.end,label:k.allowed?"Transfer completed":"Transfer blocked",
+   caption:k.allowed?"The captured screen shows the transfer and the resulting balance.":"The captured screen shows the app’s rejection."};
+ }
+ if((step==="session"||step==="setup")&&k.start){
+  return {key:k.start,label:k.session==="Signed out"?"Signed-out session":"Signed-in session",
+   caption:k.session==="Signed out"?"BankDemo shows the user signed out.":"BankDemo identifies Alice as the signed-in user."};
+ }
+ return null;
+}
+function describe(k,step){
+ const amount=usd(k.amount);
+ switch(step){
+ case "lock":return ["The Pixel is locked.",k.allowed?"Start with BankDemo signed out. Click Next to bring a transfer notification onto the lock screen.":"Now follow the same illustrated link into the hardened build. Click Next to bring up its notification.","Lock screen","Waiting for a notification","","Show notification"];
+ case "notice":return ["A transfer request arrives.","Tap the notification or click Next to open its link. The lock screen and notification illustrate how a user might encounter the request.","Notification","Transfer request","Open a $5,000 request.","Open link"];
+ case "enter":return ["Follow the tap inside the Pixel.","The illustrated tap hands a web link to Android. Android’s first job is to pick an app. The requested $5,000 has not moved.","Link received","Incoming web link","Routing begins.","Continue"];
+ case "identity":return ["Which app does the website identify?","The domain’s Digital Asset Links statement pairs BankDemo’s package name with its signing certificate. This explains the association established before the tap.","App identity","Website association","Package and signing identity","Inspect device state"];
+ case "association":return ["Which app belongs to this website?","On this emulator, Android already recorded a verified association for adamsoto-cyberfellow.github.io. Both builds passed this same check.","Domain state","Website verified","Observed for both builds.","Continue"];
+ case "session":return ["The request has arrived. Who is signed in?",k.allowed?"BankDemo received the link with no user signed in. Watch what the verified-only build does with that request.":"The same app received the same signed-out request. This build requires an authenticated session to move the money.","App session","Signed out","No active session.","Continue"];
+ case "route":return ["Android hands the link to BankDemo.","Android has a verified association between the website and BankDemo. That association tells Android which app should open the link.","Android App Links","Opening BankDemo","Verified destination","Open BankDemo"];
+ case "setup":return [k.title,k.summary,"Starting state","Transfer request",amount+" requested from the simulated account.","Open request"];
+ case "received":return [k.route?"BankDemo opens.":"BankDemo receives the request.",k.route?"Android has finished choosing the receiver. BankDemo now owns the decision about whether this account can send money.":"This test delivered the request directly to BankDemo to isolate its authorization decision.","Request received","Transfer to A-2001",amount+" requested · "+k.session,"See decision"];
+ case "decision":return [k.allowed?"BankDemo accepts the request.":"BankDemo blocks the request.",k.name==="Changed amount"?"The received amount differs from the signed amount. The integrity check fails.":k.name==="Valid payment"?"The user is signed in and the payment matches the signed request. Both checks pass.":k.allowed?"This build processes the transfer even though the account is signed out.":"The hardened build requires a signed-in session. The current session fails that check.","App decision",k.allowed?"Transfer accepted":"Transfer blocked",k.allowed?"Request accepted for "+amount+".":k.name==="Changed amount"?"Amount integrity check failed.":"A signed-in user is required.","Show balance"];
+ default:return [k.result,k.reason,"Recorded outcome",k.allowed?"Transfer complete":"Transfer blocked",k.allowed?amount+" transferred to A-2001.":"The balance stayed at $5,000.",c===cases.length-1?"Power off Pixel →":"Continue to "+cases[c+1].name];
+ }
+}
+function render(){
+ const k=cases[c],seq=sequence(k),step=seq[s],f=describe(k,step);
+ const started=step==="lock"||step==="notice"||step==="enter",resolving=step==="route",ended=step==="receipt",decided=step==="decision"||ended;
+ const balance=ended&&k.allowed?5000-k.amount:5000;
+ el("phoneDisplay").dataset.view=step;
+ el("home").hidden=!started;el("notification").hidden=step!=="notice"&&step!=="enter";el("resolver").hidden=!resolving;
+ el("bankBar").inert=started||resolving;el("bankBody").inert=started||resolving;
+ const fields={index:k.name+"  /  "+(s+1)+" of "+seq.length,heading:f[0],explain:f[1],phase:f[2],screenTitle:f[3],screenCopy:f[4],tap:f[5],session:k.session,balance:usd(balance),mapTitle:"What happens in this test"};
+ Object.entries(fields).forEach(([id,value])=>el(id).textContent=value);
+ el("deny").className=decided&&!k.allowed?"no":"";el("allow").className=decided&&k.allowed?"yes":"";
+ el("operation").dataset.state=decided?(k.allowed?"allowed":"blocked"):"pending";
+ const steps=[["Request",usd(k.amount)],[k.route?"Android routes link":"Direct delivery","BankDemo"],["App decision",k.allowed?"Accepted":"Blocked"],["Balance",usd(balance)]];
+ const phase=step==="lock"?-1:ended?3:decided?2:step==="session"?2:(resolving||step==="association"||step==="received")?1:0;
+ el("diagram").replaceChildren(...steps.map(([label,value],i)=>{
+  const n=document.createElement("div");n.className="trace "+(i===phase?"on":i<phase?"done":"");
+  const glyph=document.createElement("i"),name=document.createElement("span"),val=document.createElement("em");
+  name.textContent=label;val.textContent=i===2&&step==="session"?"Signed out":i<=phase?value:"";n.append(glyph,name,val);return n;
+ }));
+ el("meter").innerHTML=seq.map((_,i)=>'<i class="'+(i<=s?'filled':'')+'"></i>').join("");
+ Array.from(el("cases").children).forEach((b,i)=>b.setAttribute("aria-pressed",i===c));
+ el("prev").disabled=c===0&&s===0;el("next").textContent=c===cases.length-1&&ended?"Finish demo →":"Next →";
+ showInside(k,step);
+ const routeProof=k.route&&["association","route","received"].includes(step);
+ const actionProof=k.route&&decided;
+ el("measured").hidden=!routeProof&&!actionProof;
+ el("proofLabel").textContent=routeProof?"Recorded App Links preflight · API 33":"Recorded app outcome · API 33";
+ el("proofLine").textContent=routeProof?"verified = true   ·   implicit_bankdemo_routing = true":k.allowed?"ACTION=EXECUTED   ·   $5000 (LOGGED_OUT)":"Blocked: not_authenticated";
+ const evidence=captureFor(k,step);
+ el("archivePanel").hidden=!evidence;
+ el("capture").hidden=!evidence;
+ el("workspace").classList.toggle("withCapture",Boolean(evidence));
+ if(evidence){
+  el("captureLabel").textContent=evidence.label;
+  el("captureText").textContent=evidence.caption;
+  el("preview").src=images[evidence.key];
+  el("preview").alt=k.name+" · "+evidence.label;
+  el("captureId").textContent=k.route?("ROUTE-"+(k.allowed?"verifiedLinks":"hardenedLinks")):({Baseline:"UAUTH-customScheme","Changed amount":"TAMP-hardenedLinks","Valid payment":"POS-01"})[k.name];
+ }
+ const card=el("operation");card.classList.remove("arrive");void card.offsetWidth;card.classList.add("arrive");
+ if(c===cases.length-1&&ended)stop();
+}
+el("notification").onclick=()=>manual(1);
+el("openApp").onclick=()=>manual(1);
+function togglePlay(){if(c===cases.length-1&&currentStep()==="receipt"){openEnding();return}if(timer){stop();return}timer=setInterval(()=>move(1),6500);el("play").textContent="Ⅱ Pause";}
+cases.forEach((k,i)=>{let b=document.createElement("button");b.textContent=k.name;b.onclick=()=>choose(i);el("cases").append(b)});
+el("tap").onclick=()=>manual(1);
+el("next").onclick=()=>manual(1);el("prev").onclick=()=>manual(-1);el("reset").onclick=()=>choose(c);el("play").onclick=togglePlay;
+el("capture").onclick=()=>{stop();const k=cases[c],evidence=captureFor(k,currentStep());if(!evidence)return;el("photo").src=images[evidence.key];el("captureName").textContent=k.name+" · "+evidence.label;el("modal").showModal()};
+function openEnding(){
+ stop();
+ if(el("ending").open)return;
+ el("ending").classList.remove("off");
+ el("shutdown").disabled=false;
+ el("shutdown").value=0;
+ el("nfcTitle").setAttribute("aria-hidden","true");
+ el("ending").setAttribute("aria-labelledby","endHeading");
+ el("ending").showModal();
+ el("shutdown").focus();
+}
+function finishSwipe(){
+ if(Number(el("shutdown").value)<96||el("shutdown").disabled)return;
+ el("shutdown").value=100;
+ el("ending").classList.add("off");
+ el("nfcTitle").setAttribute("aria-hidden","false");
+ el("ending").setAttribute("aria-labelledby","nfcTitle");
+ el("shutdown").disabled=true;
+ el("endExit").focus({preventScroll:true});
+}
+el("shutdown").addEventListener("input",finishSwipe);
+el("shutdown").addEventListener("pointerup",()=>{if(!el("shutdown").disabled)el("shutdown").value=0});
+el("endExit").onclick=()=>el("ending").close();
+el("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.addEventListener("fullscreenchange",()=>el("full").textContent=document.fullscreenElement?"Exit full screen":"Full screen");
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+document.addEventListener("keydown",e=>{if(el("modal").open||el("ending").open||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();manual(e.key==="ArrowRight"?1:-1)}
+ else if(e.code==="Space"&&!(e.target.closest("button,a"))){e.preventDefault();togglePlay()}});
+// Rotation is presentation state and never advances the archived run.
+const orbit=el("orbit"), handset=el("handset");
+let yaw=0, pitch=0, drag=null;
+function orient(){
+ handset.style.setProperty("--pitch",pitch+"deg");
+ handset.style.setProperty("--yaw",yaw+"deg");
+ const frontFacing=Math.cos(yaw*Math.PI/180)*Math.cos(pitch*Math.PI/180)>0.06;
+ el("frontFace").inert=!frontFacing;
+}
+function face(angle){
+ stop();
+ orbit.classList.add("snap");
+ // Return from any number of spins using the shortest turn.
+ yaw+=((angle-yaw)%360+540)%360-180;
+ pitch+=((0-pitch)%360+540)%360-180;
+ orient();
+}
+el("showBack").onclick=()=>face(180);
+el("showFront").onclick=()=>face(0);
+orbit.addEventListener("pointerdown",e=>{
+ if(!e.isPrimary||e.button!==0||e.target.closest("button"))return;
+ stop();orbit.classList.remove("snap");orbit.classList.add("dragging");
+ drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch};
+ orbit.setPointerCapture(e.pointerId);
+});
+orbit.addEventListener("pointermove",e=>{
+ if(!drag||e.pointerId!==drag.pointer)return;
+ yaw=drag.yaw+(e.clientX-drag.x)*.7;
+ pitch=drag.pitch-(e.clientY-drag.y)*.55;
+ orient();
+});
+function release(e){
+ if(!drag||e.pointerId!==drag.pointer)return;
+ drag=null;orbit.classList.remove("dragging");
+}
+["pointerup","pointercancel","lostpointercapture"].forEach(type=>orbit.addEventListener(type,release));
+orbit.addEventListener("keydown",e=>{
+ if(e.target!==orbit||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home"].includes(e.key))return;
+ e.preventDefault();e.stopPropagation();stop();
+ if(e.key==="Home"){face(0);return}
+ orbit.classList.remove("snap");
+ if(e.key==="ArrowLeft")yaw-=15;
+ if(e.key==="ArrowRight")yaw+=15;
+ if(e.key==="ArrowUp")pitch+=15;
+ if(e.key==="ArrowDown")pitch-=15;
+ orient();
+});
+
+// Replay the verified domain state retained in app-links/status.json.
+const preflight={
+ host:"adamsoto-cyberfellow.github.io",
+ flavors:{
+  verifiedLinks:{verified:true,implicit_bankdemo_routing:true},
+  hardenedLinks:{verified:true,implicit_bankdemo_routing:true}
+ }
+};
+const checkpoints=["enter","identity","association","route","session","decision"];
+function routeRecord(k){
+ const domain=new URL("https://adamsoto-cyberfellow.github.io").hostname;
+ const result=preflight.flavors[k.allowed?"verifiedLinks":"hardenedLinks"];
+ return {domain,associated:domain===preflight.host&&result.verified,delivered:result.implicit_bankdemo_routing};
+}
+function inspectLayer(step,k){
+ const record=routeRecord(k);
+ const layers={
+  enter:["Incoming link","Android reads the hostname",record.domain,"Inspect association"],
+  identity:["App identity","Website ↔ installed app","assetlinks.json → com.group6.bankdemo + signing certificate","Read device state"],
+  association:["Domain state","Android recognizes this host",record.associated?"Device state = verified":"Device state unavailable","Route to app"],
+  route:["App Links resolver","Android selects the receiver",record.delivered?"Implicit receiver = BankDemo":"Receiver unavailable","Open BankDemo"],
+  session:["BankDemo session","Who is signed in?","User session = signed out","Follow decision"],
+  decision:["Transfer authorization",k.allowed?"Request reaches the account":"Request stops at the app",k.allowed?"Recorded transfer = executed":"Rejection = not_authenticated","Return to balance"]
+ };
+ return layers[step];
+}
+let lastMap="";
+function showInside(k,step){
+ const active=k.route&&checkpoints.includes(step),bench=el("pixelBench"),panel=el("inside");
+ panel.hidden=!active;el("orbit").inert=active;el("phoneTools").inert=active;
+ bench.classList.toggle("diving",active&&step==="enter");
+ if(!active){lastMap="";return}
+ const index=checkpoints.indexOf(step),key=k.name+"/"+step;
+ if(key===lastMap)return;
+ lastMap=key;
+ const [area,title,value,action]=inspectLayer(step,k);
+ el("systemName").textContent=(index<4?"Android OS":"BankDemo")+"  /  "+area;
+ el("flightTitle").textContent=title;el("flightSub").textContent=value;el("flightNext").textContent=action+" →";
+ panel.dataset.area=index<4?"os":"app";
+ const controls=Array.from(el("chipMap").querySelectorAll("button"));
+ controls.forEach((node,i)=>{
+  node.dataset.state=i===index?"current":i<index?"visited":"waiting";
+  node.setAttribute("aria-current",i===index?"step":"false");
+ });
+ el("outChip").textContent=k.allowed?"Transfer executed":"Transfer blocked";
+ el("outChip").dataset.reveal=step==="decision";
+ layoutConnections();
+ const wires=Array.from(el("paths").children);
+ wires.forEach((wire,i)=>{
+  wire.classList.toggle("lit",i<=index);
+  wire.classList.remove("signal");
+  if(i===index){void wire.getBoundingClientRect();wire.classList.add("signal")}
+ });
+}
+Array.from(el("chipMap").querySelectorAll("button")).forEach((node,i)=>{
+ node.onclick=()=>{stop();s=sequence(cases[c]).indexOf(checkpoints[i]);render()};
+});
+function layoutConnections(){
+ const board=el("chipMap"),bounds=board.getBoundingClientRect();
+ if(!bounds.width||!bounds.height)return;
+ const nodes=Array.from(board.querySelectorAll("button")).map(node=>node.getBoundingClientRect());
+ function anchor(rect,side){return [rect.left-bounds.left+rect.width/2+(side==="left"?-rect.width/2:side==="right"?rect.width/2:0),rect.top-bounds.top+rect.height/2+(side==="top"?-rect.height/2:side==="bottom"?rect.height/2:0)]}
+ Array.from(el("paths").children).forEach((path,i)=>{
+  const [x,y]=anchor(nodes[i],i===0||i%2===0?"top":"left");
+  if(i===0){path.setAttribute("d",`M ${x} ${y-12} V ${y}`);return}
+  const [px,py]=anchor(nodes[i-1],i%2===0?"bottom":"right");
+  const mid=(py+y)/2;
+  path.setAttribute("d",i%2===0?`M ${px} ${py} V ${mid} H ${x} V ${y}`:`M ${px} ${py} L ${x} ${y}`);
+ });
+}
+new ResizeObserver(layoutConnections).observe(el("chipMap"));
+el("flightNext").onclick=()=>manual(1);
+render();
+</script></body></html>
