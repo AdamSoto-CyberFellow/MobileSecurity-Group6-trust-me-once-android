@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep-link results matrix</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; background: #fff; margin: 0; padding: 32px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+  .sub { font-size: 13px; color: #5f5e5a; margin: 0 0 20px; }
+  table { border-collapse: separate; border-spacing: 6px; width: 100%; }
+  th { font-size: 13px; font-weight: 600; color: #1a1a1a; padding: 6px; text-align: center; vertical-align: bottom; }
+  th.row { text-align: left; width: 170px; }
+  td { height: 46px; border-radius: 5px; text-align: center; font-size: 13px; font-weight: 600; }
+  td .note { display: block; font-size: 10px; font-weight: 500; }
+  .rowlabel { font-size: 13px; font-weight: 600; color: #1a1a1a; text-align: left; }
+  .rowlabel span { display: block; font-size: 12px; font-weight: 400; color: #5f5e5a; }
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 18px 0 10px; font-size: 12px; color: #5f5e5a; align-items: center; }
+  .legend .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+  .foot { font-size: 11px; color: #777; margin-top: 10px; line-height: 1.5; }
+  .edit { font-size: 11px; color: #888; margin-top: 18px; border-top: 1px solid #eee; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="fig-title">Deep-link security outcomes across four BankDemo configurations</h1>
+  <p class="sub" id="fig-sub">Five attack vectors tested on Android 13 (API 33). Each cell is the observed security outcome.</p>
+  <div id="matrix"></div>
+  <div class="legend" id="legend"></div>
+  <p class="foot" id="fig-foot"></p>
+  <div class="edit">
+    <strong>How to change a cell (e.g. the flagged one):</strong>
+    <ol style="margin:6px 0 0; padding-left:18px;">
+      <li>Open this file in a text editor (right-click &rarr; Open with &rarr; Notepad / VS Code).</li>
+      <li>Scroll to the <code>// ---- EDIT HERE ----</code> section and find the flagged line:<br>
+        <code>{ status: "flagged", note: "to confirm" },</code></li>
+      <li>Replace it with the agreed outcome, e.g. <code>{ status: "resistant" },</code> or <code>{ status: "notrun" },</code></li>
+      <li>Allowed values (lowercase, in quotes): <code>vulnerable</code>, <code>resistant</code>, <code>excluded</code>, <code>notrun</code>, <code>flagged</code>.</li>
+      <li>Save the file, then reload it in a browser to see the change. Screenshot for the slides.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+  // ---- EDIT HERE -----------------------------------------------------------
+  // Title, subtitle and footnote:
+  const TITLE = "Deep-link security outcomes across four BankDemo configurations";
+  const SUBTITLE = "Five attack vectors tested on Android 13 (API 33). Each cell is the observed security outcome.";
+  const FOOTNOTE = "Tested on an Android 13 emulator. NFC was tested on a real phone instead. 'Excluded' means the test did not apply to this app, not that it failed.";
+
+  const COLUMNS = ["custom scheme", "unverified HTTPS", "verified links", "hardened links"];
+
+  // One row per attack vector. Each cell: { status, note? }
+  // status options: vulnerable | resistant | excluded | notrun | flagged
+  const DATA = [
+    { label: "Competing-handler", sub: "routing", cells: [
+      { status: "vulnerable" },
+      { status: "flagged", note: "to confirm" },   // <-- the cell the team may change
+      { status: "resistant" },
+      { status: "resistant" },
+    ]},
+    { label: "Unauthenticated", sub: "access", cells: [
+      { status: "vulnerable" }, { status: "vulnerable" }, { status: "vulnerable" }, { status: "resistant" },
+    ]},
+    { label: "Parameter", sub: "tampering", cells: [
+      { status: "vulnerable" }, { status: "vulnerable" }, { status: "vulnerable" }, { status: "resistant" },
+    ]},
+    { label: "Intent", sub: "redirection", cells: [
+      { status: "excluded" }, { status: "excluded" }, { status: "excluded" }, { status: "excluded" },
+    ]},
+    { label: "Physical NFC", sub: "delivery", cells: [
+      { status: "notrun" }, { status: "notrun" },
+      { status: "vulnerable", note: "1 build only" },
+      { status: "notrun" },
+    ]},
+  ];
+  // ---- END EDIT ------------------------------------------------------------
+
+  const STYLES = {
+    vulnerable: { bg: "#F7C1C1", fg: "#791F1F", label: "Vulnerable" },
+    resistant:  { bg: "#9FE1CB", fg: "#085041", label: "Resistant" },
+    excluded:   { bg: "#D3D1C7", fg: "#2C2C2A", label: "Excluded" },
+    notrun:     { bg: "#F7F7F4", fg: "#5F5E5A", label: "Not run", border: "#DADAD2" },
+    flagged:    { bg: "#FAC775", fg: "#633806", label: "Flagged" },
+  };
+
+  document.getElementById("fig-title").textContent = TITLE;
+  document.getElementById("fig-sub").textContent = SUBTITLE;
+  document.getElementById("fig-foot").textContent = FOOTNOTE;
+  document.title = TITLE;
+
+  let html = "<table><thead><tr><th class='row'></th>";
+  COLUMNS.forEach(c => html += "<th>" + c + "</th>");
+  html += "</tr></thead><tbody>";
+  DATA.forEach(row => {
+    html += "<tr><td class='rowlabel'>" + row.label + "<span>" + row.sub + "</span></td>";
+    row.cells.forEach(cell => {
+      const s = STYLES[cell.status] || STYLES.notrun;
+      const border = s.border ? ";border:1px solid " + s.border : "";
+      const note = cell.note ? "<span class='note'>" + cell.note + "</span>" : "";
+      html += "<td style='background:" + s.bg + ";color:" + s.fg + border + "'>" + s.label + note + "</td>";
+    });
+    html += "</tr>";
+  });
+  html += "</tbody></table>";
+  document.getElementById("matrix").innerHTML = html;
+
+  const used = ["vulnerable","resistant","excluded","notrun","flagged"];
+  let leg = "";
+  used.forEach(k => {
+    const s = STYLES[k];
+    const br = s.border ? ";border:1px solid " + s.border : "";
+    const extra = k === "flagged" ? " — team to confirm" : "";
+    leg += "<span><span class='sw' style='background:" + s.bg + br + "'></span>" + s.label + extra + "</span>";
+  });
+  document.getElementById("legend").innerHTML = leg;
+</script>
+</body>
+</html>
