@@ -59,10 +59,46 @@
 #inside{animation:enterPixel .65s cubic-bezier(.2,.62,.23,1) both}@keyframes enterPixel{from{clip-path:inset(28% 32% 23% round 22px);opacity:.2}to{clip-path:inset(0 round 15px);opacity:1}}@media(prefers-reduced-motion:reduce){#inside{animation:none}}
 #inside[hidden],#measured[hidden]{display:none}.flightTop{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:650}.flightTop small{color:#abc9bd;font-size:.64rem}
 #flightCanvas{display:block;width:100%;min-height:0;height:0;flex:1}.flightHUD{padding:14px 18px 18px;border-top:1px solid #395457;background:#14272a}.flightHUD h2{font:600 clamp(1.2rem,2vw,1.9rem)/1.1 system-ui;margin:6px 0}.flightHUD p{color:#c2d4c7;font-size:.87rem;margin:6px 0 10px}.flightHUD button{background:var(--mint);color:#18372b;border:0;font-weight:650}#measured{background:#192326;border-left:3px solid #7db79f;padding:7px 10px;margin-top:8px}#measured small,#measured code{display:block;font-size:.69rem;overflow-wrap:anywhere}#measured small{color:#a9c6b8}#measured code{color:#e0f4df;margin-top:3px}
+/* Pixel cutaway: the numbered contacts share a board, with an explicit boundary between layers. */
+.bench{overflow:hidden}
+#inside{animation:none;background:linear-gradient(135deg,#172a2c,#0b191f 76%);padding:10px}
+.flightTop{padding:2px 5px 8px;font-size:.85rem}
+.flightTop small{font-size:.61rem}
+.chassis{position:relative;flex:1;min-height:0;align-self:center;width:min(100%,375px);padding:14px 13px 11px;border:2px solid #808c80;border-radius:26px;background:repeating-linear-gradient(90deg,transparent 0 15px,#54796a12 16px),repeating-linear-gradient(0deg,transparent 0 15px,#54796a12 16px),#0c2027;box-shadow:inset 0 0 0 4px #25393a,0 4px 12px #041014}
+.chassis:before{content:"";position:absolute;top:4px;left:46%;width:8%;height:3px;background:#657771;border-radius:5px}
+.board{display:grid;grid-template-rows:25px minmax(130px,2fr) minmax(64px,.96fr);gap:5px;height:100%;position:relative;isolation:isolate}
+.soc{align-self:center;font:600 10px var(--mono);color:#aacbc2;letter-spacing:.09em;padding-left:4px}
+.zone{border:1px solid #58857e66;border-radius:8px;background:#10353680;padding:5px 7px;display:flex;flex-direction:column;min-width:0;position:relative}
+.zone.app{background:#433a2450;border-color:#baa7706b}
+.zoneLabel{font:600 clamp(8px,.7vw,10px) var(--mono);color:#8ee2ce;text-transform:uppercase;letter-spacing:.1em}
+.app .zoneLabel{color:#ffd696}
+.matrix{display:grid;position:relative;flex:1;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px 14px;align-items:center;padding:6px 0}
+.app .matrix{grid-template-rows:1fr}
+.chip{background:#13292d;color:#9cb6b3;line-height:1.15;position:relative;text-align:left;padding:6px 7px;border:1px solid #476763;border-radius:5px;min-height:32px;font-size:clamp(11px,.9vw,14px);font-weight:650;box-shadow:0 2px 0 #071517;z-index:2}
+.chip small{display:block;font:9px var(--mono);color:#a9b9ac;margin-top:2px}
+.chip[data-state="visited"]{color:#c8e9df;border-color:#689082}
+.chip[data-state="current"]{background:#19473d;border-color:#96fac9;color:#e7fff2;box-shadow:0 0 13px #9fffc539}
+.app .chip[data-state="current"]{background:#4b3e2b;color:#fff0ce;border-color:#ffc985}
+#outChip[data-reveal=false]{font-size:0}#outChip[data-reveal=false]:after{content:"Transfer decision";font-size:clamp(11px,.9vw,14px)}
+#paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+#paths path{fill:none;stroke:#395958;stroke-width:2;vector-effect:non-scaling-stroke}
+#paths path.lit{stroke:#91dcb8}
+#paths path.signal{stroke:#d5ffe6;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:0;animation:runTrace 1.5s ease-out}
+.flightHUD{padding:10px 7px 0;margin-top:10px;background:transparent}
+.flightHUD h2{font-size:clamp(1.05rem,1.7vw,1.4rem);margin:4px 0}
+.flightHUD p{overflow-wrap:anywhere;font:clamp(.63rem,.9vw,.78rem) var(--mono);color:#c9eac8;margin:5px 0 8px}
+.flightHUD button{padding:6px 10px;font-size:.8rem}
+.diving .orbit{transform-origin:50% 43%;animation:tapDive 4.8s cubic-bezier(.42,0,.2,1) both}
+.diving #inside{animation:cutawayDive 4.8s ease-in-out both}
+.diving #paths .signal{animation-delay:2.8s;animation-fill-mode:both}
+@keyframes tapDive{0%,15%{transform:scale(1)}65%{transform:scale(2.7)}100%{transform:scale(5.5)}}
+@keyframes cutawayDive{0%,22%{opacity:0;clip-path:inset(40% 36% 46% round 15px)}40%{opacity:.45}72%,100%{opacity:1;clip-path:inset(0 round 15px)}}
+@keyframes runTrace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.diving #inside,.diving .orbit,#paths path.signal{animation:none}}
 </style></head>
 <body><header><div class="brand"><span class="logo" aria-hidden="true">↗</span>Trust Me Once</div><span class="meta"><span class="dot">●</span> Recorded API 33 evidence · November 11, 2026</span><button id="full">Full screen</button></header>
 <main><nav class="bar" id="cases" aria-label="Demo cases"></nav><div class="workspace">
-<section class="bench" aria-label="Interactive Android phone"><div class="device-meta"><b>GOOGLE PIXEL</b><span>Pixel 2 run · API 33</span></div>
+<section class="bench" id="pixelBench" aria-label="Interactive Android phone"><div class="device-meta"><b>GOOGLE PIXEL</b><span>Pixel 2 run · API 33</span></div>
 <div class="orbit" id="orbit" tabindex="0" role="group" aria-label="Rotate Pixel with arrow keys, Home for front view"><div class="handset" id="handset"><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-8px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-6px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-4px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(-2px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(0px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(2px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(4px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(6px)"></div><div class="rim-slice" aria-hidden="true" style="transform:translateZ(8px)"></div><div class="rear" aria-hidden="true"><div class="camera-bar"><div class="camera-glass"><i class="lens"></i><i class="lens"></i><i class="lens"></i><i class="flash"></i></div></div><span class="pixel-mark">G</span></div><div class="phone" id="frontFace"><div class="display" id="phoneDisplay"><div class="status"><span>Android</span><i></i><span>▴ ▮</span></div><div class="appbar" id="bankBar"><span>▤</span> BankDemo</div>
 <div class="appBody" id="bankBody"><div class="account"><b>A-1001</b><span id="session"></span></div><div class="money"><small>Simulated balance</small><strong class="value" id="balance"></strong></div>
 <div class="operation" id="operation"><small id="phase"></small><h2 id="screenTitle"></h2><p id="screenCopy"></p></div><button class="action" id="tap"></button></div><div class="gesture"></div>
@@ -73,8 +109,8 @@
 <div id="resolver" class="phoneScene resolverView" hidden><div class="resolveMark">▤</div><small>ANDROID APP LINKS</small><strong>Opening BankDemo</strong><p>Website association verified</p><button id="openApp">Open BankDemo →</button></div></div></div>
 </div></div><div class="orbit-tools" id="phoneTools"><button id="showBack">Show back</button><button id="showFront">Face front</button></div><p class="orbit-hint">Drag the phone to rotate</p><div class="phone-label">Interactive reconstruction · archived run</div>
 <section id="inside" hidden aria-label="Illustrated first-person journey inside the Pixel">
-<div class="flightTop"><span>Inside the Pixel</span><small>Illustrated decision path</small></div>
-<canvas id="flightCanvas" aria-hidden="true"></canvas><div class="flightHUD"><div class="eyebrow" id="systemName"></div><h2 id="flightTitle"></h2><p id="flightSub"></p><button id="flightNext">Continue →</button></div></section></section>
+<div class="flightTop"><span>Inside the Pixel</span><small>Interactive OS cutaway</small></div>
+<div class="chassis"><div class="board" id="chipMap"><span class="soc">PIXEL · SOFTWARE LAYERS</span><div class="zone"><b class="zoneLabel">Android OS / routing</b><div class="matrix"><button class="chip"><span >Web link</span><small>HTTPS host</small></button><button class="chip"><span >App identity</span><small>Digital Asset Links</small></button><button class="chip"><span >Domain state</span><small>Verified host</small></button><button class="chip"><span >Resolver</span><small>Deliver to app</small></button></div></div><div class="zone app"><b class="zoneLabel">BankDemo / authorization</b><div class="matrix"><button class="chip"><span >User session</span><small>Signed out</small></button><button class="chip"><span id="outChip">Transfer decision</span><small>App outcome</small></button></div></div><svg id="paths" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg></div></div><div class="flightHUD"><div class="eyebrow" id="systemName"></div><h2 id="flightTitle"></h2><p id="flightSub"></p><button id="flightNext">Continue →</button></div></section></section>
 <section class="context" aria-live="polite"><div class="eyebrow" id="index"></div><h1 id="heading"></h1><p class="lead" id="explain"></p><div class="contextGrid"><div class="map"><h2 id="mapTitle"></h2><div id="diagram"></div><div class="fork" aria-label="Possible app outcomes"><span id="deny">Stop transfer</span><span id="allow">Move funds</span></div></div>
 <section class="archive" aria-label="Archived test evidence"><div class="eyebrow" id="captureLabel"></div><button id="capture" title="Enlarge original emulator screenshot"><img id="preview" alt=""><span>Enlarge ↗</span></button><p id="captureText"></p><small id="captureId"></small></section></div>
 <aside id="measured" hidden><small id="proofLabel"></small><code id="proofLine"></code></aside><div class="meter" id="meter" aria-hidden="true"></div><div class="controls"><button id="prev" aria-label="Previous step">← Back</button><button id="next" class="primary">Next →</button><button id="play">▶ Play</button><button id="reset">Restart case</button></div></section></div>
@@ -107,7 +143,7 @@ const cases=[
 const el=id=>document.getElementById(id);
 const usd=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n);
 let c=0,s=0,timer=null;
-const routeSequence=["lock","notice","enter","association","route","received","session","decision","receipt"];
+const routeSequence=["lock","notice","enter","identity","association","route","received","session","decision","receipt"];
 const directSequence=["setup","received","decision","receipt"];
 function sequence(k){return k.route?routeSequence:directSequence}
 function currentStep(){return sequence(cases[c])[s]}
@@ -133,6 +169,7 @@ function describe(k,step){
  case "lock":return ["The Pixel is locked.",k.allowed?"Start with BankDemo signed out. Click Next to bring a transfer notification onto the lock screen.":"Now follow the same illustrated link into the hardened build. Click Next to bring up its notification.","Lock screen","Waiting for a notification","","Show notification"];
  case "notice":return ["A transfer request arrives.","Tap the notification or click Next to open its link. The lock screen and notification illustrate how a user might encounter the request.","Notification","Transfer request","Open a $5,000 request.","Open link"];
  case "enter":return ["Follow the tap inside the Pixel.","The illustrated tap hands a web link to Android. Android’s first job is to pick an app. The requested $5,000 has not moved.","Link received","Incoming web link","Routing begins.","Continue"];
+ case "identity":return ["Which app does the website identify?","The domain’s Digital Asset Links statement pairs BankDemo’s package name with its signing certificate. This explains the association established before the tap.","App identity","Website association","Package and signing identity","Inspect device state"];
  case "association":return ["Which app belongs to this website?","On this emulator, Android already recorded a verified association for adamsoto-cyberfellow.github.io. Both builds passed this same check.","Domain state","Website verified","Observed for both builds.","Continue"];
  case "session":return ["The request has arrived. Who is signed in?",k.allowed?"BankDemo received the link with no user signed in. Watch what the verified-only build does with that request.":"The same app received the same signed-out request. This build requires an authenticated session to move the money.","App session","Signed out","No active session.","Continue"];
  case "route":return ["Android hands the link to BankDemo.","Android has a verified association between the website and BankDemo. That association tells Android which app should open the link.","Android App Links","Opening BankDemo","Verified destination","Open BankDemo"];
@@ -144,10 +181,10 @@ function describe(k,step){
 }
 function render(){
  const k=cases[c],seq=sequence(k),step=seq[s],f=describe(k,step);
- const started=step==="lock"||step==="notice",resolving=step==="route",ended=step==="receipt",decided=step==="decision"||ended;
+ const started=step==="lock"||step==="notice"||step==="enter",resolving=step==="route",ended=step==="receipt",decided=step==="decision"||ended;
  const balance=ended&&k.allowed?5000-k.amount:5000;
  el("phoneDisplay").dataset.view=step;
- el("home").hidden=!started;el("notification").hidden=step!=="notice";el("resolver").hidden=!resolving;
+ el("home").hidden=!started;el("notification").hidden=step!=="notice"&&step!=="enter";el("resolver").hidden=!resolving;
  el("bankBar").inert=started||resolving;el("bankBody").inert=started||resolving;
  const fields={index:k.name+"  /  "+(s+1)+" of "+seq.length,heading:f[0],explain:f[1],phase:f[2],screenTitle:f[3],screenCopy:f[4],tap:f[5],session:k.session,balance:usd(balance),mapTitle:"What happens in this test"};
  Object.entries(fields).forEach(([id,value])=>el(id).textContent=value);
@@ -239,67 +276,77 @@ orbit.addEventListener("keydown",e=>{
  orient();
 });
 
-// Perspective projection of a short, narrated flight through the two trust decisions.
-const insideSteps=["enter","association","route","session","decision"];
-let flightFrame=0;
-let lastFlight="";
-const flightCanvas=el("flightCanvas");
-function flightScene(step,k){
- switch(step){
- case "enter":return ["ANDROID  /  LINK DELIVERY","Which app should open this link?","Incoming web link","Website",0,"#a5eddc"];
- case "association":return ["ANDROID  /  DOMAIN STATE","Recognize the website","Association already verified","Verified host",1,"#a5eddc"];
- case "route":return ["ANDROID  /  RESOLVER","Deliver to BankDemo","Receiver selected","BankDemo",2,"#a5eddc"];
- case "session":return ["BANKDEMO  /  SESSION","Who is signed in?","No active session","Signed out",3,"#ffd79c"];
- default:return k.allowed?["BANKDEMO  /  VERIFIED-ONLY","The request passes","Transfer executes while signed out","Transfer",4,"#ffc38a"]:["BANKDEMO  /  HARDENED","The request stops here","Authentication required","Blocked",4,"#ffc38a"];
+// Replay the verified domain state retained in app-links/status.json.
+const preflight={
+ host:"adamsoto-cyberfellow.github.io",
+ flavors:{
+  verifiedLinks:{verified:true,implicit_bankdemo_routing:true},
+  hardenedLinks:{verified:true,implicit_bankdemo_routing:true}
  }
+};
+const checkpoints=["enter","identity","association","route","session","decision"];
+function routeRecord(k){
+ const domain=new URL("https://adamsoto-cyberfellow.github.io").hostname;
+ const result=preflight.flavors[k.allowed?"verifiedLinks":"hardenedLinks"];
+ return {domain,associated:domain===preflight.host&&result.verified,delivered:result.implicit_bankdemo_routing};
 }
-function paintFlight(progress){
- const canvas=flightCanvas,ctx=canvas.getContext("2d");
- if(!ctx)return;
- const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
- const ratio=Math.min(window.devicePixelRatio||1,2);
- if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)}
- ctx.setTransform(ratio,0,0,ratio,0,0);
- const k=cases[c],step=currentStep(),scene=flightScene(step,k),t=1-Math.pow(1-progress,2.4);
- const blocked=step==="decision"&&!k.allowed,passing=step==="decision"&&k.allowed;
- const distance=scene[4]*2+(passing?3.5:blocked?1.35:1.8)*t;
- const horizon=h*.42,focus=Math.min(w*.82,h*.78),cx=w*(.47+.03*t);
- const project=(x,y,z)=>[cx+x*focus/z,horizon+y*focus/z];
- const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,"#10242a");grad.addColorStop(.54,"#102d31");grad.addColorStop(1,"#071418");ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
- function line(points,color,width=1){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
- for(let i=-7;i<=7;i++){line([project(i*1.2,1.3,.3),project(i*1.2,1.3,28)],"#28504e")}
- for(let i=29;i>0;i--){let z=i-distance%1;if(z>.25)line([project(-9,1.3,z),project(9,1.3,z)],"#244b49")}
- for(let n=8;n>=0;n--){const z=2.1+n*2-distance%2;if(z<.22)continue;
- const opacity=Math.min(.48,.09+1.1/z);line([project(-1.85,1.29,z),project(-1.85,-1.22,z),project(1.85,-1.22,z),project(1.85,1.29,z)],"rgba(141,229,209,"+opacity+")",Math.min(3,5/z))}
- const z=4.5-(passing?3.6:blocked?1.4:1.9)*t;
- const left=project(-1.02,-.68,z),right=project(1.02,.8,z);
- const gw=right[0]-left[0],gh=right[1]-left[1];ctx.save();
- ctx.beginPath();ctx.rect(left[0],left[1],gw,gh);ctx.clip();
- const gap=passing?gw*.51*t:0;
- ctx.fillStyle=blocked?"#523b2f":scene[4]>=3?"#3b453c":"#1a4746";
- ctx.fillRect(left[0]-gap,left[1],gw/2,gh);ctx.fillRect(left[0]+gw/2+gap,left[1],gw/2,gh);
- ctx.restore();ctx.strokeStyle=scene[5];ctx.lineWidth=2;ctx.strokeRect(left[0],left[1],gw,gh);
- if(!passing||t<.8){ctx.fillStyle="#f1f6e9";ctx.textAlign="center";ctx.font="600 "+Math.max(12,Math.min(23,gw*.12))+"px system-ui";ctx.fillText(scene[3],cx,left[1]+gh*.55)}
- if(blocked){ctx.fillStyle="#ffc38a";ctx.fillRect(left[0],left[1]+gh*.7,gw,4)}
+function inspectLayer(step,k){
+ const record=routeRecord(k);
+ const layers={
+  enter:["Incoming link","Android reads the hostname",record.domain,"Inspect association"],
+  identity:["App identity","Website ↔ installed app","assetlinks.json → com.group6.bankdemo + signing certificate","Read device state"],
+  association:["Domain state","Android recognizes this host",record.associated?"Device state = verified":"Device state unavailable","Route to app"],
+  route:["App Links resolver","Android selects the receiver",record.delivered?"Implicit receiver = BankDemo":"Receiver unavailable","Open BankDemo"],
+  session:["BankDemo session","Who is signed in?","User session = signed out","Follow decision"],
+  decision:["Transfer authorization",k.allowed?"Request reaches the account":"Request stops at the app",k.allowed?"Recorded transfer = executed":"Rejection = not_authenticated","Return to balance"]
+ };
+ return layers[step];
 }
+let lastMap="";
 function showInside(k,step){
- const active=k.route&&insideSteps.includes(step);
- el("inside").hidden=!active;
- el("orbit").inert=active;
- el("phoneTools").inert=active;
- if(!active){cancelAnimationFrame(flightFrame);lastFlight="";return}
- const key=k.name+"/"+step;
- if(key===lastFlight)return;
- lastFlight=key;cancelAnimationFrame(flightFrame);
- const [system,title,sub]=flightScene(step,k);
- el("systemName").textContent=system;el("flightTitle").textContent=title;el("flightSub").textContent=sub;
- el("flightNext").textContent=step==="route"?"Enter BankDemo →":step==="decision"?"Return to balance →":"Continue →";
- const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches,begin=performance.now();
- function draw(now){const p=still?1:Math.min(1,(now-begin)/1900);paintFlight(p);if(p<1)flightFrame=requestAnimationFrame(draw)}
- flightFrame=requestAnimationFrame(draw);
+ const active=k.route&&checkpoints.includes(step),bench=el("pixelBench"),panel=el("inside");
+ panel.hidden=!active;el("orbit").inert=active;el("phoneTools").inert=active;
+ bench.classList.toggle("diving",active&&step==="enter");
+ if(!active){lastMap="";return}
+ const index=checkpoints.indexOf(step),key=k.name+"/"+step;
+ if(key===lastMap)return;
+ lastMap=key;
+ const [area,title,value,action]=inspectLayer(step,k);
+ el("systemName").textContent=(index<4?"Android OS":"BankDemo")+"  /  "+area;
+ el("flightTitle").textContent=title;el("flightSub").textContent=value;el("flightNext").textContent=action+" →";
+ panel.dataset.area=index<4?"os":"app";
+ const controls=Array.from(el("chipMap").querySelectorAll("button"));
+ controls.forEach((node,i)=>{
+  node.dataset.state=i===index?"current":i<index?"visited":"waiting";
+  node.setAttribute("aria-current",i===index?"step":"false");
+ });
+ el("outChip").textContent=k.allowed?"Transfer executed":"Transfer blocked";
+ el("outChip").dataset.reveal=step==="decision";
+ layoutConnections();
+ const wires=Array.from(el("paths").children);
+ wires.forEach((wire,i)=>{
+  wire.classList.toggle("lit",i<=index);
+  wire.classList.remove("signal");
+  if(i===index){void wire.getBoundingClientRect();wire.classList.add("signal")}
+ });
 }
+Array.from(el("chipMap").querySelectorAll("button")).forEach((node,i)=>{
+ node.onclick=()=>{stop();s=sequence(cases[c]).indexOf(checkpoints[i]);render()};
+});
+function layoutConnections(){
+ const board=el("chipMap"),bounds=board.getBoundingClientRect();
+ if(!bounds.width||!bounds.height)return;
+ const nodes=Array.from(board.querySelectorAll("button")).map(node=>node.getBoundingClientRect());
+ function anchor(rect,side){return [rect.left-bounds.left+rect.width/2+(side==="left"?-rect.width/2:side==="right"?rect.width/2:0),rect.top-bounds.top+rect.height/2+(side==="top"?-rect.height/2:side==="bottom"?rect.height/2:0)]}
+ Array.from(el("paths").children).forEach((path,i)=>{
+  const [x,y]=anchor(nodes[i],i===0||i%2===0?"top":"left");
+  if(i===0){path.setAttribute("d",`M ${x} ${y-12} V ${y}`);return}
+  const [px,py]=anchor(nodes[i-1],i%2===0?"bottom":"right");
+  const mid=(py+y)/2;
+  path.setAttribute("d",i%2===0?`M ${px} ${py} V ${mid} H ${x} V ${y}`:`M ${px} ${py} L ${x} ${y}`);
+ });
+}
+new ResizeObserver(layoutConnections).observe(el("chipMap"));
 el("flightNext").onclick=()=>manual(1);
-window.addEventListener("resize",()=>{if(lastFlight)paintFlight(1)});
-
 render();
 </script></body></html>
