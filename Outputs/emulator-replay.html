@@ -1,15 +1,22 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trust Me Once · Emulator replay</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Trust Me Once · Android replay</title>
 <style>
-:root{font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#142d38;background:#f4f3ec;--line:#c9d1c9;--ink:#122e39;--green:#096d60}
-*{box-sizing:border-box}body{margin:0}header,footer,.row,.bar,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:13px 4vw;background:var(--ink);color:white;justify-content:space-between}header b{letter-spacing:.04em}header small{color:#bef3df}main{max-width:1500px;margin:auto;padding:18px 4vw}nav{gap:6px;border-bottom:1px solid var(--line);padding-bottom:12px}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:white;border-radius:7px;padding:7px 13px}button[aria-pressed=true],#next{background:var(--ink);color:white}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #d97d21;outline-offset:2px}.bar{margin:19px 0 3px;font:600 .75rem/1.3 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}h1{font:600 clamp(27px,3.2vw,51px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:6px 0}p{margin:6px 0 17px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px}.card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.head{padding:13px 18px}.head small,figcaption{font:600 .73rem/1.5 ui-monospace,monospace;letter-spacing:.035em;color:#46645f}h2{font-size:1.24rem;margin:0}.screen{width:100%;display:block;padding:0;border:0;border-radius:0;overflow:hidden;text-align:left;background:#fff}.screen img{width:100%;height:clamp(130px,24vh,280px);display:block;object-fit:cover;object-position:top}.solo{max-width:720px}.solo .screen img{height:clamp(165px,27vh,320px)}figure{margin:0}figcaption{padding:5px 18px;background:#edf2ed}.result{padding:12px 18px;min-height:74px}.result strong{display:block;font-size:1.35rem}.blocked{color:#096657}.executed{color:#96492d}.pairs{padding:17px;background:#edf3ef;min-height:170px;display:grid;align-content:center;gap:6px}.pairs strong{font:600 clamp(19px,2.1vw,31px) Georgia,serif}.pairs code{font-size:.8rem;overflow-wrap:anywhere}.progress{height:4px;background:#d5dcd4;margin:17px 0 10px}.fill{height:100%;background:var(--green);transition:width .3s}.row{justify-content:space-between}.controls{display:flex;gap:7px}footer{font-size:.8rem;color:#53645f;justify-content:space-between;margin-top:12px}a{color:var(--green)}dialog{border:0;border-radius:10px;padding:9px;max-width:96vw}dialog img{display:block;max-width:90vw;max-height:78vh;margin:auto}dialog button{margin:5px}dialog::backdrop{background:#102d38ce}@media(max-width:650px){.cards{grid-template-columns:1fr}.screen img{height:155px}main{padding:12px}header{padding:8px 12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-<header><b>Trust Me Once</b><small>Historical emulator replay · Android 13 / API 33</small></header>
-<main><nav id="cases" aria-label="Cases"></nav><section aria-live="polite"><div class="bar" id="step"></div><h1 id="headline"></h1><p id="caption"></p><div class="cards" id="stage"></div></section>
-<div class="progress"><div class="fill" id="fill"></div></div><div class="row"><div class="controls"><button id="back">← Back</button><button id="next">Next →</button><button id="play">Play</button></div><div class="controls"><button id="restart">Restart case</button><button id="full">Full screen</button></div></div>
-<footer><span>Nov 11, 2026 · Tested source 0ec4924 · Pixel 2 emulator</span><a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/43107646565" target="_blank" rel="noopener">Source run 43107646565 ↗</a></footer>
-</main><dialog id="zoom"><img id="original" alt="Original emulator capture"><form method="dialog"><button>Close original</button></form></dialog>
+:root{color-scheme:dark;--paper:#edf2e9;--bg:#12181a;--panel:#1b2224;--edge:#384346;--soft:#abbaae;--mint:#baf4b5;--lime:#cafa82;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;font:16px/1.4 "Inter",system-ui,sans-serif;color:var(--paper);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}button,a{font:inherit}button{color:inherit;cursor:pointer;background:#273132;border:1px solid var(--edge);border-radius:8px;padding:8px 13px}button:hover{filter:brightness(1.15)}button:focus-visible,a:focus-visible{outline:3px solid #62cdea;outline-offset:3px}button:disabled{opacity:.4;cursor:default}header,.bar,.controls,.meter,.device-meta,.row,.appbar,.account,.trace,.foot{display:flex;align-items:center;gap:10px}header{padding:14px 3vw;border-bottom:1px solid var(--edge);justify-content:space-between}.brand{font-weight:750;letter-spacing:-.045em;font-size:1.3rem}.logo{display:inline-grid;place-items:center;background:var(--mint);color:#18382d;width:31px;height:31px;border-radius:8px;margin-right:8px}.mono,.eyebrow,.meta,.key,.value,small,.status,.note{font-family:var(--mono)}.meta,.eyebrow,.note{font-size:.73rem;color:var(--soft)}.dot{color:var(--mint)}main{max-width:1500px;margin:auto;padding:14px 3vw}.bar{gap:5px;flex-wrap:wrap;margin-bottom:14px}.bar button{font-size:.84rem;background:transparent;border-color:transparent}.bar button[aria-pressed=true]{background:#314539;border-color:#5b8065;color:var(--mint)}.workspace{display:grid;grid-template-columns:minmax(330px,.86fr) minmax(420px,1.14fr);gap:clamp(18px,3vw,48px);align-items:center}.bench{border:1px solid var(--edge);border-radius:16px;padding:12px 20px 13px;background-color:#1c2729;background-image:radial-gradient(#47554e 1px,transparent 1px);background-size:15px 15px}.device-meta{justify-content:space-between;font:11px var(--mono);color:#d1dfcf}.device-meta b{letter-spacing:.08em}.phone{position:relative;display:flex;flex-direction:column;width:clamp(238px,35vh,318px);aspect-ratio:0.512;margin:10px auto 0;padding:9px;background:#202628;border-radius:35px;border:2px solid #67706e;box-shadow:0 10px 24px #060a0a88,inset 0 0 0 3px #0c1011}.phone:after{content:"";position:absolute;top:25%;right:-5px;width:3px;height:9%;border-radius:3px;background:#919c97}.display{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#f2f4eb;color:#173329;border-radius:25px}.status{display:flex;justify-content:space-between;align-items:center;padding:6px 15px 3px;font-size:10px;background:#e6eadf}.status i{position:absolute;left:49%;background:#192422;width:7px;height:7px;border-radius:50%}.appbar{font-weight:750;padding:11px 14px;border-bottom:1px solid #c7d1c4;font-size:.94rem}.appbar span{background:#244c38;color:#d8f8ce;border-radius:5px;padding:3px 6px}.appBody{flex:1;display:flex;flex-direction:column;min-height:0;padding:14px;gap:11px}.account{justify-content:space-between;color:#4f6356;font-size:.73rem}.money{color:white;background:#234e3a;border-radius:13px;padding:14px 13px 12px}.money small{color:#c3d7c8;font-size:.65rem}.value{display:block;font-size:clamp(1.65rem,3.7vh,2.2rem);line-height:1.25;font-weight:650;letter-spacing:-.06em}.operation{border-block:1px solid #ced7c9;padding:13px 0}.operation small{color:#4c685a;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase}.operation h2{font-size:1.13rem;line-height:1.22;margin:5px 0}.operation p{font-size:.81rem;margin:0;color:#405348}.action{margin-top:auto;border:0;background:#224d39;color:white;font-weight:700;font-size:.86rem;min-height:42px}.gesture{width:65px;height:4px;border-radius:9px;background:#4e5e53;margin:2px auto 10px}.phone-label{color:#baccc0;font-size:.68rem;text-align:center;font-family:var(--mono);margin:9px 0 0}.eyebrow{color:var(--mint);letter-spacing:.12em;text-transform:uppercase}.context h1{font-size:clamp(1.85rem,3.25vw,3.7rem);line-height:1.02;letter-spacing:-.055em;margin:9px 0 12px;max-width:17ch}.lead{font-size:clamp(1rem,1.45vw,1.35rem);color:#ced8d0;max-width:54ch;margin:0 0 18px}.map{border:1px solid var(--edge);border-radius:13px;padding:12px 16px;background:var(--panel)}.map h2{font-size:.81rem;margin:0 0 10px}.trace{display:grid;gap:0;grid-template-columns:23px 1fr auto;position:relative;min-height:36px;color:#a0aca7;font-size:.86rem}.trace i{position:relative;z-index:1;grid-column:1;width:11px;height:11px;border:2px solid #65766e;border-radius:50%;background:var(--panel)}.trace:not(:last-child):after{content:"";position:absolute;left:5px;height:100%;top:50%;width:1px;background:#58675f}.trace em{font:normal .75rem var(--mono);color:#bdcac0;text-align:right}.trace.on{color:var(--lime);font-weight:700}.trace.on i{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 4px #b2ee822a}.trace.done i{background:#659476}.controls{margin:14px 0 6px;flex-wrap:wrap}.primary{background:var(--mint);color:#183529;font-weight:750;border-color:var(--mint)}.meter{height:3px;gap:4px;margin-top:12px}.meter i{flex:1;height:3px;background:#384745}.meter i.filled{background:var(--mint)}.foot{justify-content:space-between;flex-wrap:wrap;margin-top:14px;font-size:.74rem;color:var(--soft)}a{color:var(--mint)}dialog{background:#202829;color:var(--paper);border:1px solid #63776d;border-radius:12px;max-height:92vh;max-width:92vw}dialog::backdrop{background:#0b1011dd}dialog img{display:block;max-height:70vh;max-width:76vw;margin:10px auto}dialog h2{font-size:1rem;margin:0}dialog form{text-align:center}.arrive{animation:arrive .34s ease-out}@keyframes arrive{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.arrive{animation:none}}@media(max-width:820px){.workspace{grid-template-columns:minmax(245px,.9fr) minmax(295px,1fr);gap:14px}.bench{padding:10px}.trace em{font-size:.68rem}.trace{grid-template-columns:18px 1fr auto}}@media(max-width:620px){.workspace{display:flex;flex-direction:column;align-items:stretch}.context{padding:4px}.phone{width:245px}.context h1{max-width:none}.bar{flex-wrap:nowrap;overflow:auto}.bar button{white-space:nowrap}header .meta{display:none}}@media(min-width:821px) and (max-height:750px){header{padding-block:8px}main{padding-top:8px}.bar{margin-bottom:8px}.phone{width:235px}.bench{padding-block:8px}.appBody{padding:10px;gap:7px}.money,.operation{padding-block:9px}}
+
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0 0 23px;padding-top:9px;border-top:1px solid var(--edge)}.fork span{padding:6px 8px;color:#a8b5af;border-radius:6px;background:#242d2e;font:11px var(--mono);text-align:center}.fork .yes{background:#344f3c;color:#d4f8cf}.fork .no{background:#594331;color:#ffe3ae}.operation[data-state="blocked"]{border-color:#ad7945}.operation[data-state="blocked"] h2{color:#88521f}.operation[data-state="allowed"] h2{color:#195941}
+</style></head>
+<body><header><div class="brand"><span class="logo" aria-hidden="true">↗</span>Trust Me Once</div><span class="meta"><span class="dot">●</span> Recorded API 33 evidence · November 11, 2026</span><button id="full">Full screen</button></header>
+<main><nav class="bar" id="cases" aria-label="Demo cases"></nav><div class="workspace">
+<section class="bench" aria-label="Interactive Android phone"><div class="device-meta"><b>PIXEL 2</b><span>Android 13</span></div>
+<div class="phone"><div class="display"><div class="status"><span>Android</span><i></i><span>▴ ▮</span></div><div class="appbar"><span>▤</span> BankDemo</div>
+<div class="appBody"><div class="account"><b>A-1001</b><span id="session"></span></div><div class="money"><small>Simulated balance</small><strong class="value" id="balance"></strong></div>
+<div class="operation" id="operation"><small id="phase"></small><h2 id="screenTitle"></h2><p id="screenCopy"></p></div><button class="action" id="tap"></button></div><div class="gesture"></div></div></div>
+<div class="phone-label">Interactive reconstruction · archived run</div></section>
+<section class="context" aria-live="polite"><div class="eyebrow" id="index"></div><h1 id="heading"></h1><p class="lead" id="explain"></p><div class="map"><h2 id="mapTitle"></h2><div id="diagram"></div><div class="fork" aria-label="Possible app outcomes"><span id="deny">Stop transfer</span><span id="allow">Move funds</span></div></div>
+<div class="meter" id="meter" aria-hidden="true"></div><div class="controls"><button id="prev" aria-label="Previous step">← Back</button><button id="next" class="primary">Next →</button><button id="play">▶ Play</button><button id="reset">Restart case</button></div><button id="capture">View original capture</button></section></div>
+<div class="foot"><span>Arrow keys to step · Space to play or pause</span><a href="https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/43107646565" target="_blank" rel="noopener">Run 43107646565 ↗</a></div></main>
+<dialog id="modal"><h2 id="captureName"></h2><img id="photo" alt="Archived BankDemo emulator screenshot"><form method="dialog"><button>Close capture</button></form></dialog>
 <script>
 const images={
   "vstart": "../experiments/evidence/closeout-43107646565/ROUTE-verifiedLinks_CI-20261111T220900Z-ROUTE-verifiedLinks_verifiedLinks/initial-ui.png",
@@ -22,49 +29,58 @@ const images={
   "bend": "../experiments/evidence/closeout-43107646565/UAUTH-customScheme_CI-20261111T220900Z-UAUTH-customScheme_customScheme/post-action-ui.png",
   "pend": "../experiments/evidence/closeout-43107646565/POS-01_CI-20261111T220708Z-POS-01_hardenedLinks/screenshot.png"
 };
-const builds={v:"Verified App Links",h:"Hardened App Links",b:"Custom scheme",t:"Hardened App Links",p:"Hardened App Links"};
-// Frames pair a presentation caption with the archived capture or a labeled evidence summary.
 const cases=[
- {name:"Routing comparison",frames:[
- ["Two builds start signed out","These independent trials used the same public host and simulated starting balance.",[
- ["v","vstart","Signed out","Starting balance · $5,000"],["h","hstart","Signed out","Starting balance · $5,000"]]],
- ["Android routes both links to BankDemo","The archived App Links preflight records domain verification and implicit routing for each build.",[
- ["v","","Domain verified","Implicit receiver · BankDemo"],["h","","Domain verified","Implicit receiver · BankDemo"]]],
- ["The same routing leads to different decisions","Read the message on each captured result screen. Both requests reached BankDemo.",[
- ["v","vend","Transfer executed","$5,000 transferred · Balance $0","executed"],["h","hend","Transfer blocked","Signed out · Balance unchanged at $5,000","blocked"]]]]},
- {name:"Baseline transfer",frames:[
- ["The baseline starts signed out","This trial addresses BankDemo directly to isolate its authorization decision.",[["b","bstart","Signed out","Starting balance · $5,000"]]],
- ["The baseline executes the transfer","The captured result shows that the protected action completed.",[["b","bend","Transfer executed","$5,000 transferred · Balance $0","executed"]]]]},
- {name:"Amount integrity",frames:[
- ["The user is signed in","The recorded integrity trial begins with an authenticated user on the hardened build.",[["t","tstart","Signed in as Alice","Starting balance · $5,000"]]],
- ["The altered amount fails the integrity check","The signed amount was $100. The request presented $200, and the app rejected it before changing the balance.",[["t","tend","Transfer blocked","Bad signature · Balance unchanged","blocked"]]]]},
- {name:"Legitimate transfer",frames:[
- ["A valid transfer provides the control","The archived case record describes an authenticated user with a correctly signed $100 request.",[["p","","Signed in as Alice","Recorded setup · $100 authorized request"]]],
- ["The legitimate transfer succeeds","The final screen confirms that the hardened build still supports an authorized transfer.",[["p","pend","Transfer executed","$100 transferred · Balance $4,900","blocked"]]]]}];
+ {name:"Verified link",session:"Signed out",amount:5000,start:"vstart",end:"vend",route:true,allowed:true,
+ title:"The right app opens.",summary:"Android recognizes the website and opens BankDemo. This build accepts the transfer while the user is signed out.",result:"The money moves.",reason:"The app accepted the signed-out request. Its recorded screen shows a $5,000 transfer and a $0 balance."},
+ {name:"Hardened link",session:"Signed out",amount:5000,start:"hstart",end:"hend",route:true,allowed:false,
+ title:"Same link. Same destination.",summary:"Android again opens BankDemo. This time the app checks who is signed in before moving money.",result:"The balance holds.",reason:"BankDemo found no signed-in user and blocked the transfer. The simulated account kept its $5,000."},
+ {name:"Baseline",session:"Signed out",amount:5000,start:"bstart",end:"bend",route:false,allowed:true,
+ title:"Start with the baseline.",summary:"This check sends the request directly to BankDemo to observe how the original app handles a signed-out user.",result:"The baseline pays out.",reason:"The original app accepted a $5,000 transfer while signed out. The recorded account balance fell to $0."},
+ {name:"Changed amount",session:"Signed in as Alice",amount:200,start:"tstart",end:"tend",route:false,allowed:false,
+ title:"Someone changed the amount.",summary:"Alice is signed in. The recorded request asks for $200, although the original signed amount was $100.",result:"The app catches the change.",reason:"The amount failed the app’s integrity check. BankDemo rejected the request before any money moved."},
+ {name:"Valid payment",session:"Signed in as Alice",amount:100,start:null,end:"pend",route:false,allowed:true,
+ title:"A legitimate payment.",summary:"Alice is signed in and the $100 amount matches the signed request. This control shows whether ordinary payments still work.",result:"The payment goes through.",reason:"The hardened app accepted the valid $100 transfer. The captured result shows $4,900 remaining."}
+];
 const el=id=>document.getElementById(id);
-let scene=0,frame=0,timer=null;
-function stop(){clearInterval(timer);timer=null;el("play").textContent="Play";}
-function selectCase(index){stop();scene=index;frame=0;render();}
-function openImage(key){stop();el("original").src=images[key];el("zoom").showModal();}
+const usd=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n);
+let c=0,s=0,timer=null;
+function stages(k){
+ const amount=usd(k.amount), decision=k.allowed?"Accepted":"Blocked";
+ return [
+ [k.title,k.summary,"Starting state","Transfer request",amount+" requested from the simulated account.","Open request",k.start],
+ [k.route?"Android chooses the app.":"BankDemo receives the request.",k.route?"Android has verified this website’s association with BankDemo. It delivers the link to the registered app.":"The test addresses BankDemo directly so the team can observe the app’s own decision.","Delivery",k.route?"Verified destination":"Direct delivery",k.route?"Android opened BankDemo for this web link.":"The request has arrived at BankDemo.","See app decision",null],
+ ["What does BankDemo allow?",k.name==="Changed amount"?"The integrity check compares the signed amount with the amount received.":k.name==="Valid payment"?"BankDemo checks the signed-in session and the signed request.":k.allowed?"This build allows the request to proceed even though the user is signed out.":"The hardened build checks for a signed-in session before authorizing a transfer.","App decision",decision,decision==="Blocked"?(k.name==="Changed amount"?"Amount integrity check failed.":"A signed-in user is required."):"BankDemo allowed the transfer.","Show balance",null],
+ [k.result,k.reason,"Recorded outcome",k.allowed?"Transfer complete":"Transfer blocked",k.allowed?amount+" transferred to A-2001.":"The request ended before the balance changed.",c===cases.length-1?"Replay from beginning":"Continue to "+(cases[c+1]?.name||"start"),k.end]
+ ];
+}
+function stop(){clearInterval(timer);timer=null;el("play").textContent="▶ Play";}
+function choose(index){stop();c=index;s=0;render();}
+function move(delta){let pos=c*4+s+delta;if(pos<0||pos>=cases.length*4)return;c=Math.floor(pos/4);s=pos%4;render();}
+function manual(delta){stop();move(delta);}
 function render(){
- const current=cases[scene], [title,summary,panels]=current.frames[frame];
- el("step").textContent=current.name+"  /  Step "+(frame+1)+" of "+current.frames.length;
- el("headline").textContent=title;el("caption").textContent=summary;
- el("stage").classList.toggle("solo",panels.length===1);
- el("stage").innerHTML=panels.map(([build,img,label,detail,tone=""])=>`<article class="card"><div class="head"><small>BANKDEMO</small><h2>${builds[build]}</h2></div>${img?`<figure><button class="screen" data-img="${img}" aria-label="Enlarge original ${builds[build]} screenshot"><img src="${images[img]}" alt="${label} in BankDemo"></button><figcaption>Emulator capture · Click for full image</figcaption></figure>`:`<div class="pairs"><small>Archived ${build==="p"?"control setup":"routing record"}</small><strong>${build==="p"?"Valid signed request":"Android → BankDemo"}</strong><code>${build==="p"?"Case POS-01":"adamsoto-cyberfellow.github.io"}</code></div>`}<div class="result"><strong class="${tone}">${label}</strong>${detail}</div></article>`).join("");
- el("stage").querySelectorAll("[data-img]").forEach(b=>b.onclick=()=>openImage(b.dataset.img));
- Array.from(el("cases").children).forEach((b,i)=>b.setAttribute("aria-pressed",i===scene));
- el("back").disabled=scene===0&&frame===0;el("next").disabled=scene===cases.length-1&&frame===current.frames.length-1;
- el("fill").style.width=(100*(frame+1)/current.frames.length)+"%";
+ const k=cases[c], f=stages(k)[s], ended=s===3, balance=ended&&k.allowed?5000-k.amount:5000;
+ const fields={index:k.name+"  /  "+(s+1)+" of 4",heading:f[0],explain:f[1],phase:f[2],screenTitle:f[3],screenCopy:f[4],tap:f[5],session:k.session,balance:usd(balance),mapTitle:k.route?"How the link travels":"How the app handles this request"};
+ Object.entries(fields).forEach(([id,value])=>el(id).textContent=value);
+ el("deny").className=s>=2&&!k.allowed?"no":"";el("allow").className=s>=2&&k.allowed?"yes":"";el("operation").dataset.state=s>=2?(k.allowed?"allowed":"blocked"):"pending";
+ const steps=[["Request",usd(k.amount)], [k.route?"Android routes link":"Direct delivery","BankDemo"],["App checks request",k.allowed?"Accepted":"Blocked"],["Account balance",usd(balance)]];
+ el("diagram").replaceChildren(...steps.map(([label,value],i)=>{const n=document.createElement("div");n.className="trace "+(i===s?"on":i<s?"done":"");const glyph=document.createElement("i"),name=document.createElement("span"),val=document.createElement("em");name.textContent=label;val.textContent=i<=s?value:"";n.append(glyph,name,val);return n}));
+ el("meter").innerHTML=steps.map((_,i)=>'<i class="'+(i<=s?'filled':'')+'"></i>').join("");
+ Array.from(el("cases").children).forEach((b,i)=>b.setAttribute("aria-pressed",i===c));
+ el("prev").disabled=c===0&&s===0;el("next").disabled=c===cases.length-1&&ended;
+ el("capture").hidden=!f[6];el("capture").textContent=s===0?"View original starting screen":"View original result screen";
+ const card=el("operation");card.classList.remove("arrive");void card.offsetWidth;card.classList.add("arrive");
  if(el("next").disabled)stop();
 }
-function advance(delta){let n=frame+delta;if(n>=cases[scene].frames.length){if(scene===cases.length-1)return;scene++;n=0}else if(n<0){if(!scene)return;scene--;n=cases[scene].frames.length-1}frame=n;render()}
-cases.forEach((c,i)=>{let b=document.createElement("button");b.textContent=c.name;b.onclick=()=>selectCase(i);el("cases").append(b)});
-el("back").onclick=()=>{stop();advance(-1)};el("next").onclick=()=>{stop();advance(1)};
-el("restart").onclick=()=>selectCase(scene);
-el("play").onclick=()=>{if(timer){stop();return}if(el("next").disabled)selectCase(0);el("play").textContent="Pause";timer=setInterval(()=>advance(1),6500)};
+function togglePlay(){if(timer){stop();return}if(el("next").disabled)choose(0);timer=setInterval(()=>move(1),6500);el("play").textContent="Ⅱ Pause";}
+cases.forEach((k,i)=>{let b=document.createElement("button");b.textContent=k.name;b.onclick=()=>choose(i);el("cases").append(b)});
+el("tap").onclick=()=>el("next").disabled?choose(0):manual(1);
+el("next").onclick=()=>manual(1);el("prev").onclick=()=>manual(-1);el("reset").onclick=()=>choose(c);el("play").onclick=togglePlay;
+el("capture").onclick=()=>{stop();const k=cases[c],key=stages(k)[s][6];if(!key)return;el("photo").src=images[key];el("captureName").textContent=k.name+" · "+(s===0?"starting state":"recorded result");el("modal").showModal()};
 el("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 document.addEventListener("fullscreenchange",()=>el("full").textContent=document.fullscreenElement?"Exit full screen":"Full screen");
-document.addEventListener("keydown",e=>{if(el("zoom").open||e.altKey||e.metaKey||e.ctrlKey)return;if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();stop();advance(e.key==="ArrowRight"?1:-1)}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+document.addEventListener("keydown",e=>{if(el("modal").open||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();manual(e.key==="ArrowRight"?1:-1)}
+ else if(e.code==="Space"&&!(e.target.closest("button,a"))){e.preventDefault();togglePlay()}});
 render();
-</script></html>
+</script></body></html>
