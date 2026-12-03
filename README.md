@@ -6,13 +6,30 @@
 
 **Research focus:** Android deep-link routing, domain verification, and application-level authorization.
 
-## Project Status
+## Findings at a glance
 
-The testbed is implemented and the [software validation closeout](docs/software-validation-closeout-2026-11-11.md) records 12 applicable software matrix trials and four priority controls passing on a fresh API 33 emulator. Four intent-redirection cells are excluded because the target has no forwarding sink. See the [canonical results matrix](experiments/README.md) and [raw run evidence](experiments/evidence/closeout-43107646565/). Independent human teammate sign-off remains open. Isha's one-flavor NFC/software comparison is integrated from PRs #13–#15; it satisfies #6's experimental minimum without claiming hardened NFC or phone domain verification.
+**Verified link delivery and transfer authorization are separate decisions.** Android selected BankDemo for both verified builds, but only the hardened build rejected the tested signed-out and altered transfer requests. A valid signed-in transfer still succeeded.
 
-## Presentation and release preparation
+A deep link is an address that opens a particular screen or requests an action in an app. **We change BankDemo's build configuration, link format, and website association. We do not modify Android.** The software comparison uses Android 13 (API 33). NFC is a separate delivery-channel comparison on one phone.
 
-See [Outputs](Outputs/README.md) for the timed software narration, historical evidence viewer, case index, scope/report corrections, reproduction guide and curated release packager. Human narration/recording, independent teammate runtime attestation, shared-document integration and team publication decisions remain explicit acceptance gates.
+| Test area | Custom scheme | Unverified HTTPS | Verified links | Hardened links |
+|---|---|---|---|---|
+| Competing-handler routing | Vulnerable | Inconclusive | Resistant | Resistant |
+| Signed-out transfer | Vulnerable | Vulnerable | Vulnerable | Resistant |
+| Amount tampering | Vulnerable | Vulnerable | Vulnerable | Resistant |
+| Physical NFC delivery | Not run | Not run | Vulnerable | Not run |
+
+Outcomes apply to the documented test conditions. The unverified HTTPS routing run stopped at Chrome's setup screen. Routing trials use implicit intents; application-enforcement trials explicitly target BankDemo and make no routing claim.
+
+## Evidence and review materials
+
+- [Results matrix](experiments/README.md) and [primary raw evidence](experiments/evidence/closeout-43107646565/).
+- [Software validation closeout](docs/software-validation-closeout-2026-11-11.md): 12 applicable software matrix trials and four priority controls.
+- [Fresh teammate reproduction, November 28](https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/46156606376) and [Ashley's independent evidence review](https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/issues/20#issuecomment-7241558435). All four priority controls matched the original outcomes.
+- [Presentation video](https://stream.nyu.edu/media/t/1_gznljf7j) and [presentation slides](https://docs.google.com/presentation/d/1yIyxsrqu8SjMS1ZpSxbhTINGg-E4TsPA/edit). The current recording is approximately 27 minutes; a version within the required 20–25 minutes is still pending.
+- [Presentation, evidence viewers, and release tools](Outputs/README.md).
+
+The repository is public. Historical planning notes and frozen release packages retain their original dates and scope; current evidence and limitations are summarized here.
 
 ## Overview
 
@@ -33,7 +50,7 @@ Successful routing to the intended application does not establish that the incom
 
 ## Security Configurations
 
-BankDemo uses one shared codebase with four Gradle product flavors.
+BankDemo uses one shared codebase with four Gradle product flavors. All software builds use unchanged Android 13, the same package name, fake account model, and intended transfer function. The manifest intent filters select accepted links; the website association enables Android verification; the hardened application code adds enforcement before a transfer.
 
 | Configuration | Flavor | Link handling | Application controls |
 |---|---|---|---|
@@ -211,18 +228,6 @@ Each result records:
 - Security outcome.
 - Evidence location and reproduction steps.
 
-## First Technical Milestone
-
-- [ ] All three teammates can clone and build the project. (Ashley's independent compilation is recorded in [BUILD-VERIFICATION_ashley.md](experiments/evidence/BUILD-VERIFICATION_ashley.md).)
-- [x] BankDemo and EvilDemo run on the API 33 emulator.
-- [x] BankDemo supports simulated login/logout and one protected action.
-- [x] A crafted logged-out request executes the action in a vulnerable configuration.
-- [x] The hardened configuration blocks the equivalent request.
-- [x] A legitimate authorized request still succeeds.
-- [x] Android App Links verification is confirmed by the OS on the public host in fresh emulator runs. (Phone domain state not measured.)
-- [x] Logs show the receiving activity and whether the action executed.
-- [ ] A second teammate reproduces the runtime results using the repository instructions (#8, #20).
-
 ## Team Workflow
 
 - Keep `main` as the shared working version and the only long-lived branch.
@@ -233,55 +238,29 @@ Each result records:
 - Update setup instructions when environment requirements change.
 - Retain evidence connecting experimental results to the tested source commit.
 
-Proposed initial responsibilities, subject to team agreement:
+Team contributions:
 
-| Team member | Initial focus |
+| Team member | Main contributions |
 |---|---|
 | Adam Soto | Repository, environment setup, domain verification, and integration |
-| Isha Dave | BankDemo, build flavors, and application security checks |
-| Ashley Samuda | EvilDemo, payloads, test procedures, and evidence collection |
+| Isha Dave | BankDemo, build flavors, application security checks, and physical-phone NFC/software comparison |
+| Ashley Samuda | EvilDemo, payloads, test procedures, report review, and independent CI reproduction/evidence inspection |
 
-All team members will contribute to testing, analysis, writing, and the demonstration.
+The final report includes a Team Participation section describing each member's contributions.
 
-## Schedule
+## Submission status
 
-| Milestone | Target | Primary output |
-|---|---|---|
-| Proposal | Week 7 | Approved research scope and experimental plan |
-| Interim draft | Week 11 | Implemented testbed and preliminary results |
-| Final report and presentation | Week 15 | Completed analysis, report, repository, and demonstration |
-
-## Final Deliverables
-
-- BankDemo with four security configurations.
-- EvilDemo with controlled attack scenarios.
-- Python test automation; Frida is optional and not required for the reported results.
-- HTTPS and Digital Asset Links configuration.
-- Results matrix supported by reproducible evidence.
-- A 10-page analytical report.
-- A 20–25 minute video demonstration.
-- Reviewed source/evidence with build and reproduction instructions. Public publication or an approved private submission alternative remains a team decision; see [release/access checklist](Outputs/reproduction-and-release.md).
-
-## Planned Report Outline
-
-1. Introduction, objective, and research question.
-2. Problem statement and trust boundaries.
-3. Background and related work.
-4. Experimental architecture.
-5. Methodology and test design.
-6. Results and supporting telemetry.
-7. Analysis of routing and authorization controls.
-8. Limitations and remediation guidance.
-9. Conclusion.
-10. References.
+The final report is six pages including references. The presentation slides and video are linked above; the video still needs trimming to the 20–25 minute requirement. Team review of the final report and presentation remains part of submission preparation.
 
 ## Scope and Limitations
+
+**This is an educational research testbed, not production banking software.** Accounts and transactions are simulated, several flavors are deliberately vulnerable, and the committed signing key and embedded HMAC key are demonstration credentials only. Do not reuse them for a real service.
 
 This is a controlled comparative experiment using purpose-built applications. It does not measure the prevalence of deep-link vulnerabilities in production Android applications.
 
 Results apply to the tested configurations, payloads, device environment, and initial state. Differences across Android versions and user link-handling settings may affect routing behavior.
 
-NFC is a supplementary delivery mechanism measured for one flavor (`verifiedLinks`) on one phone. No hardened NFC result is claimed.
+NFC is a supplementary delivery mechanism measured for one flavor (`verifiedLinks`) on one phone. No hardened NFC result is claimed. Account-ownership, freshness, and nonce checks were implemented but not independently isolated in trials. Four proposed intent-redirection cases were excluded because BankDemo has no forwarding sink.
 
 ## References
 
