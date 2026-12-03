@@ -1,8 +1,8 @@
-# Presentation and submission outputs
+# Presentation, evidence, and reproduction
 
 Prepared November 16, 2026 from main `b928dabdbd3d99d290094747e06022e9e091f1af`. Release source refrozen November 18, 2026 at `3269c1a1159754c50fd538c2bb7f230b29ad6889` after branch consolidation and documentation alignment ([branch record](../docs/branch-reconciliation.md)).
 
-The presentation's central finding is: **verified routing does not authorize a transfer**. The verified-only build received an implicitly routed link and executed a signed-out simulated transfer; the hardened build rejected it.
+**Main finding:** verified routing does not authorize a transfer. Both verified builds opened BankDemo in the routing tests. In separate application-enforcement trials, the verified-only build executed signed-out and altered transfer requests; the hardened build rejected the tested invalid requests and allowed a valid signed-in transfer. Android 13 was unchanged.
 
 | File | Use |
 |---|---|
@@ -27,4 +27,12 @@ python3 Outputs/verify-evidence.py
 python3 Outputs/package-release.py --destination work/submission-release
 ```
 
-This package reuses measured November 11 evidence; it does not claim a new emulator or phone experiment. A recorded human narration, independent teammate runtime sign-off, shared-document integration and team/instructor decisions remain pending where noted. No hours, approvals or teammate attestations are manufactured. Adam will prepare the AI-use write-up separately.
+## Current review status
+
+This repository is public. The final report includes the physical-phone NFC/software comparison and Ashley Samuda's November 28 fresh CI run and independent evidence inspection ([run 46156606376](https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/46156606376), [verification record](https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/issues/20#issuecomment-7241558435)).
+
+The frozen release ZIP and its manifests are historical snapshots. Their original source commits and validation dates remain unchanged; they do not represent a newly rebuilt package or a new experiment. Planning documents and unsigned forms below should be read in that historical context.
+
+The [presentation video](https://stream.nyu.edu/media/t/1_gznljf7j) and [slides](https://docs.google.com/presentation/d/1yIyxsrqu8SjMS1ZpSxbhTINGg-E4TsPA/edit) are available separately. The recorded video is approximately 27 minutes and still needs trimming to meet the 20–25 minute submission requirement.
+
+This is an educational security testbed with simulated accounts and deliberately vulnerable builds, not banking software for deployment.
