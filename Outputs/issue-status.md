@@ -1,4 +1,12 @@
-# Assigned issue review and remaining acceptance gates
+# Issue review and submission status
+
+## Current status, December 2
+
+The repository is public. Ashley completed a teammate-initiated fresh API 33 CI run and independent inspection on November 28 ([verification](independent-verification.md)). The final report includes the NFC comparison, expanded methodology and interpretation, and team participation. The recorded presentation is approximately 27 minutes and still needs trimming to 20–25 minutes. Final team review and course submission remain pending.
+
+The table and handoff order below are a **historical November preparation record**, not the current status of completed verification or recording. No issues are automatically closed by this documentation update.
+
+## Historical preparation record
 
 Reviewed against main `b928dabdbd3d99d290094747e06022e9e091f1af`, November 16, 2026; updated November 18 after branch consolidation (release source `3269c1a`). Open assigned issues: #5, #8, #18, #22, #24. #8 lists Ashley as primary owner and Adam as backup; it appeared in Adam's assigned filter.
 
