@@ -26,11 +26,15 @@ jobs:
         run: python3 Outputs/verify-evidence.py
       - name: Build and verify curated source and evidence export
         run: python3 Outputs/package-release.py --destination work/submission-release
-      - name: Compare packaged bytes with the committed release manifest
+      - name: Validate frozen archive independently of the current candidate
         run: |
-          if [ -f Outputs/release/RELEASE-SHA256SUMS ]; then
-            diff Outputs/release/RELEASE-SHA256SUMS work/submission-release/RELEASE-SHA256SUMS
-          fi
+          # Current Outputs documents and provenance may evolve without changing the frozen ZIP.
+          # The packager above validates the new candidate against its own manifest and source inventory.
+          (cd Outputs/release && sha256sum --check SHA256SUMS)
+          mkdir -p work/historical-release
+          unzip -q Outputs/release/trust-me-once-reviewed-candidate.zip -d work/historical-release
+          diff Outputs/release/RELEASE-SHA256SUMS work/historical-release/RELEASE-SHA256SUMS
+          (cd work/historical-release && sha256sum --check --quiet RELEASE-SHA256SUMS)
       - name: Retain candidate export for reviewer download
         uses: actions/upload-artifact@v4
         with:
