@@ -1,6 +1,12 @@
 # Reproduction and reviewed release
 
-## Freeze and provenance
+## Public access and current verification
+
+The repository is public; source files, retained evidence, and issue discussions can be read without collaborator access. Starting a new GitHub Actions run still requires repository permissions; other reviewers can fork the repository or use the local route.
+
+Ashley Samuda initiated [run 46156606376](https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/actions/runs/46156606376) at commit `a1e0103` on November 28 and independently inspected all four priority controls ([record](https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android/issues/20#issuecomment-7241558435)). This later verification is separate from the November 11 evidence and November 18 frozen export below.
+
+## Historical freeze and provenance
 
 | Role | Exact reference |
 |---|---|
@@ -23,7 +29,7 @@ A new workflow run is new automation, not automatic independent human sign-off. 
 
 ## Supported local route
 
-Use an authenticated clone, a supported API 33 emulator host and JDK 17. The scripts uninstall BankDemo and clear synthetic app data; use a dedicated test emulator with one device attached. Keep Gradle 8.9, AGP 8.6.1 and Kotlin 1.9.24. Do not accept automatic toolchain upgrades just to reproduce this snapshot.
+Use a clone of this public repository, a supported API 33 emulator host and JDK 17. The scripts uninstall BankDemo and clear synthetic app data; use a dedicated test emulator with one device attached. Keep Gradle 8.9, AGP 8.6.1 and Kotlin 1.9.24. Do not accept automatic toolchain upgrades just to reproduce this snapshot.
 
 ```sh
 git clone https://github.com/AdamSoto-CyberFellow/MobileSecurity-Group6-trust-me-once-android.git
@@ -52,7 +58,7 @@ Default builds use `bankdemo.test`. The historical default-host verification fai
 
 ## Curated export
 
-From a complete authenticated checkout containing Outputs:
+From a complete checkout containing Outputs:
 
 ```sh
 python3 Outputs/verify-evidence.py
@@ -61,9 +67,9 @@ python3 Outputs/package-release.py --destination work/submission-release
 
 To refreeze after a reviewed source change, run `python3 Outputs/freeze-source.py <commit>` and set `FROZEN` in package-release.py to the same commit. The packager checks the frozen snapshot against source-inventory.json, then exports reviewed source, setup/workflows, the original closeout and NFC comparison evidence, and Outputs. It excludes Git history, local working files, user archives, infrastructure-failure archives and unrelated historical evidence sets. It preserves original included bytes, produces per-file SHA-256 and ZIP SHA-256 manifests, and extracts/checks its own result. The intentionally public demo keystore and Gradle wrapper JAR are required build inputs and remain included. Their purpose/password is already documented in android/app-signing/README.md; they are not personal signing credentials. No other keys are whitelisted.
 
-The export is a **candidate for team release review**, not an assertion that an instructor accepted a private alternative. No visibility change or new reviewer permission is made by these scripts. Private GitHub links require existing access; Isha/Ashley should verify their own access. A grader who lacks access needs the ZIP via the approved course submission route or team-approved repository access.
+The export is a historical, reproducible source/evidence snapshot. It is not automatically regenerated when documentation on main changes. Keep the original ZIP and hashes intact; use a newly reviewed source inventory and a new output directory for a new release. Reviewers can now read the public source and evidence links directly.
 
-## Acceptance checklist
+## Historical acceptance checklist
 
 - [x] Source/evidence references and Git object inventory frozen.
 - [x] Public-host and historical default-host behavior distinguished.
@@ -72,9 +78,9 @@ The export is a **candidate for team release review**, not an assertion that an 
 - [x] Curated export logic excludes history and unrelated files.
 - [x] Obsolete branches reconciled against main; unique work preserved; branch tips recoverable from PR refs ([record](../docs/branch-reconciliation.md)).
 - [x] Full export produced from the refrozen source and checked from a clean clone (see [validation report](validation-report.md)).
-- [ ] Clean build/runtime reproduced by a teammate.
-- [ ] Independent human sign-off accepted under #20; results review accepted under #19.
-- [ ] Team scope and publication/private-export decision recorded under #18.
+- [x] Fresh API 33 runtime reproduction initiated and independently inspected by Ashley on November 28; see the current verification record above.
+- [x] Independent evidence review is recorded under #20. Issue closure and instructor acceptance are separate from the observed verification results.
+- [x] Repository published publicly by its owner on December 2.
 - [ ] Isha confirms final source/evidence access and final submission links.
 
-No public publication or visibility change is authorized by a checklist item alone.
+The checklist preserves the historical export context; current public access does not change the source or outcomes of earlier experiments.
